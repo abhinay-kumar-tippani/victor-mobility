@@ -127,7 +127,7 @@ export default function LanguageSwitcher({
         aria-expanded={isOpen}
         aria-controls={`${id}-menu`}
         aria-label={`${dict.nav.changeLanguage}. Current: ${currentLocale.name}`}
-        className="min-h-[44px] px-3 py-2 bg-white hover:bg-brand-warm-white text-brand-ink rounded-xl border border-brand-soft-neutral hover:border-brand-indigo/30 transition-all duration-150 inline-flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-brand-indigo shadow-2xs select-none"
+        className="min-h-[44px] px-3 py-2 bg-white hover:bg-brand-indigo/8 text-brand-ink hover:text-brand-indigo rounded-xl border border-brand-soft-neutral hover:border-brand-indigo/30 hover:shadow-xs hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 active:translate-y-0 active:bg-brand-indigo/15 transition-all duration-200 ease-out inline-flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-brand-indigo shadow-2xs select-none"
       >
         <Globe
           className="w-4 h-4 text-brand-indigo shrink-0"

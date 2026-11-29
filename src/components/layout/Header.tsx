@@ -244,7 +244,7 @@ export default function Header({ contact }: HeaderProps) {
           <div className="flex items-center justify-between h-16 sm:h-[74px] gap-2 sm:gap-4">
             {/* Logo container: Crisp white background, intact Victor Artwork & Tagline */}
             <Link
-              href={basePrefix}
+              href="/"
               className="flex items-center group py-1 focus:outline-none focus:ring-2 focus:ring-brand-indigo rounded shrink-0"
               aria-label="Victor Mobility - Home"
             >
@@ -263,10 +263,10 @@ export default function Header({ contact }: HeaderProps) {
                     key={item.href}
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`min-h-[40px] xl:min-h-[44px] inline-flex items-center text-xs lg:text-[13px] xl:text-sm 2xl:text-base font-semibold transition-all duration-150 px-2 lg:px-2.5 xl:px-3.5 2xl:px-4 py-1.5 xl:py-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-indigo ${
+                    className={`min-h-[40px] xl:min-h-[44px] inline-flex items-center text-xs lg:text-[13px] xl:text-sm 2xl:text-base font-semibold transition-all duration-200 ease-out px-2.5 lg:px-3 xl:px-4 2xl:px-4.5 py-1.5 xl:py-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-indigo ${
                       active
-                        ? "text-brand-indigo font-bold bg-brand-indigo/10 border border-brand-indigo/15 shadow-2xs"
-                        : "text-brand-ink/85 hover:text-brand-indigo hover:bg-brand-indigo/8 active:bg-brand-indigo/15"
+                        ? "bg-brand-indigo text-white font-bold shadow-sm shadow-brand-indigo/25 border border-brand-indigo hover:bg-brand-indigo/85 hover:shadow-md hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 active:translate-y-0 active:bg-brand-indigo"
+                        : "text-brand-ink/80 hover:text-brand-indigo hover:bg-brand-indigo/15 hover:border-brand-indigo/25 border border-transparent hover:shadow-xs hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 active:translate-y-0 active:bg-brand-indigo active:text-white"
                     }`}
                   >
                     {item.label}
@@ -281,7 +281,7 @@ export default function Header({ contact }: HeaderProps) {
 
               <a
                 href={navPhoneHref}
-                className="hidden xl:inline-flex items-center gap-2 text-xs font-semibold text-brand-indigo hover:text-brand-blue hover:bg-brand-indigo/5 transition-colors px-3 py-2 rounded-xl border border-brand-indigo/20 hover:border-brand-indigo/40 focus:outline-none focus:ring-2 focus:ring-brand-indigo min-h-[42px]"
+                className="hidden xl:inline-flex items-center gap-2 text-xs font-semibold text-brand-indigo hover:bg-brand-indigo/15 hover:border-brand-indigo/40 hover:shadow-xs hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 active:translate-y-0 active:bg-brand-indigo active:text-white transition-all duration-200 ease-out px-3 py-2 rounded-xl border border-brand-indigo/20 focus:outline-none focus:ring-2 focus:ring-brand-indigo min-h-[42px]"
                 title={`${dict.nav.call || "Call"} ${navPhoneDisplay}`}
               >
                 <Phone className="w-3.5 h-3.5" />
@@ -290,7 +290,7 @@ export default function Header({ contact }: HeaderProps) {
 
               <Link
                 href={`${basePrefix}/contact`}
-                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider bg-brand-indigo hover:bg-brand-blue text-white px-4 xl:px-5 py-2.5 rounded-xl shadow-xs transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-brand-indigo min-h-[42px]"
+                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider bg-brand-indigo hover:bg-brand-indigo/85 text-white px-4 xl:px-5 py-2.5 rounded-xl shadow-xs hover:shadow-md hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 active:translate-y-0 active:scale-[0.98] transition-all duration-200 ease-out focus:outline-none focus:ring-2 focus:ring-brand-indigo min-h-[42px]"
               >
                 {dict.nav.enquire || "Enquire"}
               </Link>
@@ -302,7 +302,7 @@ export default function Header({ contact }: HeaderProps) {
 
               <a
                 href={navPhoneHref}
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center text-brand-indigo rounded-xl hover:bg-brand-warm-white focus:outline-none focus:ring-2 focus:ring-brand-indigo transition-colors"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center text-brand-indigo rounded-xl hover:bg-brand-indigo/15 hover:text-brand-indigo active:bg-brand-indigo active:text-white focus:outline-none focus:ring-2 focus:ring-brand-indigo transition-all duration-200"
                 aria-label={`${dict.nav.call || "Call"} ${navPhoneDisplay}`}
               >
                 <Phone className="w-5 h-5" />
@@ -312,7 +312,7 @@ export default function Header({ contact }: HeaderProps) {
                 ref={menuButtonRef}
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center text-brand-ink rounded-xl hover:bg-brand-warm-white focus:outline-none focus:ring-2 focus:ring-brand-indigo transition-colors"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center text-brand-ink rounded-xl hover:bg-brand-indigo/15 hover:text-brand-indigo active:bg-brand-indigo active:text-white focus:outline-none focus:ring-2 focus:ring-brand-indigo transition-all duration-200"
                 aria-label={mobileMenuOpen ? dict.nav.closeMenu : dict.nav.menuLabel}
                 aria-expanded={mobileMenuOpen}
                 aria-controls="mobile-navigation-drawer"
@@ -348,7 +348,7 @@ export default function Header({ contact }: HeaderProps) {
                 </span>
               </div>
 
-              <nav className="space-y-1">
+              <nav className="space-y-1.5">
                 {navItems.map((item) => {
                   const active = isItemActive(item.href);
                   return (
@@ -357,10 +357,10 @@ export default function Header({ contact }: HeaderProps) {
                       href={item.href}
                       onClick={() => closeMenu(false)}
                       aria-current={active ? "page" : undefined}
-                      className={`block text-base sm:text-lg font-semibold py-2.5 px-4 rounded-xl transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-brand-indigo ${
+                      className={`block text-base sm:text-lg font-semibold py-2.5 px-4 rounded-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-brand-indigo ${
                         active
-                          ? "bg-brand-indigo/10 text-brand-indigo font-bold border-l-4 rtl:border-l-0 rtl:border-r-4 border-brand-indigo"
-                          : "text-brand-ink hover:text-brand-indigo hover:bg-brand-indigo/5 active:bg-brand-indigo/10"
+                          ? "bg-brand-indigo text-white font-bold shadow-sm border-l-4 rtl:border-l-0 rtl:border-r-4 border-brand-indigo hover:bg-brand-indigo/85"
+                          : "text-brand-ink hover:text-brand-indigo hover:bg-brand-indigo/15 hover:translate-x-1 rtl:hover:-translate-x-1 active:bg-brand-indigo active:text-white"
                       }`}
                     >
                       {item.label}
@@ -370,7 +370,7 @@ export default function Header({ contact }: HeaderProps) {
                 <Link
                   href={`${basePrefix}/privacy`}
                   onClick={() => closeMenu(false)}
-                  className="block text-sm font-medium text-brand-ink/70 hover:text-brand-indigo hover:bg-brand-indigo/5 py-2 px-4 rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-brand-indigo"
+                  className="block text-sm font-medium text-brand-ink/70 hover:text-brand-indigo hover:bg-brand-indigo/10 hover:translate-x-1 rtl:hover:-translate-x-1 py-2 px-4 rounded-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-brand-indigo"
                 >
                   {dict.nav.privacy}
                 </Link>

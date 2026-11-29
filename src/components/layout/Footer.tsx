@@ -129,7 +129,7 @@ export default function Footer({
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-2.5">
             <Link
-              href={prefix}
+              href="/"
               className="inline-flex items-center justify-center bg-white px-3 py-1.5 rounded-xl shadow-sm border border-white/15 hover:border-white/35 transition-all duration-200 group focus:outline-none focus:ring-2 focus:ring-white"
               aria-label="Victor Mobility - Home"
             >
