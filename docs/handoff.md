@@ -1,5 +1,68 @@
 # Handoff
 
+## 29 November 2026 — `/sociallinks` Wide Service Hero Slider: Slide 1 Ready, Slides 2–6 Blocked on Image Quota
+
+Owner: Antigravity, at direct user request. Status: STOPPED AT STEP 2 (1/6 wide images done, 5/6 blocked for `4h57m31s`).
+
+- **Step 1 (Safe Rollback)**: Kept intact from prior step (`src/app/sociallinks/page.tsx.bak` saved; [`page.tsx`](file:///d:/victor%20website/src/app/sociallinks/page.tsx) holds the restored large-hero layout with official brand icons).
+- **Step 2 (Wide Images `2048x878` WebP `< 220 KB`)**:
+  - Generated Slide 1 (`16:9` `1376x768`) and encoded cleanly to [`public/images/services/employee-transportation.webp`](file:///d:/victor%20website/public/images/services/employee-transportation.webp) (`2048x878`, `176.5 KB`, pure white shuttle van, blank plate, no logos, middle-50% framing).
+  - Slide 2 (**Bus & Shuttle Transport**) hit `HTTP 429 RESOURCE_EXHAUSTED` (`quota resets after 4h57m31s`). Stopped cleanly before generating Slides 3–6 or wiring partial slider placeholders into `page.tsx`.
+- **Step 3 (`HeroSlider.tsx`)**:
+  - Prepared custom carousel client component [`src/app/sociallinks/HeroSlider.tsx`](file:///d:/victor%20website/src/app/sociallinks/HeroSlider.tsx) (600ms `translateX` infinite track, 5s autoplay, hover/focus/tab-visibility pause, bottom-left chip, `40px` desktop arrows, bottom-right dots + `32px` play/pause pill, touch swipe, Left/Right keyboard support, `prefers-reduced-motion` support, Slide 1 `priority` + Slide 2 `loading="eager"`, full `carousel`/`slide` ARIA attributes). Still unwired in `page.tsx` until Slides 2–6 generate after quota reset.
+
+## 28 November 2026 — `/sociallinks` Step 1 Safe Rollback Complete; Step 2 Wide Hero Image Generation Blocked on Quota
+
+Owner: Antigravity, at direct user request. Status: STOPPED AT STEP 2 (awaiting `generate_image` quota reset).
+
+- **Step 1 (Safe Rollback — COMPLETED & VERIFIED)**:
+  - Backed up `src/app/sociallinks/page.tsx` to `src/app/sociallinks/page.tsx.bak` and inspected `git diff`.
+  - Restored [`src/app/sociallinks/page.tsx`](file:///d:/victor%20website/src/app/sociallinks/page.tsx) hunk-by-hunk to the pre-strip layout: `280px` desktop (`200px` mobile) single hero banner (`28px`/`20px` radius), original page padding (`40px 64px 56px` / `22px` mobile), `40px` section gaps, `48px` (`36px` mobile) `Connect with Victor` headline, restored WhatsApp card (`p-[28px]`, `rounded-[24px]`, `48px` white tile), and restored 4 stacked social cards (`min-h-[200px]`, `p-[24px]`, `rounded-[20px]`, `48px` tile on top -> name -> description -> handle row).
+  - Preserved only the official brand-color icons (`Facebook #1877F2`, `LinkedIn #0A66C2`, Instagram radial gradient `#FEDA75..#4F5BD5`, `WhatsApp #25D366`, Website `#31326F` globe) in `1px #E2E5F0` soft-shadow white tiles plus the `26px` `#ECEEF7` hover arrow circles.
+  - Verified build & lint (`npm run type-check`, `npm run lint`, `npm run build` — `71/71` routes cleanly built) and captured Step 1 verification screenshots ([1440x780](file:///d:/victor%20website/docs/screenshots/sociallinks-step1-1440x780.png), [390x750](file:///d:/victor%20website/docs/screenshots/sociallinks-step1-390x750.png)).
+- **Step 2 & Step 3 (Stopped at Step 2 — Quota Exhausted)**:
+  - Probing `generate_image` for wide scene 1 (**Employee Transportation**) failed with `HTTP 429 RESOURCE_EXHAUSTED` (quota resets after `1h31m35s`). Also confirmed `generate_image` supports a maximum landscape ratio of `16:9` (not `21:9` directly), so `16:9` outputs will require vertical center cropping to `2048x878` (`21:9`).
+  - Stopped before building the Step 3 `HeroSlider` per *"If you cannot generate images, stop and tell me. No stock photos, hotlinks or placeholders."*
+
+## 28 November 2026 — `/sociallinks` Single-Screen Layout, 6-Tile Service Strip & Real Brand Icons
+
+Owner: Antigravity, at direct user request. Status: IMPLEMENTED (4 service images pending `generate_image` quota reset).
+
+Upgraded [`src/app/sociallinks/page.tsx`](file:///d:/victor%20website/src/app/sociallinks/page.tsx) per user instructions while keeping copy, links, handles, color tokens, `Plus Jakarta Sans`, header, SEO/meta tags, and other routes unchanged:
+
+- **Step 1 (Service Images — 2/6 Complete, 4 Pending Quota Reset)**:
+  - Generated, converted, and saved 2 new `1024x1280` (cropped `3:4 -> 4:5`) WebPs `< 150 KB` in `public/images/services/`:
+    - [`employee-transportation.webp`](file:///d:/victor%20website/public/images/services/employee-transportation.webp) (`69.6 KB`)
+    - [`airport-transfers.webp`](file:///d:/victor%20website/public/images/services/airport-transfers.webp) (`99.9 KB`)
+  - Blocked on `generate_image` quota (`HTTP 429 RESOURCE_EXHAUSTED`, resets in ~5h) for the remaining 4 tiles (`bus-shuttle-transport`, `event-transportation`, `chauffeur-luxury-travel`, `rent-a-car`). Temporarily pointing those 4 slots at existing files inside `public/images/services/` (`bus-shuttle-transport.webp`, `event-transportation.webp`, `chauffeur-luxury.webp`, `rent-a-car.webp`) until user says `continue` after reset.
+- **Step 2 & 3 (6-Tile Strip & Single-Screen `100dvh` Fit)**:
+  - Replaced single hero banner with a 6-tile `lg:grid-cols-6` strip (`flex-[0_1_400px]`, `10px` gap, `16px` radius, `object-cover object-center`, bottom-left white label chips, `scale-[1.04]` 300ms hover, `loading="eager"`). Uses horizontal `120x150` scroll-snap strip below `1024px`.
+  - Applied `clamp()` sizing across padding, gaps, header logo, `h1`/tagline/2-line paragraph, WhatsApp card, and 4 channel cards (`2x2` below `1024px`, hiding card descriptions below `640px` so `390x750` fits cleanly in `750px`).
+- **Step 4 (Official Brand-Color Icons)**:
+  - Inline SVGs (`55%` of `white` `1px #E2E5F0` rounded-`10px` tiles): Facebook `#1877F2`, LinkedIn `#0A66C2`, Instagram radial gradient (`#FEDA75`, `#FA7E1E`, `#D62976`, `#962FBF`, `#4F5BD5`), WhatsApp `#25D366`, Website globe `#31326F`. `26px` `#ECEEF7` arrow circles transition to `#31326F` + white arrow on hover.
+- **Step 5 (Verification & Screenshots)**:
+  - `npm run type-check`, `npm run lint`, and `npm run build` (`71/71` routes) all exited `0`.
+  - [`scripts/verify-sociallinks.mjs`](file:///d:/victor%20website/scripts/verify-sociallinks.mjs) passed all checks (`fitsHeight: true`, `fitsWidth: true`, `textOverflows: []`, `badImgs: []`, `eagerTileImgs: true`) against a fresh build on port `3101` across all 6 viewports:
+    - [1920x950](file:///d:/victor%20website/docs/screenshots/sociallinks-v3-1920x950.png)
+    - [1536x730](file:///d:/victor%20website/docs/screenshots/sociallinks-v3-1536x730.png)
+    - [1440x780](file:///d:/victor%20website/docs/screenshots/sociallinks-v3-1440x780.png)
+    - [1366x650](file:///d:/victor%20website/docs/screenshots/sociallinks-v3-1366x650.png)
+    - [1280x600](file:///d:/victor%20website/docs/screenshots/sociallinks-v3-1280x600.png)
+    - [390x750](file:///d:/victor%20website/docs/screenshots/sociallinks-v3-390x750.png)
+
+## 28 November 2026 — `/sociallinks` Rebuild Matching Exported Design with Victor Navy Theme
+
+Owner: Antigravity, at direct user request. Status: COMPLETED.
+
+Rebuilt [`src/app/sociallinks/page.tsx`](file:///d:/victor%20website/src/app/sociallinks/page.tsx) to match the design export using Victor's deep navy color system (`#15162F`, `#31326F`, `#F7F8FC`, `#FFFFFF`, `#E2E5F0`, `#ECEEF7`, `#5B5E73`) and `Plus Jakarta Sans` (400–800 with `system-ui` fallback), keeping changes scoped to `/sociallinks` plus verification assets:
+
+- **Color Palette & Logo Sampling**: Applied `--navy-950` `#15162F` and `#31326F` (`brand.indigo` in `src/content/brand.json`, sampled from the `"ictor"` letters of `public/brand/victor-original.png` `#31326F`/`#32326F`). Removed amber, purple gradients, glow effects, and the old dark footer/fleet-silhouette strip.
+- **Desktop (`>= 1100px`), Tablet (`640–1099px`), Mobile (`< 640px`)**: `max-w-[1152px]`, `40px 64px 56px` desktop padding (`22px` below `640px`), `40px` section gaps; horizontal header (`Victor Mobility Pvt. Ltd.` + `OFFICIAL CHANNELS`); rounded corporate fleet photo banner (`/images/india/corporate-hero.jpg`); 2-col intro (`Connect with Victor` + `Talk to our team` WhatsApp card); 4-col/2-col/1-col channel cards (Website, LinkedIn, Facebook, Instagram).
+- **SEO, Accessibility & Checks**: Scoped `metadataBase: new URL("https://victormobility.in")` and production `canonical`, `og:url`, `og:image`, and `twitter:image` URLs inside `src/app/sociallinks/page.tsx`. Verified via `npm run type-check`, `npm run lint`, `npm run build` (71/71 routes), and `node scripts/verify-sociallinks.mjs` (`1280px`, `768px`, `390px`, `320px`).
+- **Screenshots**:
+  - [Desktop 1280px](file:///d:/victor%20website/docs/screenshots/sociallinks-navy-1280.png)
+  - [Mobile 390px](file:///d:/victor%20website/docs/screenshots/sociallinks-navy-390.png)
+
 ## 24 November 2026 — Refined Services Hub Corridor Card Layout
 
 Owner: Antigravity, at user request. Status: COMPLETED.

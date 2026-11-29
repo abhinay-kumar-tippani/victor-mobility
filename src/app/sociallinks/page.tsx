@@ -1,457 +1,318 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight, Globe } from "lucide-react";
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://victormobility.in"),
   title: "Connect with Victor | Official Channels",
   description:
     "Official destinations for Victor Mobility Pvt. Ltd. Connect with us on our Website, LinkedIn, Facebook, Instagram, and WhatsApp.",
-  alternates: { canonical: "/sociallinks" },
+  alternates: { canonical: "https://victormobility.in/sociallinks" },
   robots: { index: true, follow: true },
   openGraph: {
     title: "Connect with Victor | Official Channels",
     description:
       "Stay connected with Victor Mobility Pvt. Ltd. for the latest corporate mobility updates, fleet additions, and company announcements.",
-    url: "/sociallinks",
+    url: "https://victormobility.in/sociallinks",
     type: "website",
+    images: [
+      {
+        url: "https://victormobility.in/images/india/corporate-hero.jpg",
+        width: 1376,
+        height: 768,
+        alt: "Victor Mobility corporate fleet vehicles",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Connect with Victor | Official Channels",
+    description:
+      "Official destinations for Victor Mobility Pvt. Ltd. Connect with us on our Website, LinkedIn, Facebook, Instagram, and WhatsApp.",
+    images: ["https://victormobility.in/images/india/corporate-hero.jpg"],
   },
 };
 
-interface SocialDestination {
+export const viewport: Viewport = {
+  themeColor: "#15162F",
+  width: "device-width",
+  initialScale: 1,
+};
+
+interface ChannelCard {
   id: string;
   name: string;
   description: string;
+  handle: string;
   href: string;
-  renderIcon: () => React.ReactNode;
+  icon: React.ReactNode;
 }
 
-/**
- * 1. Official Website Icon
- * Professional globe icon in white on Victor's signature navy & purple brand gradient.
- * Perfectly centered in a 24x24 viewBox.
- */
-function WebsiteOfficialIcon() {
+function WhatsAppBrandIcon() {
   return (
-    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#15162F] via-[#2E2866] to-[#7C3AED] text-white shadow-xs transition-transform duration-200 group-hover:scale-105 sm:h-14 sm:w-14">
-      <svg
-        className="h-6 w-6 fill-none stroke-current stroke-2 sm:h-7 sm:w-7"
-        viewBox="0 0 24 24"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <circle cx="12" cy="12" r="10" />
-        <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
-        <path d="M2 12h20" />
-      </svg>
-    </div>
+    <svg
+      className="h-[55%] w-[55%]"
+      viewBox="0 0 24 24"
+      fill="#25D366"
+      aria-hidden="true"
+    >
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+    </svg>
   );
 }
 
-/**
- * 2. Official LinkedIn Icon
- * Official white 'in' mark on LinkedIn brand blue (#0A66C2).
- * Perfectly centered in a 24x24 viewBox.
- */
-function LinkedInOfficialIcon() {
+function LinkedInBrandIcon() {
   return (
-    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0A66C2] text-white shadow-xs transition-transform duration-200 group-hover:scale-105 sm:h-14 sm:w-14">
-      <svg
-        className="h-6 w-6 fill-current sm:h-7 sm:w-7"
-        viewBox="0 0 24 24"
-        aria-hidden="true"
-      >
-        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z" />
-      </svg>
-    </div>
+    <svg
+      className="h-[55%] w-[55%]"
+      viewBox="0 0 24 24"
+      fill="#0A66C2"
+      aria-hidden="true"
+    >
+      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z" />
+    </svg>
   );
 }
 
-/**
- * 3. Official Facebook Icon
- * Official white 'f' symbol on Facebook brand blue (#0866FF).
- * Perfectly centered in a 24x24 viewBox.
- */
-function FacebookOfficialIcon() {
+function FacebookBrandIcon() {
   return (
-    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0866FF] text-white shadow-xs transition-transform duration-200 group-hover:scale-105 sm:h-14 sm:w-14">
-      <svg
-        className="h-6 w-6 fill-current sm:h-7 sm:w-7"
-        viewBox="0 0 24 24"
-        aria-hidden="true"
-      >
-        <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.52-.14-2.71-.14-2.84 0-4.79 1.73-4.79 4.92v2.58H7v4h3V22h4v-8.5z" />
-      </svg>
-    </div>
+    <svg
+      className="h-[55%] w-[55%]"
+      viewBox="0 0 24 24"
+      fill="#1877F2"
+      aria-hidden="true"
+    >
+      <path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" />
+    </svg>
   );
 }
 
-/**
- * 4. Official Instagram Icon
- * Official camera glyph in crisp white on Instagram's recognizable multi-colour gradient.
- * Perfectly centered in a 24x24 viewBox.
- */
-function InstagramOfficialIcon() {
+function InstagramBrandIcon() {
   return (
-    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-tr from-[#FFB703] via-[#FD1D1D] to-[#833AB4] text-white shadow-xs transition-transform duration-200 group-hover:scale-105 sm:h-14 sm:w-14">
-      <svg
-        className="h-6 w-6 fill-current sm:h-7 sm:w-7"
-        viewBox="0 0 24 24"
-        aria-hidden="true"
-      >
-        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-      </svg>
-    </div>
+    <svg
+      className="h-[55%] w-[55%]"
+      viewBox="0 0 24 24"
+      fill="url(#ig-brand-gradient)"
+      aria-hidden="true"
+    >
+      <defs>
+        <radialGradient id="ig-brand-gradient" cx="30%" cy="107%" r="150%">
+          <stop offset="0%" stopColor="#FEDA75" />
+          <stop offset="25%" stopColor="#FA7E1E" />
+          <stop offset="50%" stopColor="#D62976" />
+          <stop offset="75%" stopColor="#962FBF" />
+          <stop offset="100%" stopColor="#4F5BD5" />
+        </radialGradient>
+      </defs>
+      <path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077" />
+    </svg>
   );
 }
 
-/**
- * 5. Official WhatsApp Icon
- * Official phone and chat-bubble symbol on WhatsApp brand green (#25D366).
- * From official Simple Icons specification.
- */
-function WhatsAppOfficialIcon() {
-  return (
-    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#25D366] text-white shadow-xs transition-transform duration-200 group-hover:scale-105 sm:h-14 sm:w-14">
-      <svg
-        className="h-6 w-6 fill-current sm:h-7 sm:w-7"
-        viewBox="0 0 24 24"
-        aria-hidden="true"
-      >
-        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
-      </svg>
-    </div>
-  );
-}
-
-/**
- * All five destinations in exact requested order:
- * 1. Website
- * 2. LinkedIn
- * 3. Facebook
- * 4. Instagram
- * 5. WhatsApp
- */
-const SOCIAL_DESTINATIONS: SocialDestination[] = [
+const CHANNEL_CARDS: ChannelCard[] = [
   {
     id: "website",
     name: "Website",
     description: "Explore our services and fleet.",
+    handle: "victormobility.in",
     href: "https://victormobility.in/",
-    renderIcon: WebsiteOfficialIcon,
+    icon: (
+      <Globe
+        className="h-[55%] w-[55%] text-[#31326F]"
+        strokeWidth={1.9}
+        aria-hidden="true"
+      />
+    ),
   },
   {
     id: "linkedin",
     name: "LinkedIn",
     description: "Corporate updates, insights and opportunities",
+    handle: "/company/victormobility",
     href: "https://www.linkedin.com/company/victormobility",
-    renderIcon: LinkedInOfficialIcon,
+    icon: <LinkedInBrandIcon />,
   },
   {
     id: "facebook",
     name: "Facebook",
     description: "News, events and company updates",
-    href: "https://www.facebook.com/victormobility.in",
-    renderIcon: FacebookOfficialIcon,
+    handle: "/victormobility.in",
+    href: "https://www.facebook.com/victormobility",
+    icon: <FacebookBrandIcon />,
   },
   {
     id: "instagram",
     name: "Instagram",
     description: "Our journeys, people and highlights",
+    handle: "@victormobility.in",
     href: "https://www.instagram.com/victormobility.in",
-    renderIcon: InstagramOfficialIcon,
-  },
-  {
-    id: "whatsapp",
-    name: "WhatsApp",
-    description: "Quick connect with our team",
-    href: "https://wa.me/919100777768",
-    renderIcon: WhatsAppOfficialIcon,
+    icon: <InstagramBrandIcon />,
   },
 ];
 
 export default function SocialLinksPage() {
   return (
-    <div className="relative flex min-h-[100dvh] w-full flex-col justify-between overflow-x-hidden bg-[#FAF9FE] text-[#15162F] selection:bg-purple-100 selection:text-purple-900">
-      {/* Top subtle ambient lavender gradient */}
-      <div
-        className="pointer-events-none absolute -right-20 -top-20 h-96 w-96 rounded-full bg-purple-200/20 blur-3xl"
-        aria-hidden="true"
-      />
-
-      {/* Main Centered Content Area */}
-      <main className="relative z-10 mx-auto flex w-full max-w-[1240px] flex-1 flex-col px-4 pt-6 sm:px-6 sm:pt-8 lg:px-8 lg:pt-8">
-        {/* ========================================================================= */}
-        {/* DESKTOP HEADER (Top Left aligned logo & company name)                     */}
-        {/* ========================================================================= */}
-        <header className="hidden lg:block">
-          <Link
+    <div
+      className={`${plusJakartaSans.className} min-h-screen w-full bg-[#F7F8FC] p-[22px] text-[#15162F] antialiased sm:px-[40px] sm:pt-[32px] sm:pb-[48px] min-[1100px]:px-[64px] min-[1100px]:pt-[40px] min-[1100px]:pb-[56px]`}
+      style={{
+        fontFamily: `${plusJakartaSans.style.fontFamily}, system-ui, sans-serif`,
+      }}
+    >
+      <div className="mx-auto flex w-full max-w-[1152px] flex-col gap-[24px] sm:gap-[32px] min-[1100px]:gap-[40px]">
+        {/* 1. Header */}
+        <header className="flex items-center justify-between gap-4">
+          <a
             href="https://victormobility.in"
-            className="group inline-flex flex-col items-start rounded-lg p-1 -m-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-600"
-            aria-label="Visit Victor Mobility website"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Victor Mobility Pvt. Ltd. — Visit official website"
+            className="inline-flex min-h-[44px] flex-col items-start justify-center gap-0.5 rounded-lg transition-opacity duration-150 hover:opacity-85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#31326F] sm:flex-row sm:items-center sm:gap-2.5"
           >
-            {/* Simple Victor wordmark logo without horse */}
-            <div className="relative h-12 w-44">
-              <Image
-                src="/brand/victor-simple.png"
-                alt="Victor"
-                fill
-                priority
-                className="object-contain object-left"
-              />
-            </div>
-            {/* Company legal name */}
-            <span className="mt-1 text-[13px] font-semibold tracking-tight text-slate-800 transition-colors group-hover:text-violet-700">
+            <Image
+              src="/brand/victor-simple.png"
+              alt="Victor"
+              width={2172}
+              height={724}
+              priority
+              className="h-[24px] w-auto object-contain object-left sm:h-[28px]"
+            />
+            <span className="text-[12px] font-medium leading-tight text-[#5B5E73] sm:pt-[1px] sm:text-[13px]">
               Victor Mobility Pvt. Ltd.
             </span>
-          </Link>
+          </a>
+
+          <span className="shrink-0 whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.16em] text-[#31326F] sm:text-[12px]">
+            OFFICIAL CHANNELS
+          </span>
         </header>
 
-        {/* ========================================================================= */}
-        {/* MOBILE HEADER (Centered logo & company name matching mobile reference)     */}
-        {/* ========================================================================= */}
-        <header className="flex flex-col items-center text-center lg:hidden">
-          <Link
-            href="https://victormobility.in"
-            className="group flex flex-col items-center rounded-lg p-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-600"
-            aria-label="Visit Victor Mobility website"
+        <main
+          id="main-content"
+          className="flex flex-col gap-[24px] sm:gap-[32px] min-[1100px]:gap-[40px]"
+        >
+          {/* 2. Restored large hero banner (replaced with 6-slide slider once wide images are generated) */}
+          <div className="relative h-[200px] w-full overflow-hidden rounded-[20px] sm:h-[240px] sm:rounded-[24px] min-[1100px]:h-[280px] min-[1100px]:rounded-[28px]">
+            <Image
+              src="/images/india/corporate-hero.jpg"
+              alt="Victor Mobility executive sedans and passenger coach outside a glass corporate campus"
+              fill
+              priority
+              sizes="(min-width: 1100px) 1152px, 100vw"
+              className="object-cover object-center min-[1100px]:object-[50%_72%]"
+            />
+          </div>
+
+          {/* 3. Intro row */}
+          <section
+            aria-labelledby="connect-heading"
+            className="grid grid-cols-1 gap-[24px] sm:gap-[28px] min-[1100px]:grid-cols-2 min-[1100px]:items-center min-[1100px]:gap-[32px]"
           >
-            <div className="relative h-11 w-40">
-              <Image
-                src="/brand/victor-simple.png"
-                alt="Victor"
-                fill
-                priority
-                className="object-contain"
-              />
-            </div>
-            <span className="mt-0.5 text-xs font-semibold tracking-tight text-slate-800">
-              Victor Mobility Pvt. Ltd.
-            </span>
-          </Link>
-        </header>
-
-        {/* ========================================================================= */}
-        {/* HERO SECTION: Typography on Left & Complete Vehicle Image on Right         */}
-        {/* ========================================================================= */}
-        <section className="mt-4 sm:mt-6 lg:mt-6">
-          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
-            {/* Left Column: Eyebrow, Heading with Logo, Tagline & Copy */}
-            <div className="text-center lg:col-span-6 lg:text-left">
-              <span className="inline-block text-[11px] font-extrabold tracking-[0.22em] text-[#543571] uppercase sm:text-xs">
-                OFFICIAL CHANNELS
-              </span>
-
-              {/* Main Heading: "Connect with [Simple Victor Logo]" on the SAME horizontal line */}
-              <div className="mt-2 flex items-center justify-center lg:justify-start">
-                <h1 className="inline-flex flex-nowrap items-center text-[23px] font-black tracking-tight text-[#15162F] min-[360px]:text-[26px] min-[390px]:text-[28px] sm:text-[34px] lg:text-[40px] xl:text-[42px] leading-tight whitespace-nowrap">
-                  <span className="shrink-0">Connect with</span>
-                  <span className="relative ml-2 inline-flex shrink-0 items-center min-[360px]:ml-2.5 lg:ml-3">
-                    <Image
-                      src="/brand/victor-simple.png"
-                      alt="Victor"
-                      width={2172}
-                      height={724}
-                      priority
-                      className="h-[28px] w-auto min-[360px]:h-[31px] min-[390px]:h-[33px] sm:h-[40px] lg:h-[46px] xl:h-[48px] object-contain"
-                    />
-                  </span>
-                </h1>
-              </div>
-
-              <p className="mt-1 text-sm font-medium italic text-[#15162F] sm:text-base lg:mt-1.5 lg:text-[17px]">
+            {/* Left copy */}
+            <div>
+              <h1
+                id="connect-heading"
+                className="text-[36px] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#15162F] sm:text-[42px] min-[1100px]:text-[48px]"
+              >
+                Connect with Victor
+              </h1>
+              <p className="mt-[12px] text-[18px] font-bold leading-[1.3] text-[#31326F] sm:text-[20px]">
                 On Time Every Time.
               </p>
-
-              <p className="mx-auto mt-3 max-w-lg text-xs leading-relaxed text-slate-600 sm:text-sm sm:leading-relaxed lg:mx-0 lg:mt-3.5 lg:max-w-md">
+              <p className="mt-[14px] max-w-[480px] text-[16px] font-normal leading-[1.6] text-[#5B5E73] sm:text-[17px]">
                 Stay connected with us for the latest updates, service announcements, fleet additions, and company news.
               </p>
             </div>
 
-            {/* Right Column: Hero Vehicle Artwork (Desktop) */}
-            {/* Shows complete vehicle: front, rear, body, roof and wheels on pavement */}
-            <div className="relative hidden lg:col-span-6 lg:block">
-              <div className="relative aspect-[1025/717] w-full overflow-hidden">
-                <Image
-                  src="/images/hero-vehicle-desktop-perfect.png"
-                  alt="Victor Mobility premium fleet vehicle outside corporate headquarters"
-                  fill
-                  priority
-                  sizes="(min-width: 1024px) 650px, 100vw"
-                  className="object-contain object-right"
-                />
+            {/* Right WhatsApp hero card */}
+            <a
+              href="https://wa.me/919100777768"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Talk to our team on WhatsApp (+91 91007 77768)"
+              className="group flex flex-col gap-[18px] rounded-[24px] bg-[#31326F] p-[24px] text-white transition-all duration-150 hover:-translate-y-[2px] hover:shadow-[0_10px_24px_rgba(21,22,47,0.08)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#31326F] sm:p-[28px]"
+            >
+              <div className="flex items-center gap-[14px]">
+                <span className="flex h-[48px] w-[48px] shrink-0 items-center justify-center rounded-[14px] border border-[#E2E5F0] bg-white shadow-[0_1px_2px_rgba(21,22,47,0.06)]">
+                  <WhatsAppBrandIcon />
+                </span>
+                <span className="text-[22px] font-extrabold leading-[1.2] tracking-[-0.02em] text-white sm:text-[24px]">
+                  Talk to our team
+                </span>
               </div>
-            </div>
 
-            {/* Mobile Hero Vehicle Artwork */}
-            {/* Full unclipped vehicle in landscape card with generous ground clearance */}
-            <div className="mt-4 w-full lg:hidden">
-              <div className="relative mx-auto aspect-[4/3] w-full max-w-[340px] overflow-hidden rounded-2xl shadow-sm">
-                <Image
-                  src="/images/hero-vehicle-mobile-perfect.png"
-                  alt="Victor Mobility premium fleet vehicle outside corporate headquarters"
-                  fill
-                  priority
-                  sizes="(max-width: 768px) 340px, 100vw"
-                  className="object-contain"
+              <p className="text-[15px] font-semibold leading-[1.45] text-white sm:text-[16px]">
+                Quick connect on WhatsApp ·{" "}
+                <span className="whitespace-nowrap">+91 91007 77768</span>
+              </p>
+
+              <span className="inline-flex h-[44px] w-fit items-center gap-2 rounded-full bg-white px-[22px] text-[14px] font-bold text-[#31326F]">
+                <span>Open WhatsApp</span>
+                <ArrowRight
+                  className="h-4 w-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5"
+                  strokeWidth={2}
+                  aria-hidden="true"
                 />
-              </div>
-            </div>
-          </div>
-        </section>
+              </span>
+            </a>
+          </section>
 
-        {/* ========================================================================= */}
-        {/* SOCIAL MEDIA CARDS: 5-Card Grid on Desktop, Stacked on Mobile             */}
-        {/* ========================================================================= */}
-        <section
-          aria-label="Official Social Media Channels"
-          className="mt-8 mb-10 sm:mt-10 sm:mb-12 lg:mt-8 lg:mb-10"
-        >
-          {/* Desktop 5-Card Horizontal Row (Website, LinkedIn, Facebook, Instagram, WhatsApp) */}
-          <div className="hidden grid-cols-5 gap-3.5 lg:grid lg:gap-4 xl:gap-5">
-            {SOCIAL_DESTINATIONS.map(({ id, name, description, href, renderIcon }) => {
-              const IconComponent = renderIcon;
-              return (
+          {/* 4. Channel cards */}
+          <section aria-label="Official Channels">
+            <div className="grid grid-cols-1 gap-[16px] sm:grid-cols-2 sm:gap-[20px] min-[1100px]:grid-cols-4">
+              {CHANNEL_CARDS.map((card) => (
                 <a
-                  key={id}
-                  href={href}
-                  className="group relative flex flex-col items-center justify-between rounded-3xl border border-purple-50/80 bg-white p-5 xl:p-6 text-center shadow-[0_12px_36px_rgba(124,58,237,0.06),0_4px_12px_rgba(0,0,0,0.02)] transition-all duration-300 hover:-translate-y-1.5 hover:border-violet-200 hover:shadow-[0_20px_42px_rgba(124,58,237,0.13)] focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-600"
+                  key={card.id}
+                  href={card.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex min-h-[200px] flex-col gap-[12px] rounded-[20px] border border-[#E2E5F0] bg-[#FFFFFF] p-[24px] transition-all duration-150 hover:-translate-y-[2px] hover:shadow-[0_10px_24px_rgba(21,22,47,0.08)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#31326F]"
                 >
-                  {/* Top: Official Platform Icon */}
-                  <div className="shrink-0">
-                    <IconComponent />
-                  </div>
+                  <span className="flex h-[48px] w-[48px] shrink-0 items-center justify-center rounded-[14px] border border-[#E2E5F0] bg-white shadow-[0_1px_2px_rgba(21,22,47,0.06)]">
+                    {card.icon}
+                  </span>
 
-                  {/* Middle: Platform Name and Description */}
-                  <div className="mt-4 flex flex-1 flex-col justify-center">
-                    <h2 className="text-lg font-bold text-[#15162F] transition-colors group-hover:text-violet-700">
-                      {name}
+                  <div className="flex flex-col gap-[6px]">
+                    <h2 className="text-[18px] font-bold leading-[1.3] text-[#15162F]">
+                      {card.name}
                     </h2>
-                    <p className="mt-1.5 text-xs leading-relaxed text-slate-500 min-h-[36px]">
-                      {description}
+                    <p className="text-[14px] font-normal leading-[1.45] text-[#5B5E73]">
+                      {card.description}
                     </p>
                   </div>
 
-                  {/* Bottom: Lavender circular arrow button */}
-                  <div className="mt-5 flex h-9 w-9 items-center justify-center rounded-full bg-[#F3EFFC] text-[#7C3AED] transition-all duration-300 group-hover:bg-[#7C3AED] group-hover:text-white group-hover:shadow-xs">
-                    <ArrowRight
-                      className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
-                      strokeWidth={2.5}
-                    />
+                  <div className="mt-auto flex items-center justify-between gap-2 pt-[8px]">
+                    <span className="min-w-0 font-semibold leading-none text-[#5B5E73] text-[13px] break-words">
+                      {card.handle.includes("/") ? (
+                        <>
+                          {card.handle.slice(0, card.handle.lastIndexOf("/") + 1)}
+                          <wbr />
+                          {card.handle.slice(card.handle.lastIndexOf("/") + 1)}
+                        </>
+                      ) : (
+                        card.handle
+                      )}
+                    </span>
+                    <span className="flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-full bg-[#ECEEF7] text-[#15162F] transition-colors duration-150 group-hover:bg-[#31326F] group-hover:text-white">
+                      <ArrowRight
+                        className="h-[14px] w-[14px] transition-transform duration-150 group-hover:translate-x-[1px]"
+                        strokeWidth={2}
+                        aria-hidden="true"
+                      />
+                    </span>
                   </div>
                 </a>
-              );
-            })}
-          </div>
-
-          {/* Mobile Vertically Stacked 5 Cards */}
-          <div className="flex flex-col gap-2.5 lg:hidden">
-            {SOCIAL_DESTINATIONS.map(({ id, name, description, href, renderIcon }) => {
-              const IconComponent = renderIcon;
-              return (
-                <a
-                  key={id}
-                  href={href}
-                  className="group flex min-h-[64px] items-center justify-between rounded-2xl border border-purple-50/80 bg-white px-3.5 py-3 shadow-[0_4px_16px_rgba(124,58,237,0.04)] transition-all duration-200 active:scale-[0.985] active:bg-violet-50/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-600"
-                >
-                  <div className="flex min-w-0 items-center gap-3.5 pr-2">
-                    {/* Official Platform Icon on left */}
-                    <div className="shrink-0">
-                      <IconComponent />
-                    </div>
-
-                    {/* Platform Name and Description in middle */}
-                    <div className="min-w-0 text-left">
-                      <h2 className="text-sm font-bold text-[#15162F]">
-                        {name}
-                      </h2>
-                      <p className="truncate text-[11px] text-slate-500">
-                        {description}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Circular Right Arrow on right */}
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F3EFFC] text-[#7C3AED] transition-colors group-hover:bg-[#7C3AED] group-hover:text-white">
-                    <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.5} />
-                  </div>
-                </a>
-              );
-            })}
-          </div>
-        </section>
-      </main>
-
-      {/* ========================================================================= */}
-      {/* FOOTER: Layered Flowing Purple Waves & Midnight Navy Surface              */}
-      {/* ========================================================================= */}
-      <footer className="relative mt-auto w-full bg-[#0B0824] text-white">
-        {/* Layered Flowing Waves at the top of the footer */}
-        <div className="relative -mt-8 w-full overflow-hidden leading-none sm:-mt-10 lg:-mt-14">
-          <svg
-            viewBox="0 0 1440 90"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className="block h-10 w-full sm:h-14 lg:h-18"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            {/* Background Layer: Smooth Purple Ribbon Wave */}
-            <path
-              d="M0,32 C320,78 540,8 920,42 C1180,66 1360,22 1440,16 L1440,90 L0,90 Z"
-              fill="url(#footer-wave-purple)"
-              opacity="0.95"
-            />
-            {/* Foreground Layer: Midnight Navy Base Wave */}
-            <path
-              d="M0,50 C280,22 620,68 1060,32 C1240,16 1370,46 1440,40 L1440,90 L0,90 Z"
-              fill="#0B0824"
-            />
-            <defs>
-              <linearGradient id="footer-wave-purple" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#8B5CF6" />
-                <stop offset="50%" stopColor="#7C3AED" />
-                <stop offset="100%" stopColor="#4C1D95" />
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
-
-        {/* Footer Content Area */}
-        <div className="relative mx-auto flex w-full max-w-[1240px] flex-col items-center justify-between px-4 pb-7 pt-2 sm:px-6 sm:pb-8 lg:flex-row lg:px-8 lg:pb-8">
-          {/* Desktop Left / Mobile Centered: Location Icon, Company Name, Tagline */}
-          <div className="flex flex-col items-center gap-1.5 text-center sm:gap-2 lg:flex-row lg:items-center lg:text-left">
-            <Link
-              href="https://victormobility.in"
-              className="flex items-center gap-2 rounded-sm hover:opacity-90 focus:outline-none focus-visible:ring-1 focus-visible:ring-violet-400"
-              aria-label="Victor Mobility Pvt. Ltd. website"
-            >
-              <MapPin className="h-4 w-4 text-[#8B5CF6] shrink-0" aria-hidden="true" />
-              <span className="text-xs font-semibold tracking-wide text-white sm:text-sm">
-                Victor Mobility Pvt. Ltd.
-              </span>
-            </Link>
-            <span className="hidden text-violet-400/60 lg:inline" aria-hidden="true">
-              |
-            </span>
-            <span className="text-xs font-medium italic text-[#A78BFA] sm:text-sm">
-              On Time Every Time.
-            </span>
-          </div>
-
-          {/* Desktop Right: Fleet Line-Art Illustrations (Sedan, SUV, Bus) */}
-          <div className="mt-3 hidden items-center gap-4 lg:mt-0 lg:flex">
-            <Image
-              src="/images/footer-fleet-silhouettes-2x.png"
-              alt="Victor Mobility Fleet: Sedan, SUV, Bus"
-              width={220}
-              height={42}
-              className="h-5 w-auto object-contain opacity-90"
-            />
-          </div>
-        </div>
-      </footer>
+              ))}
+            </div>
+          </section>
+        </main>
+      </div>
     </div>
   );
 }
