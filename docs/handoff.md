@@ -1,6 +1,29 @@
 # Handoff
 
-## 29 November 2026 — `/sociallinks` Wide Service Hero Slider: 2/6 Images Ready, Slides 3–6 Blocked on Quota
+## 29 November 2026 — `/sociallinks` Header & Heading Logo Updates
+
+Owner: Antigravity, at direct user request. Status: COMPLETED & VERIFIED.
+
+1. **Header Top-Left Brand Logo**:
+   - Replaced the simple text and sub-label ("Victor" + "Victor Mobility Pvt. Ltd.") with Victor's authoritative official logo using `<BrandLogo className="h-[56px] sm:h-[72px] min-[1100px]:h-[88px] aspect-[810/430] mix-blend-multiply" />` (matching the home page `/` header).
+   - Removed excessive top page padding (`pt-[40px] -> pt-[24px]` on desktop, `pt-[22px] -> pt-[14px]` on mobile) and tightened the gap below the header (`gap-[40px] -> gap-[28px]` on desktop, `gap-[24px] -> gap-[18px]` on mobile) so the logo expands from `48px` to `88px` on desktop and from `40px` to `56px` on mobile.
+   - The winged Pegasus, "Victor" typography, ® mark, and "On Time Every Time." tagline are now large, sharp, and clearly readable across all devices without pushing the rest of the page down.
+2. **Hero Heading "Connect with [simple-victor.png]"**:
+   - Replaced plain text "Victor" in the `h1` with `simple-victor.png`.
+   - Trimmed transparent padding from the wordmark asset to create a pixel-perfect `1985×546` asset saved at both [`public/simple-victor.png`](file:///d:/victor%20website/public/simple-victor.png) and `public/brand/simple-victor.png`.
+   - Sized the image at `h-[28px] sm:h-[34px] min-[1100px]:h-[38px]` with `items-center gap-x-2 sm:gap-x-2.5 min-[1100px]:gap-x-3`, precisely matching the cap-height and baseline of the "Connect with" text across mobile (`36px`), tablet (`42px`), and desktop (`48px`).
+3. **Verification**:
+   - `npm run type-check`: 0 errors.
+   - `npm run lint`: 0 warnings or errors.
+   - `npm run build`: 71/71 static pages generated successfully.
+   - Playwright automated check passed across `1920x950`, `1440x780`, `1100x700`, and `390x844` with zero horizontal overflow.
+   - Captured screenshots:
+     - Header close-up: [`docs/screenshots/sociallinks-header-1440.png`](file:///d:/victor%20website/docs/screenshots/sociallinks-header-1440.png)
+     - Heading close-up: [`docs/screenshots/sociallinks-heading-1440.png`](file:///d:/victor%20website/docs/screenshots/sociallinks-heading-1440.png)
+     - Full desktop: [`docs/screenshots/sociallinks-update-1440x780.png`](file:///d:/victor%20website/docs/screenshots/sociallinks-update-1440x780.png)
+     - Full mobile: [`docs/screenshots/sociallinks-update-390x844.png`](file:///d:/victor%20website/docs/screenshots/sociallinks-update-390x844.png)
+
+## 29 November 2026 — `/sociallinks` Wide Service Hero Slider: 5/6 Images Ready, Slide 6 Blocked on Quota
 
 Owner: Antigravity, at direct user request. Status: STOPPED AT STEP 2 (2/6 wide images done, 4/6 blocked for `4h50m13s`).
 

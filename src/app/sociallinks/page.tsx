@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import Image from "next/image";
 import { ArrowRight, Globe } from "lucide-react";
+import BrandLogo from "@/components/brand/BrandLogo";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -160,32 +161,22 @@ const CHANNEL_CARDS: ChannelCard[] = [
 export default function SocialLinksPage() {
   return (
     <div
-      className={`${plusJakartaSans.className} min-h-screen w-full bg-[#F7F8FC] p-[22px] text-[#15162F] antialiased sm:px-[40px] sm:pt-[32px] sm:pb-[48px] min-[1100px]:px-[64px] min-[1100px]:pt-[40px] min-[1100px]:pb-[56px]`}
+      className={`${plusJakartaSans.className} min-h-screen w-full bg-[#F7F8FC] px-[20px] pt-[14px] pb-[32px] text-[#15162F] antialiased sm:px-[40px] sm:pt-[20px] sm:pb-[48px] min-[1100px]:px-[64px] min-[1100px]:pt-[24px] min-[1100px]:pb-[56px]`}
       style={{
         fontFamily: `${plusJakartaSans.style.fontFamily}, system-ui, sans-serif`,
       }}
     >
-      <div className="mx-auto flex w-full max-w-[1152px] flex-col gap-[24px] sm:gap-[32px] min-[1100px]:gap-[40px]">
+      <div className="mx-auto flex w-full max-w-[1152px] flex-col gap-[18px] sm:gap-[24px] min-[1100px]:gap-[28px]">
         {/* 1. Header */}
         <header className="flex items-center justify-between gap-4">
           <a
             href="https://victormobility.in"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Victor Mobility Pvt. Ltd. — Visit official website"
-            className="inline-flex min-h-[44px] flex-col items-start justify-center gap-0.5 rounded-lg transition-opacity duration-150 hover:opacity-85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#31326F] sm:flex-row sm:items-center sm:gap-2.5"
+            aria-label="Victor Mobility — Visit official website"
+            className="inline-flex items-center rounded-lg transition-opacity duration-150 hover:opacity-85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#31326F]"
           >
-            <Image
-              src="/brand/victor-simple.png"
-              alt="Victor"
-              width={2172}
-              height={724}
-              priority
-              className="h-[24px] w-auto object-contain object-left sm:h-[28px]"
-            />
-            <span className="text-[12px] font-medium leading-tight text-[#5B5E73] sm:pt-[1px] sm:text-[13px]">
-              Victor Mobility Pvt. Ltd.
-            </span>
+            <BrandLogo className="h-[56px] sm:h-[72px] min-[1100px]:h-[88px] aspect-[810/430] mix-blend-multiply" />
           </a>
 
           <span className="shrink-0 whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.16em] text-[#31326F] sm:text-[12px]">
@@ -218,9 +209,19 @@ export default function SocialLinksPage() {
             <div>
               <h1
                 id="connect-heading"
-                className="text-[36px] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#15162F] sm:text-[42px] min-[1100px]:text-[48px]"
+                className="inline-flex flex-wrap items-center gap-x-2 text-[36px] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#15162F] sm:gap-x-2.5 sm:text-[42px] min-[1100px]:gap-x-3 min-[1100px]:text-[48px]"
               >
-                Connect with Victor
+                <span className="shrink-0">Connect with</span>
+                <span className="inline-flex shrink-0 items-center">
+                  <Image
+                    src="/simple-victor.png"
+                    alt="Victor"
+                    width={1985}
+                    height={546}
+                    priority
+                    className="h-[28px] w-auto object-contain sm:h-[34px] min-[1100px]:h-[38px]"
+                  />
+                </span>
               </h1>
               <p className="mt-[12px] text-[18px] font-bold leading-[1.3] text-[#31326F] sm:text-[20px]">
                 On Time Every Time.
