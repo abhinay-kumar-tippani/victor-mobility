@@ -1,5 +1,17 @@
 # Handoff
 
+## 29 November 2026 — `/sociallinks` Wide Service Hero Slider: 2/6 Images Ready, Slides 3–6 Blocked on Quota
+
+Owner: Antigravity, at direct user request. Status: STOPPED AT STEP 2 (2/6 wide images done, 4/6 blocked for `4h50m13s`).
+
+- **Step 1 (Safe Rollback)**: Intact (`src/app/sociallinks/page.tsx.bak` saved; [`page.tsx`](file:///d:/victor%20website/src/app/sociallinks/page.tsx) holds the restored large-hero layout with official brand icons).
+- **Step 2 (Wide Images `2048x878` WebP `< 220 KB`)**:
+  - Generated and encoded cleanly (`16:9` `1376x768` center-cropped to `2048x878`, zero logos/badges/plates, pure white vehicles):
+    1. [`public/images/services/employee-transportation.webp`](file:///d:/victor%20website/public/images/services/employee-transportation.webp) (`2048x878`, `176.5 KB`)
+    2. [`public/images/services/bus-shuttle-transport.webp`](file:///d:/victor%20website/public/images/services/bus-shuttle-transport.webp) (`2048x878`, `168.0 KB`)
+  - Slide 3 (**Event Transportation**) hit `HTTP 429 RESOURCE_EXHAUSTED` (quota resets after `4h50m13s`). Slides 3–6 stopped cleanly without stock photos/placeholders.
+- **Step 3 (`HeroSlider.tsx`)**: Ready in [`src/app/sociallinks/HeroSlider.tsx`](file:///d:/victor%20website/src/app/sociallinks/HeroSlider.tsx) (polished to avoid setting both `priority` and `loading="eager"`, and using clean `<button aria-current>` dots inside `role="group"`). Still unwired in `page.tsx` until all 6 wide images finish generating.
+
 ## 29 November 2026 — `/sociallinks` Wide Service Hero Slider: Slide 1 Ready, Slides 2–6 Blocked on Image Quota
 
 Owner: Antigravity, at direct user request. Status: STOPPED AT STEP 2 (1/6 wide images done, 5/6 blocked for `4h57m31s`).
