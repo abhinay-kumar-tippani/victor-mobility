@@ -58,7 +58,7 @@ export default function RootPage() {
               aria-label={country.action}
               className="group block overflow-hidden rounded-2xl border border-brand-soft-neutral bg-white shadow-sm transition-shadow duration-200 hover:shadow-xl focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-brand-indigo"
             >
-              <div className="relative isolate h-64 overflow-hidden bg-brand-ink sm:h-80 lg:h-[370px]">
+              <div className="relative isolate aspect-[3/2] overflow-hidden bg-brand-ink">
                 <Image
                   src={country.image}
                   alt=""
@@ -68,7 +68,7 @@ export default function RootPage() {
                   className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.035] motion-safe:group-focus-visible:scale-[1.035]"
                   style={{ objectPosition: country.imagePosition }}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-brand-ink/95 via-brand-ink/10 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-brand-ink/80 via-brand-ink/25 to-transparent" />
                 
                 <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
                   <div className={`flex gap-3.5 sm:gap-4 ${country.label !== country.name ? "items-start" : "items-center"}`}>

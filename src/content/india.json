@@ -155,7 +155,7 @@
     "title": "Your Journey. Our Commitment.",
     "description": "Choose your country to explore our services and plan your journey with Victor.",
     "headerLabel": "Select your country",
-    "imageNote": "Vehicle imagery is illustrative.",
+    "imageNote": "Landmark imagery is illustrative.",
     "countries": [
       {
         "id": "india",
@@ -163,8 +163,8 @@
         "label": "INDIA",
         "href": "/india",
         "action": "Explore India",
-        "image": "/images/india/hero.png",
-        "imagePosition": "65% center"
+        "image": "/images/markets/india-gate-dusk-v2.webp",
+        "imagePosition": "center center"
       },
       {
         "id": "uae",
@@ -172,7 +172,7 @@
         "label": "United Arab Emirates",
         "href": "/coming-soon/uae",
         "action": "UAE website · Coming soon",
-        "image": "/images/uae/uae-hero.jpg",
+        "image": "/images/markets/dubai-skyline-dusk-v2.webp",
         "imagePosition": "center center"
       }
     ]
