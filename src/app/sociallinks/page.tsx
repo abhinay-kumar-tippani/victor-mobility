@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import Image from "next/image";
 import { ArrowRight, Globe } from "lucide-react";
 import BrandLogo from "@/components/brand/BrandLogo";
+import HeroSlider, { type HeroSlide } from "./HeroSlider";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -158,6 +159,45 @@ const CHANNEL_CARDS: ChannelCard[] = [
   },
 ];
 
+const SERVICE_SLIDES: HeroSlide[] = [
+  {
+    id: "employee-transportation",
+    label: "Employee Transportation",
+    imageSrc: "/images/services/employee-transportation.webp",
+    alt: "Victor Mobility pure-white corporate employee transport shuttle with executives outside a modern office campus",
+  },
+  {
+    id: "bus-shuttle-transport",
+    label: "Bus & Shuttle Transport",
+    imageSrc: "/images/services/bus-shuttle-transport.webp",
+    alt: "Victor Mobility pure-white luxury passenger coach and executive mini-shuttle fleet lined up at a corporate park",
+  },
+  {
+    id: "event-transportation",
+    label: "Event Transportation",
+    imageSrc: "/images/services/event-transportation.webp",
+    alt: "Victor Mobility pure-white executive sedans and luxury mini-coach at a modern convention centre entrance with corporate guests",
+  },
+  {
+    id: "airport-transfers",
+    label: "Airport Transfers",
+    imageSrc: "/images/services/airport-transfers.webp",
+    alt: "Victor Mobility pure-white executive sedan curbside at an international airport terminal with chauffeur loading luggage",
+  },
+  {
+    id: "chauffeur-luxury-travel",
+    label: "Chauffeur & Luxury Travel",
+    imageSrc: "/images/services/chauffeur-luxury-travel.webp",
+    alt: "Victor Mobility pure-white luxury sedan at a five-star hotel entrance with uniformed chauffeur holding door for executive",
+  },
+  {
+    id: "rent-a-car",
+    label: "Rent-A-Car",
+    imageSrc: "/images/services/rent-a-car.webp",
+    alt: "Victor Mobility pure-white modern compact SUV parked at a scenic Indian highway overlook during golden hour",
+  },
+];
+
 export default function SocialLinksPage() {
   return (
     <div
@@ -188,17 +228,8 @@ export default function SocialLinksPage() {
           id="main-content"
           className="flex flex-col gap-[24px] sm:gap-[32px] min-[1100px]:gap-[40px]"
         >
-          {/* 2. Restored large hero banner (replaced with 6-slide slider once wide images are generated) */}
-          <div className="relative h-[200px] w-full overflow-hidden rounded-[20px] sm:h-[240px] sm:rounded-[24px] min-[1100px]:h-[280px] min-[1100px]:rounded-[28px]">
-            <Image
-              src="/images/india/corporate-hero.jpg"
-              alt="Victor Mobility executive sedans and passenger coach outside a glass corporate campus"
-              fill
-              priority
-              sizes="(min-width: 1100px) 1152px, 100vw"
-              className="object-cover object-center min-[1100px]:object-[50%_72%]"
-            />
-          </div>
+          {/* 2. Wide Service Hero Slider */}
+          <HeroSlider slides={SERVICE_SLIDES} />
 
           {/* 3. Intro row */}
           <section

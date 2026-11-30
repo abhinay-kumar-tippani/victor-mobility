@@ -45,3 +45,4 @@ next-env.d.ts
 /docs/inspection/thumb-*.jpg
 /docs/inspection/screenshots/*.png
 /outputs/victor-comparison-20261017/
+output/

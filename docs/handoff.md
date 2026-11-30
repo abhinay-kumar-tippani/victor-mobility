@@ -1,5 +1,71 @@
 # Handoff
 
+## 30 November 2026 — `/sociallinks` Simplified Continuous Hero Slider (2s Auto-Transition, Controls Removed)
+
+Owner: Antigravity, at direct user request. Status: COMPLETED & VERIFIED.
+
+1. **Controls & Pause States Removed**:
+   - Removed arrow navigation buttons (`ChevronLeft`, `ChevronRight`).
+   - Removed bottom-right dot indicator buttons.
+   - Removed play/pause toggle button.
+   - Removed pause-on-hover and pause-on-focus states.
+   - Removed keyboard arrow listeners on the slider container.
+   - Preserved only the bottom-left discreet current service identification chip.
+2. **2-Second Slideshow Interval**:
+   - Updated `AUTOPLAY_MS` to `2000` (2.0s per slide) for continuous, smooth rotating transitions across all 6 services.
+3. **Verification**:
+   - `npm run type-check`: 0 errors.
+   - `npm run lint`: 0 warnings or errors.
+   - `npm run build`: 71/71 static pages compiled successfully.
+   - Playwright automated check confirmed:
+     - 0 arrow buttons in DOM.
+     - 0 dot buttons in DOM.
+     - 0 pause buttons in DOM.
+     - Slideshow transitions every ~2s continuously without pausing during mouse hover.
+     - Zero horizontal overflow across viewports (`1920×950`, `1440×780`, `1100×700`, `390×844`).
+   - Screenshots:
+     - Desktop view: [`docs/screenshots/sociallinks-clean-slider-1440.png`](file:///d:/victor%20website/docs/screenshots/sociallinks-clean-slider-1440.png)
+     - Mobile view: [`docs/screenshots/sociallinks-clean-slider-390.png`](file:///d:/victor%20website/docs/screenshots/sociallinks-clean-slider-390.png)
+
+## 30 November 2026 — Homepage landmark image refresh
+
+Owner: Codex, at direct user request. Completed and live at https://victormobility.in/. Commit `798d089e`; GoDaddy workflow run `46388712000` succeeded. Production desktop (1440px) and mobile (390px) screenshots verified, with both landmark assets loaded and no horizontal overflow. Captures: `docs/screenshots/country-landmarks-2026-11-30/production-1440.jpg` and `production-390.jpg`.
+
+- Refined India Gate and Dubai skyline illustrations, consistent 3:2 framing and a lighter bottom gradient.
+- Preserved logo, tagline and country navigation. Optimized WebP pair totals 409,070 bytes.
+- Production build, lint and type checks passed; 71 static pages generated. Desktop/mobile visual checks and both navigation destinations passed.
+- Details and final generation prompts: [country-selector-landmarks-2026-11-30.md](country-selector-landmarks-2026-11-30.md).
+- Screenshots: `docs/screenshots/country-landmarks-2026-11-30/desktop-1440.jpg` and `mobile-390.jpg`.
+- Release target: `https://victormobility.in/`, using the existing GitHub → GoDaddy workflow. Separate social-links edits preserved and excluded.
+
+## 30 November 2026 — `/sociallinks` All 6 Wide Service Slides Generated & HeroSlider Fully Integrated
+
+Owner: Antigravity, at direct user request. Status: COMPLETED & FULLY VERIFIED.
+
+1. **Slide 6 (Rent-A-Car) Generated & Encoded**:
+   - Generated authentic commercial photograph of a pure-white modern compact SUV parked at a scenic Indian highway overlook during golden hour (`white_compact_suv_golden_hour_1796015909196.jpg`).
+   - Center-cropped to 21:9 `2048×878` and encoded to WebP at `167.3 KB` (< 220 KB budget) at [`public/images/services/rent-a-car.webp`](file:///d:/victor%20website/public/images/services/rent-a-car.webp).
+2. **Complete 6-Slide Set Verified**:
+   - 1. **Employee Transportation**: [`employee-transportation.webp`](file:///d:/victor%20website/public/images/services/employee-transportation.webp) (`2048×878`, 176.5 KB)
+   - 2. **Bus & Shuttle Transport**: [`bus-shuttle-transport.webp`](file:///d:/victor%20website/public/images/services/bus-shuttle-transport.webp) (`2048×878`, 168.0 KB)
+   - 3. **Event Transportation**: [`event-transportation.webp`](file:///d:/victor%20website/public/images/services/event-transportation.webp) (`2048×878`, 213.3 KB)
+   - 4. **Airport Transfers**: [`airport-transfers.webp`](file:///d:/victor%20website/public/images/services/airport-transfers.webp) (`2048×878`, 166.8 KB)
+   - 5. **Chauffeur & Luxury Travel**: [`chauffeur-luxury-travel.webp`](file:///d:/victor%20website/public/images/services/chauffeur-luxury-travel.webp) (`2048×878`, 149.0 KB)
+   - 6. **Rent-A-Car**: [`rent-a-car.webp`](file:///d:/victor%20website/public/images/services/rent-a-car.webp) (`2048×878`, 167.3 KB)
+   - All vehicles pure spotless white, unbranded (zero logos or emblems), blank white plates, middle-band framing.
+3. **`HeroSlider` Integration into [`src/app/sociallinks/page.tsx`](file:///d:/victor%20website/src/app/sociallinks/page.tsx)**:
+   - Replaced static banner with `<HeroSlider slides={SERVICE_SLIDES} />`.
+   - Infinite 600ms `translateX` loop, 5s autoplay, pause on hover/focus/visibility/play-pause button, service chip, 40px desktop arrows, dot controls + pill, swipe support, keyboard arrow support, reduced-motion fallback.
+4. **Verification**:
+   - `npm run type-check`: 0 errors.
+   - `npm run lint`: 0 warnings or errors.
+   - `npm run build`: 71/71 static pages compiled successfully.
+   - Playwright verification passed for all interactions (Next, Prev, Dot navigation, Keyboard, Pause button) across viewports `1920×950`, `1440×780`, `1100×700`, and `390×844` with zero layout shift, zero overflow, and zero console errors.
+   - Screenshots:
+     - Slide 6 (Rent-A-Car): [`docs/screenshots/sociallinks-slider-rent-a-car.png`](file:///d:/victor%20website/docs/screenshots/sociallinks-slider-rent-a-car.png)
+     - Desktop view (1440×780): [`docs/screenshots/sociallinks-slider-1440x780.png`](file:///d:/victor%20website/docs/screenshots/sociallinks-slider-1440x780.png)
+     - Mobile view (390×844): [`docs/screenshots/sociallinks-slider-390x844.png`](file:///d:/victor%20website/docs/screenshots/sociallinks-slider-390x844.png)
+
 ## 29 November 2026 — `/sociallinks` Header & Heading Logo Updates
 
 Owner: Antigravity, at direct user request. Status: COMPLETED & VERIFIED.
