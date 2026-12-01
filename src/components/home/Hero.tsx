@@ -31,8 +31,8 @@ const HERO_SLIDES: SlideItem[] = [
     title: "Employee Transportation",
     subtitle: "Punctual daily employee commutes and dedicated tech campus shuttle networks across major corporate corridors.",
     badges: ["Roster-Synchronized", "Nodal & Doorstep Routes", "24/7 GPS Tracking"],
-    imageSrc: "/images/india/services/service-employee-transport.jpg",
-    imageAlt: "Executive employee transport fleet outside corporate campus in daylight",
+    imageSrc: "/images/hero-services/employee-transportation-v1.webp",
+    imageAlt: "Illustration of office employees arriving at work in a white Victor-branded MPV",
   },
   {
     slug: "bus-shuttle-transport",
@@ -40,8 +40,8 @@ const HERO_SLIDES: SlideItem[] = [
     title: "Bus & Shuttle Transport",
     subtitle: "High-capacity luxury coaches connecting major residential clusters and enterprise corridors with punctual timetables.",
     badges: ["22 & 44-Seater Coaches", "Fixed-Corridor Shuttles", "AIS-140 Compliant"],
-    imageSrc: "/images/india/services/service-bus-shuttle.jpg",
-    imageAlt: "Modern luxury corporate coach buses outside tech headquarters in daylight",
+    imageSrc: "/images/hero-services/group-travel-v1.webp",
+    imageAlt: "Illustration of a driver welcoming a group aboard a white Victor-branded shuttle coach",
   },
   {
     slug: "airport-transfers",
@@ -49,8 +49,8 @@ const HERO_SLIDES: SlideItem[] = [
     title: "Airport Transfers",
     subtitle: "Punctual terminal meet-and-greet with flight radar tracking and executive curbside reception.",
     badges: ["Flight Radar Tracking", "Curbside Meet & Greet", "Luggage Assistance"],
-    imageSrc: "/images/india/services/service-airport-transfers.jpg",
-    imageAlt: "Mercedes-Benz S-Class at airport VIP private terminal curb in warm dusk lighting",
+    imageSrc: "/images/hero-services/airport-transfers-v1.webp",
+    imageAlt: "Illustration of airport pickup with a white Victor-branded MPV and luggage assistance",
   },
   {
     slug: "chauffeur-luxury",
@@ -58,8 +58,8 @@ const HERO_SLIDES: SlideItem[] = [
     title: "Chauffeur & Luxury Travel",
     subtitle: "Discreet chauffeur-driven journeys in pristine executive saloons and luxury sedans for senior leadership.",
     badges: ["Discreet Chauffeurs", "Pristine Luxury Saloons", "Flexible Hourly Retainers"],
-    imageSrc: "/images/india/services/service-chauffeur-luxury.jpg",
-    imageAlt: "Chauffeur opening door of black Mercedes S-Class outside corporate entrance in warm lighting",
+    imageSrc: "/images/hero-services/chauffeur-luxury-v1.webp",
+    imageAlt: "Illustration of a chauffeur holding a white Victor-branded sedan door for an executive",
   },
   {
     slug: "event-transportation",
@@ -67,8 +67,8 @@ const HERO_SLIDES: SlideItem[] = [
     title: "Event Transportation",
     subtitle: "Coordinated motorcade logistics and delegate travel for high-profile conferences, summits, and galas.",
     badges: ["Motorcade Logistics", "Dedicated Fleet Marshals", "Multi-City Summits"],
-    imageSrc: "/images/india/services/service-event-transport.jpg",
-    imageAlt: "Lineup of black Mercedes-Benz S-Class limousines outside grand palace hotel",
+    imageSrc: "/images/hero-services/event-transportation-v1.webp",
+    imageAlt: "Illustration of coordinated conference arrivals with Victor-branded vehicles and a transport coordinator",
   },
   {
     slug: "rent-a-car",
@@ -76,8 +76,8 @@ const HERO_SLIDES: SlideItem[] = [
     title: "Rent-A-Car",
     subtitle: "Premium self-drive and corporate fleet rental customized to your business itinerary with transparent billing.",
     badges: ["Corporate Retainers", "Short & Long-Term Leases", "Transparent Monthly Billing"],
-    imageSrc: "/images/india/services/service-rent-a-car.jpg",
-    imageAlt: "Executive sedan, MPV, and coach fleet outside corporate headquarters",
+    imageSrc: "/images/hero-services/rent-a-car-v1.webp",
+    imageAlt: "Illustration of a representative explaining a Victor-branded rental vehicle to a customer",
   },
 ];
 
@@ -86,10 +86,10 @@ const UAE_HERO_SLIDES: SlideItem[] = [
     slug: "chauffeur-luxury",
     category: "First Class Limousine",
     title: "Chauffeur & Luxury Limousine",
-    subtitle: "Pristine Mercedes-Benz S-Class, BMW 7 Series, and Mercedes-Maybach sedans with bilingual executive chauffeurs.",
+    subtitle: "Chauffeur-driven travel for business and special occasions.",
     badges: ["Discreet Chauffeurs", "First-Class Saloons", "Hourly & Inter-Emirate Retainers"],
-    imageSrc: "/images/india/services/service-chauffeur-luxury.jpg",
-    imageAlt: "Chauffeur opening door of black Mercedes S-Class outside executive entrance in Dubai",
+    imageSrc: "/images/hero-services/chauffeur-luxury-v1.webp",
+    imageAlt: "Illustration of a chauffeur holding a white Victor-branded sedan door for an executive",
   },
   {
     slug: "airport-transfers",
@@ -97,8 +97,8 @@ const UAE_HERO_SLIDES: SlideItem[] = [
     title: "Airport VIP Transfers",
     subtitle: "Terminal meet-and-assist with live radar flight tracking at Dubai (DXB, DWC) and Abu Dhabi (AUH).",
     badges: ["Live Radar Tracking", "Curbside Meet & Greet", "Terminal VIP Paging"],
-    imageSrc: "/images/india/services/service-airport-transfers.jpg",
-    imageAlt: "Mercedes-Benz S-Class at airport VIP terminal curb in warm dusk lighting",
+    imageSrc: "/images/hero-services/airport-transfers-v1.webp",
+    imageAlt: "Illustration of airport pickup with a white Victor-branded MPV and luggage assistance",
   },
   {
     slug: "event-transportation",
@@ -106,8 +106,8 @@ const UAE_HERO_SLIDES: SlideItem[] = [
     title: "Events & Delegations",
     subtitle: "Synchronized motorcade logistics for international trade summits, VIP delegations, and destination galas.",
     badges: ["Summit Motorcades", "Dedicated Route Marshals", "VIP Coach Allocation"],
-    imageSrc: "/images/india/services/service-event-transport.jpg",
-    imageAlt: "Lineup of luxury black limousines outside grand hotel venue",
+    imageSrc: "/images/hero-services/event-transportation-v1.webp",
+    imageAlt: "Illustration of coordinated conference arrivals with Victor-branded vehicles and a transport coordinator",
   },
   {
     slug: "employee-transportation",
@@ -115,8 +115,8 @@ const UAE_HERO_SLIDES: SlideItem[] = [
     title: "Corporate Employee Transport",
     subtitle: "Reliable staff commute solutions managing corporate office routes and free-zone campus shuttles.",
     badges: ["Free Zone Shuttles", "Shift Roster Synchronisation", "RTA Compliant"],
-    imageSrc: "/images/india/services/service-employee-transport.jpg",
-    imageAlt: "Corporate staff transit shuttle coach outside modern commercial office",
+    imageSrc: "/images/hero-services/employee-transportation-v1.webp",
+    imageAlt: "Illustration of office employees arriving at work in a white Victor-branded MPV",
   },
   {
     slug: "tourism-travel",
@@ -124,8 +124,8 @@ const UAE_HERO_SLIDES: SlideItem[] = [
     title: "Tourism & City Excursions",
     subtitle: "Curated chauffeured excursions across Dubai landmarks, Abu Dhabi cultural destinations, and desert retreats.",
     badges: ["Custom Itineraries", "Inter-Emirate Tours", "Luxury MPVs & Coaches"],
-    imageSrc: "/images/uae/uae-hero.jpg",
-    imageAlt: "Executive luxury fleet outside contemporary Dubai architectural landmark",
+    imageSrc: "/images/hero-services/group-travel-v1.webp",
+    imageAlt: "Illustration of travelers boarding a white Victor-branded coach for a group excursion",
   },
   {
     slug: "rent-a-car",
@@ -133,8 +133,8 @@ const UAE_HERO_SLIDES: SlideItem[] = [
     title: "Rent-A-Car & Fleet Leasing",
     subtitle: "Flexible short-term luxury rentals and dedicated corporate vehicle allocations across the Emirates.",
     badges: ["Corporate Retainers", "Short & Long-Term Leases", "Transparent Monthly Billing"],
-    imageSrc: "/images/india/services/service-rent-a-car.jpg",
-    imageAlt: "Executive sedan and luxury fleet outside corporate headquarters",
+    imageSrc: "/images/hero-services/rent-a-car-v1.webp",
+    imageAlt: "Illustration of a representative explaining a Victor-branded rental vehicle to a customer",
   },
 ];
 
@@ -152,7 +152,9 @@ export default function Hero({ content }: HeroProps) {
           ...slide,
           category: localized?.category || slide.category,
           title: localized?.title || slide.title,
-          subtitle: localized?.subtitle || slide.subtitle,
+          subtitle: slide.slug === "chauffeur-luxury"
+            ? dict.servicesSection.items["chauffeur-luxury"].description
+            : localized?.subtitle || slide.subtitle,
           badges: localized?.badges || slide.badges,
         };
       })
@@ -225,10 +227,10 @@ export default function Hero({ content }: HeroProps) {
       onKeyDown={handleKeyDown}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="relative min-h-[720px] sm:min-h-[780px] lg:min-h-[calc(100vh-4.5rem)] flex flex-col justify-between bg-[#070A12] text-white overflow-hidden border-b border-white/10 outline-none select-none"
+      className="relative min-h-[720px] sm:min-h-[780px] lg:min-h-[calc(100vh-4.5rem)] flex flex-col justify-between bg-[#0F132D] bg-[linear-gradient(180deg,#0F132D_0%,#161C42_48%,#0F132D_100%)] lg:bg-none lg:bg-[#0F132D] text-white overflow-hidden border-b border-white/10 outline-none select-none"
     >
       {/* Background Image Slides (Smooth Crossfade, Natural Graded Photography) */}
-      <div className="absolute inset-0 z-0">
+      <div className="absolute inset-0 z-0 hidden lg:block">
         {slides.map((slide, idx) => (
           <div
             key={slide.slug}
@@ -242,24 +244,28 @@ export default function Hero({ content }: HeroProps) {
               fill
               priority={idx === 0 || idx === 1}
               sizes="100vw"
-              className="object-cover object-[70%_center] lg:object-[65%_center] filter brightness-[0.9] contrast-[1.02]"
+              className="object-cover object-center"
             />
           </div>
         ))}
 
-        {/* Ambient Brand Indigo Glow for Depth */}
-        <div className="absolute inset-0 z-20 bg-[radial-gradient(ellipse_70%_55%_at_0%_35%,rgba(49,50,111,0.35),transparent_70%)] pointer-events-none" />
+        {/* Subtle Navy Left-to-Right Gradient for Text Readability & Maximum Image Visibility */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 z-20 pointer-events-none bg-[linear-gradient(90deg,rgba(15,19,45,0.88)_0%,rgba(15,19,45,0.70)_30%,rgba(15,19,45,0.36)_52%,rgba(15,19,45,0)_70%)] xl:bg-[linear-gradient(90deg,rgba(15,19,45,0.88)_0%,rgba(15,19,45,0.68)_28%,rgba(15,19,45,0.34)_46%,rgba(15,19,45,0)_65%)] rtl:bg-[linear-gradient(270deg,rgba(15,19,45,0.88)_0%,rgba(15,19,45,0.70)_30%,rgba(15,19,45,0.36)_52%,rgba(15,19,45,0)_70%)] rtl:xl:bg-[linear-gradient(270deg,rgba(15,19,45,0.88)_0%,rgba(15,19,45,0.68)_28%,rgba(15,19,45,0.34)_46%,rgba(15,19,45,0)_65%)]"
+        />
 
-        {/* Editorial Scrim Gradient Overlays for High-Contrast Text Legibility */}
-        <div className="absolute inset-0 z-20 bg-gradient-to-r from-[#070A12] via-[#070A12]/90 via-35% to-transparent to-85% pointer-events-none" />
-        <div className="absolute top-0 inset-x-0 h-32 z-20 bg-gradient-to-b from-[#070A12]/80 to-transparent pointer-events-none" />
-        <div className="absolute bottom-0 inset-x-0 h-44 z-20 bg-gradient-to-t from-[#070A12] via-[#070A12]/80 to-transparent pointer-events-none" />
+        {/* Light Bottom Navy Scrim for Indicators & Disclaimer Readability */}
+        <div
+          aria-hidden="true"
+          className="absolute bottom-0 inset-x-0 h-24 z-20 bg-gradient-to-t from-[#0F132D]/60 via-[#0F132D]/20 to-transparent pointer-events-none"
+        />
       </div>
 
       {/* Main Hero Content: Refined Luxury Editorial Layout */}
       <div className="relative z-30 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 lg:pt-16 pb-8 sm:pb-10 w-full flex-1 flex flex-col justify-between">
         {/* Text Block: Positioned in upper-left quadrant with dedicated column width */}
-        <div className="max-w-xl lg:max-w-2xl space-y-5 sm:space-y-6 mt-1 sm:mt-2 mb-auto">
+        <div className="min-h-[380px] sm:min-h-[390px] lg:min-h-0 max-w-xl lg:max-w-2xl space-y-5 sm:space-y-6 mt-1 sm:mt-2 mb-auto">
           {/* Service Headline & Subheading: Sculpted Luxury Editorial Hierarchy */}
           <div className="space-y-3 sm:space-y-3.5">
             <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-[4.25rem] font-semibold tracking-[-0.03em] text-white leading-[1.08] drop-shadow-[0_4px_24px_rgba(0,0,0,0.7)] break-words">
@@ -300,6 +306,18 @@ export default function Hero({ content }: HeroProps) {
               <span>{dict.hero.discussRequirement}</span>
             </Link>
           </div>
+        </div>
+
+        {/* Keep the whole service scene visible on phones instead of cropping it into a portrait background. */}
+        <div className="relative aspect-[1672/941] -mx-4 sm:-mx-6 mt-6 lg:hidden">
+          <Image
+            src={currentSlide.imageSrc}
+            alt={currentSlide.imageAlt}
+            fill
+            priority
+            sizes="100vw"
+            className="object-contain"
+          />
         </div>
 
         {/* Bottom Bar: Slide Indicators centered in a floating luxury glass dock */}

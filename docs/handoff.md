@@ -1,5 +1,35 @@
 # Handoff
 
+## 2 December 2026 — `/sociallinks` Carousel Image Overhaul: Slides 1 & 2 Regenerated (`2400×600` DSLR WebP), Slides 3–6 Blocked on Image Quota
+
+Owner: Antigravity, at direct user request. Status: STOPPED AT IMAGE 3 (2/6 regenerated and verified; 4/6 blocked on `HTTP 429 RESOURCE_EXHAUSTED` for `90h32m37s`).
+
+- **Slides Regenerated & Inspected (>= 9/10 across all 8 criteria)**:
+  1. **Employee Transportation**: [`public/images/services/employee-transportation.webp`](file:///d:/victor%20website/public/images/services/employee-transportation.webp) (`2400×600`, `204.3 KB` WebP). Real pearl-white Toyota Innova Crysta + three Indian IT professionals in natural 8:30 AM morning light at a contemporary Hyderabad-style granite-and-glass campus, unobstructed lower-left road foreground.
+  2. **Bus & Shuttle Transport**: [`public/images/services/bus-shuttle-transport.webp`](file:///d:/victor%20website/public/images/services/bus-shuttle-transport.webp) (`2400×600`, `204.0 KB` WebP). Authentic white Tata Starbus-style Indian corporate shuttle bus operating along a landscaped Indian business park road during working hours.
+- **Responsive Framing Tuning**:
+  - Updated [`HeroSlider.tsx`](file:///d:/victor%20website/src/app/sociallinks/HeroSlider.tsx) to support optional per-slide `objectPositionClass` and tuned Slide 1 (`object-[60%_50%] sm:object-center`) and Slide 2 (`object-[58%_50%] sm:object-center`) in [`page.tsx`](file:///d:/victor%20website/src/app/sociallinks/page.tsx) so mobile (`390px`) frames primary subjects cleanly without altering desktop `4:1` framing.
+- **Verification**:
+  - `npm run type-check`: 0 errors.
+  - `npm run lint`: 0 warnings or errors.
+  - `npm run build`: 71/71 static pages built cleanly.
+  - Playwright live screenshots inspected: [`v2-slide1-desktop.png`](file:///d:/victor%20website/docs/screenshots/v2-slide1-desktop.png), [`v2-slide2-desktop.png`](file:///d:/victor%20website/docs/screenshots/v2-slide2-desktop.png), [`v2-slide1-mobile.png`](file:///d:/victor%20website/docs/screenshots/v2-slide1-mobile.png), [`v2-slide2-mobile.png`](file:///d:/victor%20website/docs/screenshots/v2-slide2-mobile.png).
+- **Blocked Remaining Slides (3–6)**:
+  - Attempting **Image 3 (Event Transportation)** returned `ResourceExhausted (HTTP 429): quota resets after 90h32m37s`. Stopped rather than settling for unvetted stock snapshots or low-quality placeholders; Slides 3–6 currently retain their prior WebP files until generation quota resets or licensed real photography is provided.
+
+## 2 December 2026 — Six corporate service hero images
+
+Owner: Codex, at direct user request. Status: GENERATED, INTEGRATED LOCALLY & VERIFIED; not published.
+
+- Generated six service-specific illustrations using the supplied full Victor logo on vehicle sides and simple Victor wordmark on number plates. White vehicles and credible service interactions replace the previous generic black-car/palace imagery.
+- User explicitly chose one shared group-travel illustration for India's Bus & Shuttle Transport and UAE's Tourism & City Excursions.
+- Updated both regional hero slide lists; retained route order and links. Mobile shows the complete scene below copy. Follow-up correction at user request: restored the previous hero minimum heights on both pages (720px mobile, 780px small/tablet, and viewport height minus 4.5rem on desktop). Existing illustration caption retained.
+- Removed the conflicting UAE hero model list by reusing the existing localized general chauffeur description.
+- Assets: `public/images/hero-services/` (six WebPs, 1,436,514 bytes total). Masters, exact built-in generation/edit prompts and ZIP: `output/imagegen/service-heroes-2026-12-02/`.
+- Build passed with lint/type validation and 71 static pages. Browser confirmed all six assets load in both regions and all 12 slide controls map to the correct service links. Desktop 1440px and mobile 390px reviewed; 320px overflow check passed. No captured console errors in the final browser check.
+- Screenshots: `docs/screenshots/service-heroes-2026-12-02/india-desktop-1440.jpg`, `india-mobile-390.jpg`, `uae-desktop-1440.jpg`, `uae-mobile-390.jpg`. Mapping evidence: `india-mapping.json`, `uae-mapping.json`.
+- Scope and provenance: [service-hero-images-2026-12-02.md](service-hero-images-2026-12-02.md). No commit, push or deployment performed for this image-generation milestone. Existing carousel timing/accessibility behavior was not changed or audited.
+
 ## 30 November 2026 — `/sociallinks` Simplified Continuous Hero Slider (2s Auto-Transition, Controls Removed)
 
 Owner: Antigravity, at direct user request. Status: COMPLETED & VERIFIED.

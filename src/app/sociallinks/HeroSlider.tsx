@@ -8,6 +8,7 @@ export interface HeroSlide {
   label: string;
   imageSrc: string;
   alt: string;
+  objectPositionClass?: string;
 }
 
 interface HeroSliderProps {
@@ -159,7 +160,7 @@ export default function HeroSlider({ slides }: HeroSliderProps) {
                 priority={isPrioritySlide}
                 loading={shouldLoadEager ? "eager" : undefined}
                 sizes="(min-width: 1100px) 1152px, 100vw"
-                className="object-cover object-center"
+                className={`object-cover ${slide.objectPositionClass ?? "object-center"}`}
               />
             </div>
           );

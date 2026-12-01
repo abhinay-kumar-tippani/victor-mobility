@@ -1,0 +1,32 @@
+[
+  {
+    "control": "Go to slide 1: Chauffeur & Luxury Limousine",
+    "heading": "Chauffeur & Luxury Limousine",
+    "href": "/uae/services/chauffeur-luxury"
+  },
+  {
+    "control": "Go to slide 2: Airport VIP Transfers",
+    "heading": "Airport VIP Transfers",
+    "href": "/uae/services/airport-transfers"
+  },
+  {
+    "control": "Go to slide 3: Events & Delegations",
+    "heading": "Events & Delegations",
+    "href": "/uae/services/event-transportation"
+  },
+  {
+    "control": "Go to slide 4: Corporate Employee Transport",
+    "heading": "Corporate Employee Transport",
+    "href": "/uae/services/employee-transportation"
+  },
+  {
+    "control": "Go to slide 5: Tourism & City Excursions",
+    "heading": "Tourism & City Excursions",
+    "href": "/uae/services/tourism-travel"
+  },
+  {
+    "control": "Go to slide 6: Rent-A-Car & Fleet Leasing",
+    "heading": "Rent-A-Car & Fleet Leasing",
+    "href": "/uae/services/rent-a-car"
+  }
+]

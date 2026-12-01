@@ -164,13 +164,15 @@ const SERVICE_SLIDES: HeroSlide[] = [
     id: "employee-transportation",
     label: "Employee Transportation",
     imageSrc: "/images/services/employee-transportation.webp",
-    alt: "Victor Mobility pure-white corporate employee transport shuttle with executives outside a modern office campus",
+    alt: "White Toyota Innova Crysta parked outside a modern Hyderabad IT corporate campus with Indian professionals arriving for morning pickup",
+    objectPositionClass: "object-[60%_50%] sm:object-center",
   },
   {
     id: "bus-shuttle-transport",
     label: "Bus & Shuttle Transport",
     imageSrc: "/images/services/bus-shuttle-transport.webp",
-    alt: "Victor Mobility pure-white luxury passenger coach and executive mini-shuttle fleet lined up at a corporate park",
+    alt: "White Tata corporate employee shuttle bus operating along a landscaped Indian business park road",
+    objectPositionClass: "object-[58%_50%] sm:object-center",
   },
   {
     id: "event-transportation",

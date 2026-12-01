@@ -21,6 +21,7 @@ import Footer from "@/components/layout/Footer";
 import CorridorMatrix from "@/components/home/CorridorMatrix";
 import uaeData from "@/content/uae.json";
 import mediaData from "@/content/media.json";
+import { SERVICE_CARD_MEDIA } from "@/content/serviceCardMedia";
 import type { IndiaContent, MediaContent } from "@/types/content";
 
 export const metadata: Metadata = {
@@ -36,38 +37,6 @@ const serviceIcons: Record<string, React.ElementType> = {
   "employee-transportation": Users,
   "tourism-travel": Sparkles,
   "rent-a-car": KeyRound,
-};
-
-interface ServiceMeta {
-  imageSrc: string;
-  imageAlt: string;
-}
-
-const serviceMeta: Record<string, ServiceMeta> = {
-  "chauffeur-luxury": {
-    imageSrc: "/images/uae/services/service-chauffeur-luxury.webp",
-    imageAlt: "Executive luxury limousine and chauffeur service across Dubai and Abu Dhabi",
-  },
-  "airport-transfers": {
-    imageSrc: "/images/uae/services/service-airport-transfers.webp",
-    imageAlt: "VIP airport meet-and-assist and private terminal chauffeur transfers",
-  },
-  "event-transportation": {
-    imageSrc: "/images/uae/services/service-event-transport.webp",
-    imageAlt: "Diplomatic delegations and trade summit executive motorcade",
-  },
-  "employee-transportation": {
-    imageSrc: "/images/uae/services/service-employee-transport.webp",
-    imageAlt: "Corporate workforce mobility and executive shuttle fleet in the UAE",
-  },
-  "tourism-travel": {
-    imageSrc: "/images/uae/services/service-tourism-travel.webp",
-    imageAlt: "Luxury limousine excursions and private city tours across the Emirates",
-  },
-  "rent-a-car": {
-    imageSrc: "/images/uae/services/service-rent-a-car.webp",
-    imageAlt: "Premium executive self-drive and corporate car rental arrangements",
-  },
 };
 
 export default function UaeServicesPage() {
@@ -105,16 +74,17 @@ export default function UaeServicesPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {publishedServices.map((service, index) => {
                 const Icon = serviceIcons[service.slug] || Car;
-                const meta = serviceMeta[service.slug] || {
-                  imageSrc: "/images/uae/services/service-chauffeur-luxury.webp",
+                const meta = SERVICE_CARD_MEDIA[service.slug] || {
+                  imageSrc: "/images/hero-services/chauffeur-luxury-v1.webp",
                   imageAlt: service.title,
+                  objectPosition: "center center",
                 };
 
                 return (
                   <article
                     key={service.slug}
                     data-testid={`service-card-${service.slug}`}
-                    className="group relative flex flex-col justify-between rounded-3xl border border-white/10 bg-[#15162F] p-7 sm:p-8 shadow-[0_10px_30px_-5px_rgba(21,22,47,0.15)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-2xl hover:border-white/25 overflow-hidden min-h-[420px]"
+                    className="group relative flex flex-col justify-between rounded-3xl border border-white/10 bg-[#0F132D] p-7 sm:p-8 shadow-[0_10px_30px_-5px_rgba(21,22,47,0.15)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-2xl hover:border-white/25 overflow-hidden min-h-[420px]"
                   >
                     {/* Direct Background Image Layer */}
                     <div className="absolute inset-0 z-0 pointer-events-none">
@@ -123,14 +93,15 @@ export default function UaeServicesPage() {
                         alt={meta.imageAlt}
                         fill
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        style={meta.objectPosition ? { objectPosition: meta.objectPosition } : undefined}
                         className="object-cover transform transition-transform duration-700 ease-out group-hover:scale-105"
                       />
-                      {/* High-legibility brand ink gradient overlay */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#15162F]/95 via-[#15162F]/85 to-[#15162F]/60" />
+                      {/* Balanced Victor navy gradient overlay for readability while keeping vehicles visible */}
+                      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(15,19,45,0.48)_0%,rgba(15,19,45,0.78)_38%,rgba(15,19,45,0.84)_72%,rgba(15,19,45,0.90)_100%)]" />
                     </div>
 
                     {/* Card Content - Z-index 10 above image layer */}
-                    <div className="relative z-10 flex flex-col flex-1">
+                    <div className="relative z-10 flex flex-col flex-1 drop-shadow-[0_1px_6px_rgba(10,14,35,0.75)]">
                       <div className="flex items-center justify-between mb-5">
                         <div className="w-12 h-12 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center text-white backdrop-blur-md transition-all duration-300 group-hover:bg-white/25 group-hover:scale-105">
                           <Icon className="w-6 h-6 text-white" />

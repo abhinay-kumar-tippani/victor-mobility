@@ -13,6 +13,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import type { ServiceItem } from "@/types/content";
+import { SERVICE_CARD_MEDIA } from "@/content/serviceCardMedia";
 import { useLanguage } from "@/i18n/LanguageContext";
 
 interface ServicesSectionProps {
@@ -22,52 +23,36 @@ interface ServicesSectionProps {
 
 interface ServiceMeta {
   number: string;
-  imageSrc: string;
-  imageAlt: string;
   icon: typeof Users;
 }
 
 const SERVICE_META: Record<string, ServiceMeta> = {
   "employee-transportation": {
     number: "01",
-    imageSrc: "/images/india/services/service-employee-transport.jpg",
-    imageAlt: "Corporate employee commuter coach and shuttle fleet outside innovation campus",
     icon: Users,
   },
   "bus-shuttle-transport": {
     number: "02",
-    imageSrc: "/images/india/services/service-bus-shuttle.jpg",
-    imageAlt: "Executive corporate commuter bus outside commercial tech park",
     icon: Bus,
   },
   "event-transportation": {
     number: "03",
-    imageSrc: "/images/india/services/service-event-transport.jpg",
-    imageAlt: "Luxury executive convoy for corporate events and conferences",
     icon: Calendar,
   },
   "airport-transfers": {
     number: "04",
-    imageSrc: "/images/india/services/service-airport-transfers.jpg",
-    imageAlt: "VIP executive airport chauffeur greeting passenger at private terminal",
     icon: Plane,
   },
   "chauffeur-luxury": {
     number: "05",
-    imageSrc: "/images/india/services/service-chauffeur-luxury.jpg",
-    imageAlt: "Chauffeur standing by luxury executive saloon outside corporate headquarters at night",
     icon: Sparkles,
   },
   "tourism-travel": {
     number: "05",
-    imageSrc: "/images/uae/services/service-tourism-travel.webp",
-    imageAlt: "Luxury limousine tourism and city excursions across Dubai and Abu Dhabi",
     icon: Sparkles,
   },
   "rent-a-car": {
     number: "06",
-    imageSrc: "/images/india/services/service-rent-a-car.jpg",
-    imageAlt: "Premium executive car rental fleet parked outside modern business district",
     icon: Key,
   },
 };
@@ -121,9 +106,12 @@ export default function ServicesSection({ services, basePath = "/india" }: Servi
           {publishedServices.map((service, index) => {
             const meta = SERVICE_META[service.slug] || {
               number: "00",
-              imageSrc: "/images/india/corporate-hero.jpg",
-              imageAlt: service.title,
               icon: Users,
+            };
+            const media = SERVICE_CARD_MEDIA[service.slug] || {
+              imageSrc: "/images/hero-services/employee-transportation-v1.webp",
+              imageAlt: service.title,
+              objectPosition: "center center",
             };
             const Icon = meta.icon;
             const cardNumber = String(index + 1).padStart(2, "0");
@@ -132,23 +120,24 @@ export default function ServicesSection({ services, basePath = "/india" }: Servi
               <div
                 key={service.slug}
                 data-testid={`service-card-${service.slug}`}
-                className="group relative flex flex-col justify-between rounded-3xl border border-white/10 bg-[#15162F] p-7 sm:p-8 shadow-[0_10px_30px_-5px_rgba(21,22,47,0.15)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-2xl hover:border-white/25 overflow-hidden min-h-[320px]"
+                className="group relative flex flex-col justify-between rounded-3xl border border-white/10 bg-[#0F132D] p-7 sm:p-8 shadow-[0_10px_30px_-5px_rgba(21,22,47,0.15)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-2xl hover:border-white/25 overflow-hidden min-h-[320px]"
               >
                 {/* Direct Background Image Layer */}
                 <div className="absolute inset-0 z-0 pointer-events-none">
                   <Image
-                    src={meta.imageSrc}
-                    alt={meta.imageAlt}
+                    src={media.imageSrc}
+                    alt={media.imageAlt}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    style={media.objectPosition ? { objectPosition: media.objectPosition } : undefined}
                     className="object-cover transform transition-transform duration-700 ease-out group-hover:scale-105"
                   />
-                  {/* High-legibility brand ink gradient overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#15162F]/95 via-[#15162F]/80 to-[#15162F]/55" />
+                  {/* Balanced Victor navy gradient overlay for readability while keeping vehicles visible */}
+                  <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(15,19,45,0.42)_0%,rgba(15,19,45,0.74)_45%,rgba(15,19,45,0.84)_75%,rgba(15,19,45,0.90)_100%)]" />
                 </div>
 
                 {/* Card Content - Z-index 10 above image layer */}
-                <div className="relative z-10 flex flex-col">
+                <div className="relative z-10 flex flex-col drop-shadow-[0_1px_8px_rgba(10,14,35,0.75)]">
                   {/* Top row: Icon Badge (left) & Number (right) */}
                   <div className="flex items-center justify-between mb-5">
                     <div className="w-12 h-12 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center text-white backdrop-blur-md transition-all duration-300 group-hover:bg-white/25 group-hover:scale-105">

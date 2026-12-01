@@ -20,6 +20,7 @@ import Footer from "@/components/layout/Footer";
 import CorridorMatrix from "@/components/home/CorridorMatrix";
 import indiaData from "@/content/india.json";
 import mediaData from "@/content/media.json";
+import { SERVICE_CARD_MEDIA } from "@/content/serviceCardMedia";
 import type { IndiaContent, MediaContent } from "@/types/content";
 
 export const metadata: Metadata = {
@@ -35,38 +36,6 @@ const serviceIcons: Record<string, React.ElementType> = {
   "airport-transfers": Plane,
   "chauffeur-luxury": Car,
   "rent-a-car": KeyRound,
-};
-
-interface ServiceMeta {
-  imageSrc: string;
-  imageAlt: string;
-}
-
-const serviceMeta: Record<string, ServiceMeta> = {
-  "employee-transportation": {
-    imageSrc: "/images/india/services/service-employee-transport.webp",
-    imageAlt: "Corporate employee commuter coach and shuttle fleet outside innovation campus",
-  },
-  "bus-shuttle-transport": {
-    imageSrc: "/images/india/services/service-bus-shuttle.webp",
-    imageAlt: "Executive corporate commuter bus outside commercial tech park",
-  },
-  "event-transportation": {
-    imageSrc: "/images/india/services/service-event-transport.webp",
-    imageAlt: "Luxury executive convoy for corporate events and conferences",
-  },
-  "airport-transfers": {
-    imageSrc: "/images/india/services/service-airport-transfers.webp",
-    imageAlt: "VIP executive airport chauffeur greeting employee at private terminal",
-  },
-  "chauffeur-luxury": {
-    imageSrc: "/images/india/services/service-chauffeur-luxury.webp",
-    imageAlt: "Chauffeur standing by luxury executive saloon outside corporate headquarters at night",
-  },
-  "rent-a-car": {
-    imageSrc: "/images/india/services/service-rent-a-car.webp",
-    imageAlt: "Premium executive car rental fleet parked outside modern business district",
-  },
 };
 
 export default function ServicesPage() {
@@ -105,16 +74,17 @@ export default function ServicesPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {publishedServices.map((service, index) => {
                 const IconComponent = serviceIcons[service.slug] || Briefcase;
-                const meta = serviceMeta[service.slug] || {
-                  imageSrc: "/images/india/services/service-employee-transport.webp",
+                const meta = SERVICE_CARD_MEDIA[service.slug] || {
+                  imageSrc: "/images/hero-services/employee-transportation-v1.webp",
                   imageAlt: service.title,
+                  objectPosition: "center center",
                 };
 
                 return (
                   <article
                     key={service.slug}
                     data-testid={`service-card-${service.slug}`}
-                    className="group relative flex flex-col justify-between rounded-3xl border border-white/10 bg-[#15162F] p-7 sm:p-8 shadow-[0_10px_30px_-5px_rgba(21,22,47,0.15)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-2xl hover:border-white/25 overflow-hidden min-h-[420px]"
+                    className="group relative flex flex-col justify-between rounded-3xl border border-white/10 bg-[#0F132D] p-7 sm:p-8 shadow-[0_10px_30px_-5px_rgba(21,22,47,0.15)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-2xl hover:border-white/25 overflow-hidden min-h-[420px]"
                   >
                     {/* Direct Background Image Layer */}
                     <div className="absolute inset-0 z-0 pointer-events-none">
@@ -123,14 +93,15 @@ export default function ServicesPage() {
                         alt={meta.imageAlt}
                         fill
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        style={meta.objectPosition ? { objectPosition: meta.objectPosition } : undefined}
                         className="object-cover transform transition-transform duration-700 ease-out group-hover:scale-105"
                       />
-                      {/* High-legibility brand ink gradient overlay */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#15162F]/95 via-[#15162F]/85 to-[#15162F]/60" />
+                      {/* Balanced Victor navy gradient overlay for readability while keeping vehicles visible */}
+                      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(15,19,45,0.48)_0%,rgba(15,19,45,0.78)_38%,rgba(15,19,45,0.84)_72%,rgba(15,19,45,0.90)_100%)]" />
                     </div>
 
                     {/* Card Content - Z-index 10 above image layer */}
-                    <div className="relative z-10 flex flex-col flex-1">
+                    <div className="relative z-10 flex flex-col flex-1 drop-shadow-[0_1px_6px_rgba(10,14,35,0.75)]">
                       <div className="flex items-center justify-between gap-4 mb-5">
                         <div className="w-12 h-12 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center text-white backdrop-blur-md transition-all duration-300 group-hover:bg-white/25 group-hover:scale-105">
                           <IconComponent className="w-6 h-6 text-white" />
