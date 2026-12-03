@@ -234,14 +234,14 @@ export default function ContactInvitationSection({ contact, basePath }: ContactI
                         href={`https://wa.me/${person.whatsappDigits}?text=${encodeURIComponent(waMessage)}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="min-h-[46px] flex items-center justify-between gap-3 w-full text-xs sm:text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 px-4 py-2.5 rounded-xl transition-all shadow-sm group/btn"
+                        className="min-h-[46px] flex items-center justify-between gap-3 w-full text-xs sm:text-sm font-semibold text-white/90 hover:text-white bg-white/5 hover:bg-emerald-600 active:bg-emerald-700 border border-white/15 hover:border-emerald-500 px-4 py-2.5 rounded-xl transition-all shadow-sm group/btn"
                         aria-label={`Chat on WhatsApp with ${person.name}`}
                       >
                         <span className="flex items-center gap-2.5">
-                          <MessageSquare className="w-4 h-4 shrink-0 text-white" />
+                          <MessageSquare className="w-4 h-4 shrink-0 text-emerald-400 group-hover/btn:text-white transition-colors" />
                           <span>{dict.contactSection.whatsappCta || "Continue on WhatsApp"}</span>
                         </span>
-                        <span className="text-xs font-bold text-white/95 bg-black/20 py-1 px-2.5 rounded-lg border border-white/10 tracking-wide" dir="ltr">
+                        <span className="text-xs sm:text-sm font-semibold text-slate-200 group-hover/btn:text-white group-hover/btn:text-xs group-hover/btn:font-bold py-1 px-2.5 -me-2.5 group-hover/btn:me-0 rounded-lg border border-transparent group-hover/btn:bg-black/20 group-hover/btn:border-white/10 tracking-wide transition-all" dir="ltr">
                           {person.whatsappDisplay}
                         </span>
                       </a>
