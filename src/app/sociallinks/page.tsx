@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import Image from "next/image";
-import { ArrowRight, Globe } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Globe, Users } from "lucide-react";
 import BrandLogo from "@/components/brand/BrandLogo";
+import { getPublishedEmployees } from "@/lib/team/team-data";
 import HeroSlider, { type HeroSlide } from "./HeroSlider";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -201,6 +203,8 @@ const SERVICE_SLIDES: HeroSlide[] = [
 ];
 
 export default function SocialLinksPage() {
+  const teamPreview = getPublishedEmployees().slice(0, 4);
+
   return (
     <div
       className={`${plusJakartaSans.className} min-h-screen w-full bg-[#F7F8FC] px-[20px] pt-[14px] pb-[32px] text-[#15162F] antialiased sm:px-[40px] sm:pt-[20px] sm:pb-[48px] min-[1100px]:px-[64px] min-[1100px]:pt-[24px] min-[1100px]:pb-[56px]`}
@@ -344,8 +348,60 @@ export default function SocialLinksPage() {
                 </a>
               ))}
             </div>
+
+            {/* 5. Meet Our Team card */}
+            <Link
+              href="/team"
+              className="group mt-[16px] flex flex-col gap-[20px] rounded-[20px] border border-[#E2E5F0] bg-[#FFFFFF] p-[22px] transition-all duration-150 hover:-translate-y-[2px] hover:shadow-[0_10px_24px_rgba(21,22,47,0.08)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#31326F] sm:mt-[20px] sm:p-[28px]"
+            >
+              <div className="flex items-start gap-[16px]">
+                <span className="flex h-[48px] w-[48px] shrink-0 items-center justify-center rounded-[14px] bg-[#EEF0F9] text-[#31326F]">
+                  <Users className="h-[22px] w-[22px]" strokeWidth={1.85} aria-hidden="true" />
+                </span>
+                <div className="min-w-0">
+                  <h2 className="text-[18px] font-bold leading-[1.25] tracking-[-0.015em] text-[#15162F] sm:text-[20px]">
+                    Meet Our Team
+                  </h2>
+                  <p className="mt-[4px] text-[14px] font-normal leading-[1.45] text-[#5B5E73] sm:text-[15px]">
+                    Connect directly with our team and access their digital business cards.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-4 pt-[2px]">
+                <div className="flex items-center -space-x-2.5" aria-hidden="true">
+                  {teamPreview.map((member) => (
+                    <span
+                      key={member.id}
+                      className="relative h-[40px] w-[40px] shrink-0 overflow-hidden rounded-full border-[2.5px] border-white bg-[#ECEEF7] shadow-[0_1px_2px_rgba(21,22,47,0.08)] sm:h-[42px] sm:w-[42px]"
+                    >
+                      <Image
+                        src={member.photoUrl}
+                        alt=""
+                        width={84}
+                        height={84}
+                        className="h-full w-full object-cover object-top"
+                      />
+                    </span>
+                  ))}
+                </div>
+
+                <span className="inline-flex h-[44px] shrink-0 items-center gap-2 rounded-[12px] bg-[#31326F] px-[20px] text-[14px] font-bold text-white shadow-[0_2px_6px_rgba(49,50,111,0.18)] transition-colors duration-150 group-hover:bg-[#252659]">
+                  <span>Explore Team</span>
+                  <ArrowRight
+                    className="h-[15px] w-[15px] transition-transform duration-150 group-hover:translate-x-[2px]"
+                    strokeWidth={2.2}
+                    aria-hidden="true"
+                  />
+                </span>
+              </div>
+            </Link>
           </section>
         </main>
+
+        <footer className="pt-[4px] text-center text-[13px] font-normal text-[#5B5E73] sm:text-[14px]">
+          © 2026 Victor Mobility Pvt. Ltd.
+        </footer>
       </div>
     </div>
   );

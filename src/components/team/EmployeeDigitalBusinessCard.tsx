@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { Link2, Check } from "lucide-react";
+import Link from "next/link";
+import { Link2, Check, Users } from "lucide-react";
 import type { EmployeeProfile } from "@/types/team";
 
 import EmployeeProfileHeader from "./EmployeeProfileHeader";
@@ -67,8 +68,8 @@ export default function EmployeeDigitalBusinessCard({
             {/* 3. Social Profiles */}
             <EmployeeSocialLinks employee={employee} />
 
-            {/* 4. Profile URL (Clickable & Copyable) */}
-            <div className="pt-2 border-t border-slate-200/80">
+            {/* 4. Profile URL (Clickable & Copyable) + View All Team Profiles */}
+            <div className="pt-2 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
               <button
                 type="button"
                 onClick={handleCopyUrl}
@@ -84,6 +85,14 @@ export default function EmployeeDigitalBusinessCard({
                   </span>
                 )}
               </button>
+
+              <Link
+                href="/team"
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#31326F] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#31326F] rounded px-1 py-0.5"
+              >
+                <Users className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>View All Team Profiles</span>
+              </Link>
             </div>
           </main>
         </div>
@@ -109,8 +118,8 @@ export default function EmployeeDigitalBusinessCard({
             {/* Social Profiles */}
             <EmployeeSocialLinks employee={employee} />
 
-            {/* Profile URL */}
-            <div className="pt-3 border-t border-slate-200/80 flex justify-center sm:justify-start">
+            {/* Profile URL & View All Team Profiles */}
+            <div className="pt-3 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-2.5">
               <button
                 type="button"
                 onClick={handleCopyUrl}
@@ -126,6 +135,14 @@ export default function EmployeeDigitalBusinessCard({
                   </span>
                 )}
               </button>
+
+              <Link
+                href="/team"
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#31326F] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#31326F] rounded px-1.5 py-1"
+              >
+                <Users className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>View All Team Profiles</span>
+              </Link>
             </div>
           </main>
         </div>

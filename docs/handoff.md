@@ -1,5 +1,64 @@
 # Handoff
 
+## 3 December 2026 — `/team` Public Directory, `/sociallinks` Meet Our Team Card & Digital Card Back-Link
+
+Owner: Antigravity, at direct user request. Status: IMPLEMENTED & VERIFIED LOCALLY (no commit/push).
+
+- **Task 1 (`/sociallinks` Meet Our Team Card & Footer)**:
+  - Updated [`src/app/sociallinks/page.tsx`](file:///d:/victor%20website/src/app/sociallinks/page.tsx) directly below the 4 Official Channel cards and above the centered `© 2026 Victor Mobility Pvt. Ltd.` footer to match the attached reference screenshot (`Users` icon inside `#EEF0F9` rounded square, heading + subtitle beside icon, 4 overlapping real published employee photos at bottom-left, `#31326F` `Explore Team ->` button at bottom-right, entire card linked to `/team`). Preserved all other sections unchanged.
+- **Task 2 (Public `/team` Directory)**:
+  - Created [`src/app/team/page.tsx`](file:///d:/victor%20website/src/app/team/page.tsx) and [`src/components/team/TeamDirectoryGrid.tsx`](file:///d:/victor%20website/src/components/team/TeamDirectoryGrid.tsx) backed dynamically by `getPublishedEmployees()` from [`src/lib/team/team-data.ts`](file:///d:/victor%20website/src/lib/team/team-data.ts) and [`src/content/team.json`](file:///d:/victor%20website/src/content/team.json) (`status === "published"` only; only public directory fields passed to client search grid).
+  - Section 1: Official `<BrandLogo />`, `"Meet Our Team"` heading, subtitle, and `"Back to Social Links"` button.
+  - Section 2: Full-width featured Victor navy leadership card for `slug === "jahangir"` (`/team/jahangir`) highlighting Founder & Chairman, `18+ Years of Industry Experience`, portrait, bio, and `"View Digital Business Card ->"` CTA.
+  - Section 3: Responsive grid (`3` desktop / `2` tablet / `1` mobile) excluding `jahangir`, with live name/designation search filter.
+- **Task 3 (Individual Business Cards)**:
+  - Added subtle `"View All Team Profiles"` `<Link href="/team">` in the bottom URL row of [`EmployeeDigitalBusinessCard.tsx`](file:///d:/victor%20website/src/components/team/EmployeeDigitalBusinessCard.tsx) for both desktop and mobile without altering existing card actions, QR modal, vCard, or `/team/admin`.
+- **Verification**:
+  - `npm run type-check`, `npm run lint`, and `npm run build` (`72/72` static pages including `/team`) all passed cleanly.
+  - Playwright verification ([`verify-team-directory.mjs`](file:///d:/victor%20website/scripts/verify-team-directory.mjs)) passed across desktop (`1440×900`), tablet (`768×1024`), and mobile (`390×844`) with zero horizontal overflow and zero app console errors. Screenshots: `team-task1-*.png`, `team-task2-*.png`, `team-task3-*.png`.
+
+## 3 December 2026 — Restore mobile service text over hero images
+
+Owner: Codex, at direct user request. Status: UPDATED LOCALLY; not published.
+
+- Restored the full-height image background behind service headings, descriptions and actions on mobile/tablet for both regional homepages. Removed the separate mobile image panel and its reserved text spacing.
+- Added a mobile-only vertical navy overlay for legible copy. Desktop image framing and gradients, selected imagery, links and carousel behavior remain unchanged. Original responsive minimum heights retained (720px / 780px / viewport minus 4.5rem).
+- Hero component lint passed. Visually checked India/UAE at 390px and India desktop at 1440px. At 320px and 390px India hero measures 720px with no horizontal page overflow.
+- Screenshots: `docs/screenshots/mobile-hero-overlay-2026-12-03/`. No commit, push or deployment performed.
+
+## 3 December 2026 — Limousine faces right; door branding removed
+
+Owner: Codex, at direct user request. Status: UPDATED LOCALLY; not published.
+
+- Edited the limousine with the built-in image tool to face right, removed all door decals, and retained the readable simple Victor front number plate. Kept the white limousine and blue-hour luxury hotel setting, with darker space for left-aligned copy.
+- Both regional chauffeur hero entries now use `public/images/hero-services/chauffeur-limousine-v2.webp`. Right-aligned desktop image positioning protects the front bumper from responsive cropping. Mobile retains the complete image. Hero height, other service selections and timing remain unchanged.
+- Master and exact prompt: `output/imagegen/service-heroes-selected-2026-12-03/`. Previous version preserved.
+- Verified shared hero visually on UAE at 1440×1000 and 390×900; screenshots saved to `docs/screenshots/limousine-right-2026-12-03/`. Hero component lint passed. No deployment performed.
+
+## 2 December 2026 — User-selected hero images and new limousine
+
+Owner: Codex, at direct user request. Status: INTEGRATED LOCALLY & VERIFIED; not published.
+
+- Applied the user's exact selections to both regional hero carousels: airport and rental retain v1; event now uses the previous chauffeur v1; employee and group travel use the selected natural-v2 images. UAE excursions continue sharing the group image.
+- Generated one new pearl-white stretch limousine image outside a warmly lit hotel, with official Victor side branding and simple Victor number plate. Production asset: `public/images/hero-services/chauffeur-limousine-v1.webp`. Generated imagery remains illustrative.
+- Master and exact built-in image-generation prompt: `output/imagegen/service-heroes-selected-2026-12-02/`. Two selected v2 WebPs copied into `public/images/hero-services/`; old assets preserved.
+- Only hero image paths and corresponding alt descriptions changed. Hero layout, restored minimum heights, copy, links and carousel timing are unchanged; source comparison confirmed the entire component below the slide data is identical to HEAD after line-ending normalization.
+- Production build passed, including lint/types and 71 static pages. Browser verified all six images load in each region. Desktop 1440×1000 and mobile 390×900 screenshots inspected; desktop hero remains 928px. No horizontal overflow observed on the checked India mobile viewport, and no captured browser console errors.
+- Screenshots: `docs/screenshots/service-heroes-selected-2026-12-02/` (India/UAE desktop and mobile). Existing service cards and service detail imagery are outside this hero-only change.
+- No commit, push or deployment performed.
+
+## 2 December 2026 — Service imagery v2: natural behavior review set
+
+Owner: Codex, at direct user request. Status: SIX REVISED IMAGES GENERATED & SAVED FOR REVIEW; no website changes or deployment.
+
+- User rejected the first service-image set as artificial and forced. Rebuilt all six scenes around service-specific tasks, differing lines of sight, purposeful hand contact, grounded stances and restrained gestures.
+- Employee boarding; coach boarding with handrail; airport luggage loading; seated executive with chauffeur waiting at door; delegates walking to a venue while coordinator checks roster; rental walk-around inspection.
+- Preserved the user's six-image choice, with group travel shared between India shuttles and UAE excursions. Official full logo and simple wordmark provided as references; modest side branding and simple number plates.
+- Targeted cleanup corrected muddy vehicle presentation and clarified the employee pickup forecourt. Images remain generated illustrations, not authenticated documentary photographs.
+- Review gallery, behavioral analysis, six PNG masters, six WebPs, exact prompts and ZIP: `output/imagegen/service-heroes-natural-v2/`. Open `review.html` or `victor-service-images-natural-v2.zip`.
+- All six final assets visually inspected and encoded at 1672×941. No website tests needed: no consuming homepage code, hero sizing or production files changed in this image-review revision.
+- The restored original hero height remains untouched. Previous v1 image mappings remain in the current website pending the user's selection of replacement imagery.
+
 ## 2 December 2026 — `/sociallinks` Carousel Image Overhaul: Slides 1 & 2 Regenerated (`2400×600` DSLR WebP), Slides 3–6 Blocked on Image Quota
 
 Owner: Antigravity, at direct user request. Status: STOPPED AT IMAGE 3 (2/6 regenerated and verified; 4/6 blocked on `HTTP 429 RESOURCE_EXHAUSTED` for `90h32m37s`).
