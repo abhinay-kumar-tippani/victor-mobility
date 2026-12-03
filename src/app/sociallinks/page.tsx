@@ -165,9 +165,9 @@ const SERVICE_SLIDES: HeroSlide[] = [
   {
     id: "employee-transportation",
     label: "Employee Transportation",
-    imageSrc: "/images/hero-services/employee-transportation-v2.webp",
-    alt: "Illustration of office commuters boarding a white Victor Mobility car outside a business campus",
-    objectPositionClass: "object-[53%_48%] sm:object-[50%_31%]",
+    imageSrc: "/images/services/employee-transportation.webp",
+    alt: "White Toyota Innova Crysta parked outside a modern Hyderabad IT corporate campus with Indian professionals arriving for morning pickup",
+    objectPositionClass: "object-[60%_50%] sm:object-center",
   },
   {
     id: "bus-shuttle-transport",
@@ -179,30 +179,26 @@ const SERVICE_SLIDES: HeroSlide[] = [
   {
     id: "event-transportation",
     label: "Event Transportation",
-    imageSrc: "/images/hero-services/event-transportation-v1.webp",
-    alt: "Illustration of a white MPV and a shuttle coach arriving as guests gather outside a Hyderabad event venue",
-    objectPositionClass: "object-[61%_45%] sm:object-[50%_35%]",
+    imageSrc: "/images/services/event-transportation.webp",
+    alt: "Victor Mobility pure-white executive sedans and luxury mini-coach at a modern convention centre entrance with corporate guests",
   },
   {
     id: "airport-transfers",
     label: "Airport Transfers",
-    imageSrc: "/images/hero-services/airport-transfers-v1.webp",
-    alt: "Illustration of a white MPV, travelers and luggage at an airport terminal pickup",
-    objectPositionClass: "object-[64%_50%] sm:object-[50%_36%]",
+    imageSrc: "/images/services/airport-transfers.webp",
+    alt: "Victor Mobility pure-white executive sedan curbside at an international airport terminal with chauffeur loading luggage",
   },
   {
     id: "chauffeur-luxury-travel",
     label: "Chauffeur & Luxury Travel",
-    imageSrc: "/images/hero-services/chauffeur-limousine-v2.webp",
-    alt: "Illustration of a white stretch limousine outside a warmly lit hotel",
-    objectPositionClass: "object-[72%_58%] sm:object-[50%_59%]",
+    imageSrc: "/images/services/chauffeur-luxury-travel.webp",
+    alt: "Victor Mobility pure-white luxury sedan at a five-star hotel entrance with uniformed chauffeur holding door for executive",
   },
   {
     id: "rent-a-car",
     label: "Rent-A-Car",
-    imageSrc: "/images/hero-services/rent-a-car-v1.webp",
-    alt: "Illustration of a rental representative showing a white car to a customer",
-    objectPositionClass: "object-[59%_48%] sm:object-[50%_34%]",
+    imageSrc: "/images/services/rent-a-car.webp",
+    alt: "Victor Mobility pure-white modern compact SUV parked at a scenic Indian highway overlook during golden hour",
   },
 ];
 
