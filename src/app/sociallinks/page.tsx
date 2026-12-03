@@ -165,9 +165,9 @@ const SERVICE_SLIDES: HeroSlide[] = [
   {
     id: "employee-transportation",
     label: "Employee Transportation",
-    imageSrc: "/images/services/employee-transportation.webp",
-    alt: "White Toyota Innova Crysta parked outside a modern Hyderabad IT corporate campus with Indian professionals arriving for morning pickup",
-    objectPositionClass: "object-[60%_50%] sm:object-center",
+    imageSrc: "/images/sociallinks/employee-transportation-upload.png",
+    alt: "White Toyota Innova outside an office building with three commuters on the sidewalk",
+    objectPositionClass: "object-[67%_50%] sm:object-center",
   },
   {
     id: "bus-shuttle-transport",
