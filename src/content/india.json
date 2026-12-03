@@ -106,6 +106,10 @@
     {
       "name": "SitusAMC",
       "logo": "/images/clients/situsamc.png"
+    },
+    {
+      "name": "Shure",
+      "logo": "/images/clients/shure.jpg"
     }
   ],
   "uaePresenceMap": {
