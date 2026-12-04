@@ -122,9 +122,9 @@ const jsonLdData = {
       "telephone": "+91 91007 77768",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "#22 Hamsa Mansion, B-Block, 4th Main Road, Cybela Greens BDA Layout, Phase-2, Maragondanahalli",
+        "streetAddress": "11th Floor, Prestige Tech Park, Platina 2, Outer Ring Road, Kadubeesanahalli",
         "addressLocality": "Bengaluru",
-        "postalCode": "560036",
+        "postalCode": "560103",
         "addressRegion": "Karnataka",
         "addressCountry": "IN"
       }

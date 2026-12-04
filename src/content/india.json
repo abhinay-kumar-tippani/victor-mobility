@@ -749,10 +749,10 @@
     {
       "city": "Bengaluru",
       "label": "Branch Office",
-      "address": "#22 Hamsa Mansion, B-Block, 4th Main Road, Cybela Greens BDA Layout, Phase-2, Maragondanahalli - 560036, Bengaluru, Karnataka, India.",
-      "source": "Brochure page 12",
+      "address": "11th Floor, Prestige Tech Park, Platina 2, Outer Ring Road, Kadubeesanahalli, Bengaluru, Karnataka – 560103",
+      "source": "Victor Mobility office update, 4 December 2026",
       "published": true,
-      "mapQuery": "Hamsa Mansion, Cybela Greens, Maragondanahalli, Bengaluru, Karnataka 560036"
+      "mapQuery": "11th Floor, Prestige Tech Park, Platina 2, Outer Ring Road, Kadubeesanahalli, Bengaluru, Karnataka 560103"
     },
     {
       "city": "Pune",
