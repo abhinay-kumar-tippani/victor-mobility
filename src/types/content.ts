@@ -256,6 +256,8 @@ export interface AchievementItem {
   appreciationLine?: string;
   closingLine?: string;
   dealerTag?: string;
+  badge?: string;
+  highlightedNumber?: string;
   imageSrc: string;
   imageAlt: string;
   width: number;

@@ -1,5 +1,22 @@
 # Handoff
 
+## 6 December 2026 — Added 30 Maruti Suzuki e VITARA Achievement Section (`/india/achievements`)
+
+Owner: Antigravity, at direct user request. Status: IMPLEMENTED & VERIFIED LOCALLY (no commit/push).
+
+Added a new achievement section celebrating the delivery of 30 brand-new Maruti Suzuki e VITARA electric vehicles to [`/india/achievements`](file:///d:/victor%20website/src/app/india/achievements/page.tsx), inserted strictly between *"Celebrating Partnerships That Make Every Journey Memorable"* and *"Our People. Our Strength. Our Journey."*:
+
+- **Poster Asset (`public/images/achievements/maruti-suzuki-evitara-30-vehicles.webp`)**:
+  - Converted the attached official poster (`1024×682`) into an uncropped, unmodified WebP using Sharp (`quality: 92`, preserving natural `1024 / 682` aspect ratio).
+  - Integrated with `object-contain` and click-to-enlarge / *"View Full Poster"* lightbox modal support (including zoom toggle, Close button, and `Escape` dismissal).
+- **Content & Brand Styling**:
+  - Updated [`src/content/india.json`](file:///d:/victor%20website/src/content/india.json) with category `FLEET EXPANSION • SUSTAINABLE MOBILITY`, badge `30 New Electric Vehicles`, heading `Welcoming 30 Maruti Suzuki e VITARA Vehicles to Our Fleet`, five structured narrative paragraphs, highlighted quote, CTA *"Explore Our Fleet"* linking to `/india/fleet`, and SEO alt text.
+  - Updated [`src/types/content.ts`](file:///d:/victor%20website/src/types/content.ts) (`badge`, `highlightedNumber`) and [`AchievementsGallery.tsx`](file:///d:/victor%20website/src/components/achievements/AchievementsGallery.tsx) (`renderTextWithHighlight` + EV category icon handling) so `30` stands out cleanly in Victor Brand Indigo (`#31326F`) while keeping all existing sections untouched.
+- **Verification**:
+  - `npm run type-check`, `npm run lint` (0 warnings/errors), and clean `npm run build` (`72/72` static pages) passed cleanly.
+  - Playwright verification passed across desktop (`1440×900`), tablet (`768×1024`), and mobile (`390×844`) with zero horizontal overflow, exact DOM order verified, natural image dimensions `1024×682` loaded, `/india/fleet` CTA link verified, and lightbox modal open/close verified.
+  - Screenshots: [`evitara-achievement-section.png`](file:///d:/victor%20website/screenshots/evitara-achievement-section.png), [`evitara-poster-modal.png`](file:///d:/victor%20website/screenshots/evitara-poster-modal.png), [`evitara-achievement-tablet.png`](file:///d:/victor%20website/screenshots/evitara-achievement-tablet.png), [`evitara-achievement-mobile.png`](file:///d:/victor%20website/screenshots/evitara-achievement-mobile.png), [`achievements-desktop.png`](file:///d:/victor%20website/screenshots/achievements-desktop.png), [`achievements-mobile.png`](file:///d:/victor%20website/screenshots/achievements-mobile.png).
+
 ## 3 December 2026 — `/team` Public Directory, `/sociallinks` Meet Our Team Card & Digital Card Back-Link
 
 Owner: Antigravity, at direct user request. Status: IMPLEMENTED & VERIFIED LOCALLY (no commit/push).

@@ -1006,6 +1006,21 @@
         "plateText": "Urban Cruiser Hyryder"
       },
       "description": "Modern executive SUV engineered with hybrid efficiency for city and intercity business transit."
+    },
+    {
+      "id": "maruti-suzuki-e-vitara",
+      "name": "Maruti Suzuki e VITARA",
+      "cabType": "SUV",
+      "fuelType": "Electric Vehicle",
+      "isElectric": true,
+      "image": "/images/fleet/forecourt/maruti-suzuki-e-vitara.webp",
+      "imageAlt": "Pearl-white Maruti Suzuki e VITARA electric SUV with the Victor Mobility door decal",
+      "imageDetails": {
+        "doorImage": "/images/fleet/forecourt/details/maruti-suzuki-e-vitara-door.webp",
+        "plateImage": "/images/fleet/forecourt/details/maruti-suzuki-e-vitara-plate.webp",
+        "plateText": "e VITARA"
+      },
+      "description": "Maruti Suzuki's first electric SUV, engineered for quiet, zero-emission corporate and executive mobility."
     }
   ],
   "fleetCategories": [
@@ -1337,6 +1352,28 @@
         "width": 935,
         "height": 1024,
         "layout": "imageLeft"
+      },
+      {
+        "id": "maruti-suzuki-evitara-30-vehicles",
+        "category": "FLEET EXPANSION • SUSTAINABLE MOBILITY",
+        "badge": "30 New Electric Vehicles",
+        "highlightedNumber": "30",
+        "heading": "Welcoming 30 Maruti Suzuki e VITARA Vehicles to Our Fleet",
+        "paragraphs": [
+          "A new milestone. A stronger fleet. A greener tomorrow.",
+          "Victor Mobility proudly celebrates the successful delivery of 30 brand-new Maruti Suzuki e VITARA electric vehicles, marking another significant milestone in our journey towards modern and sustainable corporate transportation.",
+          "This addition strengthens our growing electric vehicle fleet and reflects our continued commitment to investing in advanced mobility solutions that bring together passenger comfort, operational reliability and environmental responsibility.",
+          "As the corporate transportation industry evolves, Victor Mobility remains committed to embracing innovation and expanding its capabilities to meet the changing mobility needs of businesses across India.",
+          "We extend our sincere appreciation to the Maruti Suzuki team and everyone who contributed to making this milestone possible."
+        ],
+        "highlightStatement": "30 new electric vehicles. One shared vision. Driving towards a greener tomorrow.",
+        "imageSrc": "/images/achievements/maruti-suzuki-evitara-30-vehicles.webp",
+        "imageAlt": "Victor Mobility celebrates the successful delivery of 30 Maruti Suzuki e VITARA electric vehicles.",
+        "width": 1024,
+        "height": 682,
+        "layout": "imageRight",
+        "ctaLabel": "Explore Our Fleet",
+        "ctaHref": "/india/fleet"
       }
     ],
     "teamHighlight": {

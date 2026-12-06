@@ -4,23 +4,28 @@ interface StickyContactRailProps {
   phoneHref?: string;
   whatsappHref?: string;
   emailHref?: string;
+  instagramHref?: string;
   phoneLabel?: string;
   whatsappLabel?: string;
   emailLabel?: string;
+  instagramLabel?: string;
 }
 
 export default function StickyContactRail({
   phoneHref = "tel:+919100777768",
   whatsappHref = "https://wa.me/919100777768?text=Hello%20Muhammad%20Asif%2C%20I%20would%20like%20to%20discuss%20a%20transport%20requirement%20with%20Victor%20Mobility.",
   emailHref = "mailto:asif@victorluxurylimousine.com?subject=Enquiry%20for%20Muhammad%20Asif%20%E2%80%94%20Victor%20Mobility",
+  instagramHref = "https://www.instagram.com/victormobility.in",
   phoneLabel = "Call Muhammad Asif (+91 91007 77768)",
   whatsappLabel = "WhatsApp Muhammad Asif (+91 91007 77768)",
   emailLabel = "Email Muhammad Asif (asif@victorluxurylimousine.com)",
+  instagramLabel = "Follow Victor Mobility on Instagram (@victormobility.in)",
 }: StickyContactRailProps) {
   const actions = [
     { key: "phone", label: phoneLabel, href: phoneHref },
     { key: "whatsapp", label: whatsappLabel, href: whatsappHref },
     { key: "email", label: emailLabel, href: emailHref },
+    { key: "instagram", label: instagramLabel, href: instagramHref },
   ] as const;
 
   return (
@@ -33,8 +38,8 @@ export default function StickyContactRail({
         <a
           key={key}
           href={href}
-          target={key === "whatsapp" ? "_blank" : undefined}
-          rel={key === "whatsapp" ? "noopener noreferrer" : undefined}
+          target={key === "whatsapp" || key === "instagram" ? "_blank" : undefined}
+          rel={key === "whatsapp" || key === "instagram" ? "noopener noreferrer" : undefined}
           aria-label={label}
           title={label}
           className={`group flex h-12 w-12 items-center justify-center text-brand-indigo transition-colors duration-150 hover:bg-brand-indigo hover:text-white focus:outline-none focus-visible:bg-brand-indigo focus-visible:text-white focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-blue sm:h-14 sm:w-14 ${index > 0 ? "border-t border-brand-soft-neutral" : ""}`}
@@ -50,6 +55,22 @@ export default function StickyContactRail({
             </svg>
           )}
           {key === "email" && <Mail className="h-[22px] w-[22px]" strokeWidth={1.8} aria-hidden="true" />}
+          {key === "instagram" && (
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={1.8}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-[22px] w-[22px]"
+            >
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+            </svg>
+          )}
         </a>
       ))}
     </nav>

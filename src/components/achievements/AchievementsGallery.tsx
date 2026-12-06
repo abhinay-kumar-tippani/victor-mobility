@@ -24,6 +24,28 @@ interface AchievementsGalleryProps {
   achievements: AchievementsContent;
 }
 
+/** Highlights a specific milestone token (e.g. "30") within copy using Victor brand styling. */
+function renderTextWithHighlight(
+  text: string,
+  highlight?: string,
+  highlightClassName = "text-brand-indigo"
+) {
+  if (!highlight) return text;
+  const escaped = highlight.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const parts = text.split(new RegExp(`(\\b${escaped}\\b)`, "g"));
+  if (parts.length === 1) return text;
+
+  return parts.map((part, idx) =>
+    part === highlight ? (
+      <span key={idx} className={highlightClassName}>
+        {part}
+      </span>
+    ) : (
+      part
+    )
+  );
+}
+
 export default function AchievementsGallery({ achievements }: AchievementsGalleryProps) {
   const { hero, featuredAchievements, teamHighlight, closingSection } = achievements;
 
@@ -119,7 +141,7 @@ export default function AchievementsGallery({ achievements }: AchievementsGaller
       <div className="space-y-20 sm:space-y-28">
         {featuredAchievements.map((achievement, index) => {
           const isImageRight = achievement.layout === "imageRight";
-          const isEV = achievement.id.includes("clavis");
+          const isEV = achievement.id.includes("clavis") || achievement.id.includes("evitara");
 
           return (
             <article
@@ -146,6 +168,16 @@ export default function AchievementsGallery({ achievements }: AchievementsGaller
                       <span>{achievement.category}</span>
                     </span>
 
+                    {achievement.badge && (
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-brand-indigo/10 text-brand-indigo border border-brand-indigo/25 shadow-2xs">
+                        {renderTextWithHighlight(
+                          achievement.badge,
+                          achievement.highlightedNumber,
+                          "inline-flex items-center justify-center px-1.5 py-0.5 rounded-full bg-brand-indigo text-white text-[11px] font-extrabold leading-none"
+                        )}
+                      </span>
+                    )}
+
                     {achievement.dealerTag && (
                       <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200/70">
                         {achievement.dealerTag}
@@ -158,7 +190,13 @@ export default function AchievementsGallery({ achievements }: AchievementsGaller
                     id={`${achievement.id}-heading`}
                     className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-ink tracking-tight leading-snug"
                   >
-                    <BrandText>{achievement.heading}</BrandText>
+                    <BrandText>
+                      {renderTextWithHighlight(
+                        achievement.heading,
+                        achievement.highlightedNumber,
+                        "text-brand-indigo"
+                      )}
+                    </BrandText>
                   </h2>
 
                   {/* Body Paragraphs */}
@@ -173,7 +211,13 @@ export default function AchievementsGallery({ achievements }: AchievementsGaller
                   {/* Highlight Statement Callout */}
                   <div className="relative overflow-hidden rounded-xl bg-amber-50/70 border-l-4 border-amber-500 p-4 sm:p-5 shadow-2xs">
                     <p className="text-sm sm:text-base font-semibold text-amber-950 italic">
-                      &ldquo;{achievement.highlightStatement}&rdquo;
+                      &ldquo;
+                      {renderTextWithHighlight(
+                        achievement.highlightStatement,
+                        achievement.highlightedNumber,
+                        "text-brand-indigo font-extrabold"
+                      )}
+                      &rdquo;
                     </p>
                   </div>
 
