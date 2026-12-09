@@ -17,6 +17,7 @@ import {
   HelpCircle,
 } from "lucide-react";
 import Header from "@/components/layout/Header";
+import HeroPegasus from "@/components/layout/HeroPegasus";
 import Footer from "@/components/layout/Footer";
 import TopBrandsStrip from "@/components/home/TopBrandsStrip";
 import JourneySection from "@/components/about/JourneySection";
@@ -50,7 +51,8 @@ export default function UaeAboutPage() {
         {/* Page Hero Header */}
         <section className="bg-brand-ink text-white py-16 sm:py-24 border-b border-brand-indigo/30 relative overflow-hidden">
           <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#6E57A0_1px,transparent_1px)] [background-size:16px_16px]" />
-          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <HeroPegasus />
+          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl space-y-4">
               <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-indigo/40 border border-brand-violet/40 uppercase text-brand-soft-neutral section-eyebrow section-eyebrow--hero">
                 <Building2 className="w-3.5 h-3.5 text-brand-violet" /><BrandText>
