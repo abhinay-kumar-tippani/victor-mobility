@@ -1,5 +1,34 @@
 # Handoff
 
+## 14 December 2026 — Driver Training Page Engagement Sections (`/india/driver-training`)
+
+Owner: Antigravity, at direct user request. Status: IMPLEMENTED & VERIFIED LOCALLY (no commit/push/deploy).
+
+Appended five driver-engagement sections before the footer on [`/india/driver-training`](file:///d:/victor%20website/src/app/india/driver-training/page.tsx) while preserving all existing Daily Shift Standards, checklists, slideshow galleries, and supervisory protocols untouched:
+
+1. **Added Modular Sections & Centralized Content**:
+   - [`src/content/driver-engagement.ts`](file:///d:/victor%20website/src/content/driver-engagement.ts): Single TypeScript data store containing `DRIVER_ENGAGEMENT_FLAGS`, section copy, WhatsApp drafts, `DRIVER_STORIES` (single replaceable typed array), and `MISSING_GENERATED_ASSETS`.
+   - Section 1 ([`DriverWorkplaceSection.tsx`](file:///d:/victor%20website/src/components/training/DriverWorkplaceSection.tsx)): *A Secure Place to Build Your Future* (`Earning Opportunities`, `Payment Transparency`, `Corporate Assignments`).
+   - Section 2 ([`DriverWelfareSection.tsx`](file:///d:/victor%20website/src/components/training/DriverWelfareSection.tsx)): *Caring for Those Who Keep Us Moving* (`24/7 Operational Support`, `Professional Development`, `Driver Well-being`, `Open Communication`) paired asymmetrically with `supervisor-chauffeur-briefing.webp`.
+   - Section 3 ([`DriverStoriesSection.tsx`](file:///d:/victor%20website/src/components/training/DriverStoriesSection.tsx)): *The People Behind the Wheel* interactive editorial split (featured left story initially Rajesh Kumar; clicking any driver card on the right—such as Suresh Reddy, Mohammed Imran, or Prakash Sharma—swaps that driver's enlarged card into the left featured panel and places the remaining drivers in the right stack). Clearly labeled as an illustrative placeholder preview and gated via `DRIVER_ENGAGEMENT_FLAGS.showIllustrativeDriverStories` (`false` in production builds unless explicitly enabled).
+   - Section 4 ([`DriverBenefitsSection.tsx`](file:///d:/victor%20website/src/components/training/DriverBenefitsSection.tsx)): *Supporting Drivers Beyond the Road* (`Fuel Assistance`, `Financial Assistance`, `Vehicle Maintenance Support`) with proposed-initiative disclaimer and zero fabricated monetary/policy claims. Gated via `DRIVER_ENGAGEMENT_FLAGS.showProposedDriverBenefits` (visible in development preview, hidden in production builds).
+   - Section 5 ([`DriveWithVictorSection.tsx`](file:///d:/victor%20website/src/components/training/DriveWithVictorSection.tsx)): *Your Next Journey Starts Here* featuring only the **Apply as a Driver** panel (horizontal feature split card on desktop, stacked on mobile; *"Attach Your Vehicle"* panel removed per direct user request), opening Victor's official WhatsApp (`contact.whatsappBaseUrl`) with a structured driver enquiry draft and clear helper notice.
+
+2. **Image Assets (`public/images/driver-training/`)**:
+   - AI-generated & Sharp-optimized WebP photographs:
+     - `supervisor-chauffeur-briefing.webp` (`1200×900`)
+     - `driver-rajesh-kumar.webp` (`1200×900`)
+     - `driver-suresh-reddy.webp` (`800×800`)
+   - Clearly labeled temporary WebP placeholders (created because the external image generation service returned `HTTP 429 RESOURCE_EXHAUSTED` with a ~5-hour quota reset):
+     - `driver-mohammed-imran.webp` (`800×800`)
+     - `driver-prakash-sharma.webp` (`800×800`)
+     - `apply-as-driver.webp` (`1280×800`)
+
+3. **Quality Gates**:
+   - `npm run type-check`: 0 errors.
+   - `npm run lint`: 0 warnings or errors.
+   - Playwright (`next dev -p 3101`): Verified 10-section sequence, zero horizontal overflow across 1440px / 1024px / 768px / 390px, all images loaded cleanly, and WhatsApp CTAs properly formatted. Screenshots saved under `screenshots/driver-section-*.png` and `screenshots/driver-training-enhanced-*.png`.
+
 ## 6 December 2026 — Added 30 Maruti Suzuki e VITARA Achievement Section (`/india/achievements`)
 
 Owner: Antigravity, at direct user request. Status: IMPLEMENTED & VERIFIED LOCALLY (no commit/push).
