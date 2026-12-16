@@ -247,6 +247,14 @@ export interface IndiaContent {
   driverTraining?: DriverTrainingContent;
 }
 
+export interface EventPhotoItem {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption?: string;
+}
+
 export interface AchievementItem {
   id: string;
   category: string;
@@ -265,6 +273,7 @@ export interface AchievementItem {
   layout: "imageRight" | "imageLeft";
   ctaLabel?: string;
   ctaHref?: string;
+  eventPhotos?: EventPhotoItem[];
 }
 
 export interface AchievementsHero {

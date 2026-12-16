@@ -1,5 +1,33 @@
 # Handoff
 
+## 16 December 2026 — Achievements Event Photo Galleries (`/india/achievements`)
+
+Owner: Antigravity, at user request. Status: IMPLEMENTED & VERIFIED LOCALLY.
+
+1. **Event Photo Assets (Optimized WebP)**:
+   - Converted the 8 supplied event photos for **Celebrating Partnerships That Make Every Journey Memorable** (`landmark-kia-gratitude`) into `public/images/achievements/events/landmark-kia-gratitude/photo-01.webp` through `photo-08.webp`.
+   - Converted the 2 supplied event photos for **Welcoming 30 Maruti Suzuki e VITARA Vehicles to Our Fleet** (`maruti-suzuki-evitara-30-vehicles`) into `public/images/achievements/events/maruti-suzuki-evitara-30-vehicles/photo-01.webp` and `photo-02.webp`.
+   - Preserved original dimensions/aspect ratios with zero duplicate image files.
+2. **Reusable Event Gallery Modal & Lightbox ([`EventPhotoGalleryModal.tsx`](file:///d:/victor%20website/src/components/achievements/EventPhotoGalleryModal.tsx))**:
+   - Portaled modal (`document.body`, `z-[80]` / `z-[90]`) that mounts gallery images only when opened (`0` eager event photo fetches on initial page load).
+   - Features event-specific title, responsive lazy-loaded thumbnail grid (`object-top` portrait framing), fullscreen lightbox preserving intrinsic aspect ratios, photo counter (`1 / 8`, `4 / 8`), previous/next arrows, mobile touch swipe navigation, `ArrowLeft`/`ArrowRight`/`Escape` keyboard support, clear close buttons, body scroll lock, and `framer-motion` animations respecting `useReducedMotion()`.
+3. **Achievements Integration ([`AchievementsGallery.tsx`](file:///d:/victor%20website/src/components/achievements/AchievementsGallery.tsx), [`india.json`](file:///d:/victor%20website/src/content/india.json), [`content.ts`](file:///d:/victor%20website/src/types/content.ts))**:
+   - Added **View Event Photos** (`Images` Lucide icon) directly below **View Full Poster** on both requested achievement sections while leaving all existing text, posters, and unrelated sections intact.
+4. **Checks & Screenshots**:
+   - `npm run type-check`, `npm run lint`, and `npm run build` (72/72 routes) passed with zero errors/warnings.
+   - Playwright verification passed at 1440×900 desktop and 390×844 mobile (0 eager image requests, body scroll lock, counter & keyboard arrows, 0 horizontal overflow).
+   - Screenshots: `docs/screenshots/achievements-partnerships-desktop.png`, `docs/screenshots/achievements-gallery-grid-desktop.png`, `docs/screenshots/achievements-lightbox-desktop.png`, `docs/screenshots/achievements-evitara-grid-desktop.png`, `docs/screenshots/achievements-partnerships-mobile.png`, `docs/screenshots/achievements-gallery-grid-mobile.png`, `docs/screenshots/achievements-lightbox-mobile.png`.
+
+## 16 December 2026 — Fixed Production Visibility & Completed Photography for Driver Stories (`/india/driver-training`)
+
+Owner: Antigravity, at direct user request. Status: IMPLEMENTED & VERIFIED LOCALLY (ready to commit/deploy).
+
+1. **Production Visibility Fix**:
+   - Updated `DRIVER_ENGAGEMENT_FLAGS.showIllustrativeDriverStories` in [`src/content/driver-engagement.ts`](file:///d:/victor%20website/src/content/driver-engagement.ts#L41-L45) to `true` so **Driver Stories** renders in production builds (`next build`) as well as localhost dev previews (resolving the mismatch where it appeared on localhost but was hidden on `victormobility.in/india/driver-training`). Kept `showProposedDriverBenefits` gated to dev preview until management confirmation.
+   - Removed the top-right preview notice banner from [`DriverStoriesSection.tsx`](file:///d:/victor%20website/src/components/training/DriverStoriesSection.tsx) while keeping `Illustrative Placeholder Profile` / `Sample Profile` labeling intact.
+2. **Completed Documentary WebP Photography**:
+   - Replaced the remaining temporary placeholders (`driver-mohammed-imran.webp`, `driver-prakash-sharma.webp`, and `apply-as-driver.webp`) in `public/images/driver-training/` with sharp-optimized photographic WebP assets (`800×800` and `1280×800`).
+
 ## 14 December 2026 — Driver Training Page Engagement Sections (`/india/driver-training`)
 
 Owner: Antigravity, at direct user request. Status: IMPLEMENTED & VERIFIED LOCALLY (no commit/push/deploy).

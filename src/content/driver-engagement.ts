@@ -39,31 +39,10 @@ const isDevPreview = process.env.NODE_ENV !== "production";
  * until Victor Mobility management confirms and replaces placeholder assets.
  */
 export const DRIVER_ENGAGEMENT_FLAGS = {
-  showIllustrativeDriverStories:
-    isDevPreview || process.env.NEXT_PUBLIC_SHOW_ILLUSTRATIVE_DRIVER_STORIES === "true",
+  showIllustrativeDriverStories: true,
   showProposedDriverBenefits:
     isDevPreview || process.env.NEXT_PUBLIC_SHOW_PROPOSED_DRIVER_BENEFITS === "true",
 } as const;
-
-/**
- * Tracks visual assets temporarily rendered as placeholders because external
- * AI image generation quota (`RESOURCE_EXHAUSTED`) reset was required after generating
- * supervisor-chauffeur-briefing.webp, driver-rajesh-kumar.webp, and driver-suresh-reddy.webp.
- */
-export const MISSING_GENERATED_ASSETS = [
-  {
-    path: "/images/driver-training/driver-mohammed-imran.webp",
-    subject: "Driver 3 (Mohammed Imran, Mumbai) standing beside a white Hyundai Aura",
-  },
-  {
-    path: "/images/driver-training/driver-prakash-sharma.webp",
-    subject: "Driver 4 (Prakash Sharma, Pune) standing near a corporate fleet",
-  },
-  {
-    path: "/images/driver-training/apply-as-driver.webp",
-    subject: "Apply as a Driver panel — Uniformed Indian chauffeur standing beside a white corporate sedan",
-  },
-] as const;
 
 export const DRIVER_WORKPLACE_SECTION = {
   id: "driver-opportunities",

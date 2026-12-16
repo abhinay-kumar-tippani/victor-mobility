@@ -6,6 +6,7 @@ import Link from "next/link";
 import BrandText from "@/components/brand/BrandText";
 import {
   Maximize2,
+  Images,
   X,
   ArrowRight,
   Sparkles,
@@ -15,6 +16,7 @@ import {
   Zap,
   Users,
 } from "lucide-react";
+import EventPhotoGalleryModal from "./EventPhotoGalleryModal";
 import type {
   AchievementsContent,
   AchievementItem,
@@ -51,11 +53,24 @@ export default function AchievementsGallery({ achievements }: AchievementsGaller
 
   // Active modal state
   const [activeItem, setActiveItem] = useState<AchievementItem | null>(null);
+  const [activeGallery, setActiveGallery] = useState<AchievementItem | null>(null);
   const [isZoomed, setIsZoomed] = useState(false);
 
   // Focus management refs
   const triggerRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const galleryTriggerRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+
+  const closeGallery = useCallback(() => {
+    const closedId = activeGallery?.id;
+    setActiveGallery(null);
+
+    if (closedId && galleryTriggerRefs.current[closedId]) {
+      setTimeout(() => {
+        galleryTriggerRefs.current[closedId]?.focus();
+      }, 50);
+    }
+  }, [activeGallery]);
 
   const closeModal = useCallback(() => {
     const closedId = activeItem?.id;
@@ -290,8 +305,8 @@ export default function AchievementsGallery({ achievements }: AchievementsGaller
                       </div>
                     </div>
 
-                    {/* Action Button Below Image */}
-                    <div className="pt-3">
+                    {/* Action Buttons Below Image */}
+                    <div className="pt-3 flex flex-col gap-2.5">
                       <button
                         ref={(el) => {
                           triggerRefs.current[achievement.id] = el;
@@ -305,6 +320,22 @@ export default function AchievementsGallery({ achievements }: AchievementsGaller
                         <Maximize2 className="w-4 h-4" />
                         <span>View Full Poster</span>
                       </button>
+
+                      {achievement.eventPhotos && achievement.eventPhotos.length > 0 && (
+                        <button
+                          ref={(el) => {
+                            galleryTriggerRefs.current[achievement.id] = el;
+                          }}
+                          type="button"
+                          onClick={() => setActiveGallery(achievement)}
+                          className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-indigo hover:bg-brand-blue text-white text-xs sm:text-sm font-bold border border-brand-indigo transition-all focus:outline-none focus:ring-2 focus:ring-brand-indigo focus:ring-offset-2 shadow-2xs"
+                          aria-haspopup="dialog"
+                          aria-expanded={activeGallery?.id === achievement.id}
+                        >
+                          <Images className="w-4 h-4" />
+                          <span>View Event Photos</span>
+                        </button>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -498,6 +529,15 @@ export default function AchievementsGallery({ achievements }: AchievementsGaller
           </div>
         </div>
       )}
+
+      {/* 4b. Reusable Event Photo Gallery Modal & Lightbox */}
+      <EventPhotoGalleryModal
+        isOpen={Boolean(activeGallery)}
+        title={activeGallery?.heading ?? ""}
+        category={activeGallery?.category}
+        photos={activeGallery?.eventPhotos ?? []}
+        onClose={closeGallery}
+      />
 
       {/* 5. Elegant Closing Section */}
       <section

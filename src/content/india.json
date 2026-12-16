@@ -1351,7 +1351,57 @@
         "imageAlt": "Heartfelt note of gratitude from Victor Luxury Limousine to Mr. Sandeep and the Landmark Kia team for vehicle delivery ceremony and hospitality",
         "width": 935,
         "height": 1024,
-        "layout": "imageLeft"
+        "layout": "imageLeft",
+        "eventPhotos": [
+          {
+            "src": "/images/achievements/events/landmark-kia-gratitude/photo-01.webp",
+            "alt": "Victor Mobility fleet vehicles lined up on both sides of a red carpet during the vehicle delivery ceremony",
+            "width": 1024,
+            "height": 681
+          },
+          {
+            "src": "/images/achievements/events/landmark-kia-gratitude/photo-02.webp",
+            "alt": "Fleet delivery standee and newly inducted white sedans prepared for Victor Mobility",
+            "width": 1024,
+            "height": 679
+          },
+          {
+            "src": "/images/achievements/events/landmark-kia-gratitude/photo-03.webp",
+            "alt": "Victor Mobility leadership and team members gathered together outdoors with the delivered vehicles",
+            "width": 1024,
+            "height": 669
+          },
+          {
+            "src": "/images/achievements/events/landmark-kia-gratitude/photo-04.webp",
+            "alt": "Victor Mobility Founder and Chairman Jahangir Haadi addressing guests on stage during the event",
+            "width": 704,
+            "height": 961
+          },
+          {
+            "src": "/images/achievements/events/landmark-kia-gratitude/photo-05.webp",
+            "alt": "Stage felicitation with shawl and ceremonial gift during the Victor Mobility partnership event",
+            "width": 974,
+            "height": 649
+          },
+          {
+            "src": "/images/achievements/events/landmark-kia-gratitude/photo-06.webp",
+            "alt": "Victor Mobility leadership presenting a ceremonial shawl and gift on stage",
+            "width": 908,
+            "height": 642
+          },
+          {
+            "src": "/images/achievements/events/landmark-kia-gratitude/photo-07.webp",
+            "alt": "Partnership celebration on stage with floral bouquet and ceremonial honours",
+            "width": 869,
+            "height": 637
+          },
+          {
+            "src": "/images/achievements/events/landmark-kia-gratitude/photo-08.webp",
+            "alt": "Family celebration moment on stage with Victor Mobility leadership during the delivery ceremony",
+            "width": 905,
+            "height": 619
+          }
+        ]
       },
       {
         "id": "maruti-suzuki-evitara-30-vehicles",
@@ -1373,7 +1423,21 @@
         "height": 682,
         "layout": "imageRight",
         "ctaLabel": "Explore Our Fleet",
-        "ctaHref": "/india/fleet"
+        "ctaHref": "/india/fleet",
+        "eventPhotos": [
+          {
+            "src": "/images/achievements/events/maruti-suzuki-evitara-30-vehicles/photo-01.webp",
+            "alt": "Victor Mobility leadership and team celebrating the delivery of 30 Maruti Suzuki e VITARA vehicles with a ceremonial cake cutting",
+            "width": 768,
+            "height": 1024
+          },
+          {
+            "src": "/images/achievements/events/maruti-suzuki-evitara-30-vehicles/photo-02.webp",
+            "alt": "Victor Mobility and Maruti Suzuki NEXA representatives together in front of the Grand Welcome 30 e VITARA ceremony backdrop",
+            "width": 1024,
+            "height": 768
+          }
+        ]
       }
     ],
     "teamHighlight": {
