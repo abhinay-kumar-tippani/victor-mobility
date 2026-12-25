@@ -1315,6 +1315,26 @@
     },
     "featuredAchievements": [
       {
+        "id": "synechron-synect-appreciation",
+        "category": "CLIENT APPRECIATION • EVENT TRANSPORTATION",
+        "badge": "Synechron – Synect Event",
+        "heading": "Recognised by Synechron for Excellence in Event Transportation",
+        "paragraphs": [
+          "Victor Mobility is proud to have received appreciation from Synechron for our transportation coordination and ground operations support during the Synect Event.",
+          "Our ground team played an important role in managing transportation arrangements and coordinating employee drop-offs throughout the event. Synechron specifically acknowledged the team's assistance in organising these transfers.",
+          "This recognition reflects the dedication of our drivers, ground staff and operations team, whose collective efforts make dependable corporate transportation possible."
+        ],
+        "highlightStatement": "I would like to sincerely thank you for all your support during the Synect event.",
+        "quoteAttribution": "Synechron",
+        "closingLine": "We extend our sincere gratitude to the Synechron team for their trust and appreciation. We look forward to supporting their future events with the same dedication and care.",
+        "imageSrc": "/images/achievements/synechron-synect-appreciation.webp",
+        "imageAlt": "Victor Mobility client appreciation poster recognising transportation coordination and employee drop-off support during Synechron's Synect Event.",
+        "imageCaption": "Poster and vehicle imagery are illustrative.",
+        "width": 1122,
+        "height": 1402,
+        "layout": "imageLeft"
+      },
+      {
         "id": "kia-clavis-ev-fleet-expansion",
         "category": "FLEET EXPANSION • ELECTRIC MOBILITY",
         "heading": "Welcoming the Kia Clavis EV to Our Growing Fleet",

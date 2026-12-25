@@ -234,6 +234,11 @@ export default function AchievementsGallery({ achievements }: AchievementsGaller
                       )}
                       &rdquo;
                     </p>
+                    {achievement.quoteAttribution && (
+                      <p className="mt-2 text-xs font-bold uppercase tracking-wider text-amber-900/80">
+                        &mdash; <BrandText>{achievement.quoteAttribution}</BrandText>
+                      </p>
+                    )}
                   </div>
 
                   {/* Dealer Appreciation / Closing Line */}
@@ -304,6 +309,13 @@ export default function AchievementsGallery({ achievements }: AchievementsGaller
                         </span>
                       </div>
                     </div>
+
+                    {/* Optional Illustrative Caption */}
+                    {achievement.imageCaption && (
+                      <p className="pt-2.5 px-1 text-[11px] sm:text-xs text-brand-ink/60 text-center leading-relaxed">
+                        <BrandText>{achievement.imageCaption}</BrandText>
+                      </p>
+                    )}
 
                     {/* Action Buttons Below Image */}
                     <div className="pt-3 flex flex-col gap-2.5">

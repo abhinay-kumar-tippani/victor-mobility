@@ -261,6 +261,7 @@ export interface AchievementItem {
   heading: string;
   paragraphs: string[];
   highlightStatement: string;
+  quoteAttribution?: string;
   appreciationLine?: string;
   closingLine?: string;
   dealerTag?: string;
@@ -268,6 +269,7 @@ export interface AchievementItem {
   highlightedNumber?: string;
   imageSrc: string;
   imageAlt: string;
+  imageCaption?: string;
   width: number;
   height: number;
   layout: "imageRight" | "imageLeft";
