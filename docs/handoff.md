@@ -6,7 +6,7 @@ Owner: Antigravity, at direct user request. Status: IMPLEMENTED & VERIFYING BUIL
 
 Added the **Synechron – Synect Event** achievement as the first entry on [`/india/achievements`](file:///d:/victor%20website/src/app/india/achievements/page.tsx), immediately below the hero introduction and above *"Welcoming the Kia Clavis EV to Our Growing Fleet"*:
 
-- **Poster Asset (`public/images/achievements/synechron-synect-appreciation.webp`)**: Converted the attached poster (`1122×1402`, 327 kB) to WebP via Sharp (`quality: 92`) preserving its complete uncropped layout, paired with SEO alt text and subtle illustrative caption (`"Poster and vehicle imagery are illustrative."`).
+- **Poster Asset (`public/images/achievements/synechron-synect-appreciation.webp`)**: Replaced with the updated Client Appreciation poster, upscaled `2×` (`2244×2804`, 432 kB) with Lanczos3 + crisp text sharpening and `smartSubsample: false` WebP encoding (`quality: 94`) for clean typography while keeping its full uncropped proportions.
 - **Content & Reusable Components**:
   - Prepended `synechron-synect-appreciation` in [`src/content/india.json`](file:///d:/victor%20website/src/content/india.json) with `layout: "imageLeft"` (maintaining `Left -> Right -> Left -> Right` alternation across all four achievements) and zero *View Event Photos* button.
   - Extended `AchievementItem` in [`src/types/content.ts`](file:///d:/victor%20website/src/types/content.ts) and [`AchievementsGallery.tsx`](file:///d:/victor%20website/src/components/achievements/AchievementsGallery.tsx) with optional `quoteAttribution` and `imageCaption` rendering, while keeping existing Click-to-Enlarge and *View Full Poster* lightbox functionality intact.
