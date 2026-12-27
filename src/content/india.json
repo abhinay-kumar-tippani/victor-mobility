@@ -900,13 +900,13 @@
       "fuelType": "Diesel",
       "isElectric": false,
       "seatingCapacity": "12 Seater",
-      "image": "/images/fleet/forecourt/force-urbania.webp",
-      "imageAlt": "Pearl-white Urbania (12 Seater) with the Victor logo above the windshield and below the passenger windows",
+      "image": "/images/fleet/forecourt/force-urbania-blue.webp",
+      "imageAlt": "Blue Urbania (12 Seater) with the Victor logo above the windshield and below the passenger windows and Simple Victor number plate",
       "imageDetails": {
-        "doorImage": "/images/fleet/forecourt/details/force-urbania-door.webp",
-        "headerImage": "/images/fleet/forecourt/details/force-urbania-header.webp",
-        "plateImage": "/images/fleet/forecourt/details/force-urbania-plate.webp",
-        "plateText": "Urbania"
+        "doorImage": "/images/fleet/forecourt/details/force-urbania-blue-door.webp",
+        "headerImage": "/images/fleet/forecourt/details/force-urbania-blue-header.webp",
+        "plateImage": "/images/fleet/forecourt/details/force-urbania-blue-plate.webp",
+        "plateText": "Victor"
       },
       "description": "Approved 12-seater passenger van for corporate teams and delegation transfers."
     },
@@ -932,13 +932,13 @@
       "fuelType": "Diesel",
       "isElectric": false,
       "seatingCapacity": "16 Seater",
-      "image": "/images/fleet/forecourt/force-urbania-16.webp",
-      "imageAlt": "Pearl-white Force Urbania (16 Seater) with the Victor logo above the windshield and below the passenger windows",
+      "image": "/images/fleet/forecourt/force-urbania-16-blue.webp",
+      "imageAlt": "Blue Force Urbania (16 Seater) with the Victor logo above the windshield and below the passenger windows and Simple Victor number plate",
       "imageDetails": {
-        "doorImage": "/images/fleet/forecourt/details/force-urbania-16-door.webp",
-        "headerImage": "/images/fleet/forecourt/details/force-urbania-16-header.webp",
-        "plateImage": "/images/fleet/forecourt/details/force-urbania-16-plate.webp",
-        "plateText": "Urbania"
+        "doorImage": "/images/fleet/forecourt/details/force-urbania-16-blue-door.webp",
+        "headerImage": "/images/fleet/forecourt/details/force-urbania-16-blue-header.webp",
+        "plateImage": "/images/fleet/forecourt/details/force-urbania-16-blue-plate.webp",
+        "plateText": "Victor"
       },
       "description": "Spacious 16-seater passenger van configured for corporate teams and delegation transfers."
     },
