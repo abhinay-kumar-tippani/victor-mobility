@@ -207,7 +207,7 @@ export default function ContactInvitationSection({ contact, basePath }: ContactI
                           <p className="text-[11px] text-white/50">
                             <BrandText>{isUae
                               ? (locale === "ar" ? "فيكتور ليموزين الإمارات" : "Victor Mobility UAE")
-                              : "Victor Mobility Pvt. Ltd."}</BrandText>
+                              : "Victor Mobility Pvt Ltd."}</BrandText>
                           </p>
                           {person.imageSrc && (
                             <button

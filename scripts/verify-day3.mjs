@@ -57,7 +57,7 @@ async function main() {
     console.error("Failed to parse JSON-LD:", e);
   }
   const hasOrg = jsonLdParsed?.["@graph"]?.some(
-    (item) => item["@type"] === "Organization" && item.name === "Victor Mobility Pvt. Ltd." && item.slogan === "On Time Every Time."
+    (item) => item["@type"] === "Organization" && item.name === "Victor Mobility Pvt Ltd." && item.slogan === "On Time Every Time."
   );
   const hasLocal = jsonLdParsed?.["@graph"]?.some(
     (item) => item["@type"] === "LocalBusiness" && item.telephone === "+91 91007 77768"

@@ -68,7 +68,7 @@ export function generateVCard(employee: EmployeeProfile): string {
     lines.push(foldLine(`N:${family};${given};;;`));
   }
 
-  lines.push(foldLine(`ORG:Victor Mobility Pvt. Ltd.`));
+  lines.push(foldLine(`ORG:Victor Mobility Pvt Ltd.`));
   lines.push(foldLine(`TITLE:${escapeVCardText(employee.designation)}`));
 
   // Primary voice / phone: separate phone number if available, otherwise WhatsApp number

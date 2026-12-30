@@ -63,7 +63,7 @@ export default function EmployeeHero({ employee }: EmployeeHeroProps) {
           </div>
 
           <p className="text-xs sm:text-sm font-semibold text-white/95">
-            Victor Mobility Pvt. Ltd.
+            Victor Mobility Pvt Ltd.
           </p>
 
           <div className="flex items-center gap-1.5 text-[11px] sm:text-xs text-slate-300 pt-0.5">

@@ -57,7 +57,7 @@ function EnquiryForm({
   const { dict, locale } = useLanguage();
   const isUae = contact.whatsappDigits?.startsWith("971");
   const effectiveCompany =
-    companyName || (isUae ? "Victor Luxury Limousine LLC (Victor Mobility UAE)" : "Victor Mobility Pvt. Ltd.");
+    companyName || (isUae ? "Victor Luxury Limousine LLC (Victor Mobility UAE)" : "Victor Mobility Pvt Ltd.");
   const publishedServices = useMemo(() => services.filter((s) => s.published), [services]);
   const publishedCities = useMemo(() => cities.filter((c) => c.published), [cities]);
   const query = useSearchParams().toString();

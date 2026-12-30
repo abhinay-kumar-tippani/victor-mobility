@@ -19,7 +19,7 @@ import type { IndiaContent, MediaContent } from "@/types/content";
 export const metadata: Metadata = {
   title: "Privacy Notice | Victor Mobility India",
   description:
-    "Privacy Notice for Victor Mobility Pvt. Ltd. Learn how we handle your enquiry information and transport requirements transparently.",
+    "Privacy Notice for Victor Mobility Pvt Ltd. Learn how we handle your enquiry information and transport requirements transparently.",
 };
 
 export default function PrivacyPage() {
@@ -45,7 +45,7 @@ export default function PrivacyPage() {
                 Privacy Notice
               </h1>
               <p className="text-base sm:text-lg text-brand-soft-neutral/85 leading-relaxed"><BrandText>
-                Victor Mobility Pvt. Ltd. is committed to protecting your personal and corporate details.
+                Victor Mobility Pvt Ltd. is committed to protecting your personal and corporate details.
                 This notice explains how we collect, use, and protect the information you share with us.
               </BrandText></p>
             </div>

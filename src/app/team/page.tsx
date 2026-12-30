@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://victormobility.in"),
   title: "Meet Our Team | Victor Mobility",
   description:
-    "Connect with the leadership and corporate mobility team behind Victor Mobility Pvt. Ltd. Access verified digital business cards and direct contacts.",
+    "Connect with the leadership and corporate mobility team behind Victor Mobility Pvt Ltd. Access verified digital business cards and direct contacts.",
   alternates: { canonical: "https://victormobility.in/team" },
   robots: { index: true, follow: true },
 };
@@ -163,7 +163,7 @@ export default function PublicTeamDirectoryPage() {
         </main>
 
         <footer className="border-t border-[#E2E5F0] pt-6 text-center text-[13px] font-normal text-[#5B5E73] sm:text-[14px]">
-          © 2026 Victor Mobility Pvt. Ltd. · On Time Every Time.
+          © 2026 Victor Mobility Pvt Ltd. · On Time Every Time.
         </footer>
       </div>
     </div>

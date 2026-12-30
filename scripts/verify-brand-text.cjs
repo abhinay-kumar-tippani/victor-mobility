@@ -12,7 +12,7 @@ const BrandText = exportsObject.default;
 const h = React.createElement;
 const render = children => renderToStaticMarkup(h(BrandText, null, children));
 const count = html => (html.match(/class="victor-wordmark"/g) || []).length;
-for (const name of ['Victor Mobility Pvt. Ltd.', 'VICTOR MOBILITY PVT LTD', 'victor mobility pvt. ltd', 'Victor Mobility Pvt., Ltd.', 'Victor Mobility (Pvt.) Ltd.', 'VICTOR MOBILITY P.V.T. L.T.D.']) {
+for (const name of ['Victor Mobility Pvt Ltd.', 'VICTOR MOBILITY PVT LTD', 'victor mobility pvt. ltd', 'Victor Mobility Pvt., Ltd.', 'Victor Mobility (Pvt.) Ltd.', 'VICTOR MOBILITY P.V.T. L.T.D.']) {
   assert.equal(render(name), name);
   assert.equal(count(render([name, ' — Why choose Victor?'])), 1);
 }

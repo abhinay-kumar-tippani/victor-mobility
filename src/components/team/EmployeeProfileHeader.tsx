@@ -20,7 +20,7 @@ export default function EmployeeProfileHeader({ employee }: EmployeeProfileHeade
       try {
         await navigator.share({
           title: `${employee.fullName} — ${employee.designation}`,
-          text: `Digital business card for ${employee.fullName} at Victor Mobility Pvt. Ltd.`,
+          text: `Digital business card for ${employee.fullName} at Victor Mobility Pvt Ltd.`,
           url: canonicalUrl,
         });
         return;
@@ -54,7 +54,7 @@ export default function EmployeeProfileHeader({ employee }: EmployeeProfileHeade
           {/* Thin vertical divider and company name (hidden on very small viewports if cramped) */}
           <div className="hidden sm:block h-6 w-[1px] bg-slate-300 mx-3 sm:mx-4" aria-hidden="true" />
           <span className="hidden sm:inline text-xs sm:text-sm font-medium text-slate-800 tracking-tight">
-            Victor Mobility Pvt. Ltd.
+            Victor Mobility Pvt Ltd.
           </span>
         </div>
 

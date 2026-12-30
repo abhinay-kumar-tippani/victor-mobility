@@ -17,13 +17,13 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://victormobility.in"),
   title: "Connect with Victor | Official Channels",
   description:
-    "Official destinations for Victor Mobility Pvt. Ltd. Connect with us on our Website, LinkedIn, Facebook, Instagram, and WhatsApp.",
+    "Official destinations for Victor Mobility Pvt Ltd. Connect with us on our Website, LinkedIn, Facebook, Instagram, and WhatsApp.",
   alternates: { canonical: "https://victormobility.in/sociallinks" },
   robots: { index: true, follow: true },
   openGraph: {
     title: "Connect with Victor | Official Channels",
     description:
-      "Stay connected with Victor Mobility Pvt. Ltd. for the latest corporate mobility updates, fleet additions, and company announcements.",
+      "Stay connected with Victor Mobility Pvt Ltd. for the latest corporate mobility updates, fleet additions, and company announcements.",
     url: "https://victormobility.in/sociallinks",
     type: "website",
     images: [
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Connect with Victor | Official Channels",
     description:
-      "Official destinations for Victor Mobility Pvt. Ltd. Connect with us on our Website, LinkedIn, Facebook, Instagram, and WhatsApp.",
+      "Official destinations for Victor Mobility Pvt Ltd. Connect with us on our Website, LinkedIn, Facebook, Instagram, and WhatsApp.",
     images: ["https://victormobility.in/images/india/corporate-hero.jpg"],
   },
 };
@@ -400,7 +400,7 @@ export default function SocialLinksPage() {
         </main>
 
         <footer className="pt-[4px] text-center text-[13px] font-normal text-[#5B5E73] sm:text-[14px]">
-          © 2026 Victor Mobility Pvt. Ltd.
+          © 2026 Victor Mobility Pvt Ltd.
         </footer>
       </div>
     </div>

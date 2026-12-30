@@ -77,7 +77,7 @@ async function main() {
 
     // Verify Header
     const headerCompany = await desktopPage.textContent("header");
-    record("Header contains Victor Mobility Pvt. Ltd.", headerCompany?.includes("Victor Mobility Pvt. Ltd."));
+    record("Header contains Victor Mobility Pvt Ltd.", headerCompany?.includes("Victor Mobility Pvt Ltd."));
     const shareBtn = await desktopPage.textContent('header button:has-text("Share Profile")');
     record("Header contains Share Profile action", !!shareBtn);
 
@@ -154,7 +154,7 @@ async function main() {
     record("Mobile hero contains Mujeeb Ur Rahman Mohammed", heroName?.includes("Mujeeb Ur Rahman Mohammed"));
 
     const mobileBody = await mobilePage.textContent("body");
-    record("Mobile hero contains Victor Mobility Pvt. Ltd.", mobileBody?.includes("Victor Mobility Pvt. Ltd."));
+    record("Mobile hero contains Victor Mobility Pvt Ltd.", mobileBody?.includes("Victor Mobility Pvt Ltd."));
     record("Mobile hero displays Hyderabad, India", mobileBody?.includes("Hyderabad, India"));
 
     // Verify Mobile Buttons and Stacked Rows

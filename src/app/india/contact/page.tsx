@@ -12,7 +12,7 @@ import { MapPin, Building2 } from "lucide-react";
 export const metadata: Metadata = {
   title: "Contact & Requirement Desk | Victor Mobility India",
   description:
-    "Connect with Victor Mobility Pvt. Ltd. to discuss employee transportation, bus shuttles, airport transfers, and event travel. Continue on WhatsApp or send an email enquiry.",
+    "Connect with Victor Mobility Pvt Ltd. to discuss employee transportation, bus shuttles, airport transfers, and event travel. Continue on WhatsApp or send an email enquiry.",
 };
 
 export default function ContactPage() {

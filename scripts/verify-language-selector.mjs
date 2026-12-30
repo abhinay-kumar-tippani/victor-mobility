@@ -116,7 +116,7 @@ async function runVerification() {
 
     // Invariance Check: Canonical company details and phone number
     const pageText = await page.locator("body").innerText();
-    assert(pageText.includes("Victor Mobility Pvt. Ltd."), "Canonical company name preserved");
+    assert(pageText.includes("Victor Mobility Pvt Ltd."), "Canonical company name preserved");
     assert(pageText.includes("+91 91007 77768"), "Canonical phone number +91 91007 77768 preserved");
 
     // Capture Hindi Desktop Screenshot

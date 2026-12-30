@@ -130,7 +130,7 @@ async function main() {
     const vcfText = await vcfRes.text();
     record("vCard contains VERSION:4.0", vcfText.includes("VERSION:4.0"));
     record("vCard contains FN:Mujeeb Ur Rahman Mohammed", vcfText.includes("FN:Mujeeb Ur Rahman Mohammed"));
-    record("vCard contains ORG:Victor Mobility", vcfText.includes("ORG:Victor Mobility Pvt. Ltd."));
+    record("vCard contains ORG:Victor Mobility", vcfText.includes("ORG:Victor Mobility Pvt Ltd."));
     record("vCard ends with CRLF line endings", vcfText.includes("\r\nEND:VCARD\r\n"));
 
     // 6. Test QR Code Endpoints

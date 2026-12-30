@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { fullName, designation } = lookup.employee;
   return {
     title: `${fullName} — ${designation} | Victor Mobility`,
-    description: `Official digital business card and direct contact profile for ${fullName}, ${designation} at Victor Mobility Pvt. Ltd. On Time Every Time.`,
+    description: `Official digital business card and direct contact profile for ${fullName}, ${designation} at Victor Mobility Pvt Ltd. On Time Every Time.`,
     robots: { index: false, follow: false },
     alternates: {
       canonical: `https://victormobility.in/team/${lookup.employee.slug}`,

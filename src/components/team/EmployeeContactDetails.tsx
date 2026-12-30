@@ -29,7 +29,7 @@ export default function EmployeeContactDetails({ employee }: EmployeeContactDeta
     const textToCopy = [
       employee.fullName,
       employee.designation,
-      "Victor Mobility Pvt. Ltd.",
+      "Victor Mobility Pvt Ltd.",
       employee.location || "Hyderabad, India",
       "",
       phoneValue ? `Call: ${phoneValue}` : null,

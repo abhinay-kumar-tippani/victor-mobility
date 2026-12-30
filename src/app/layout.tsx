@@ -32,8 +32,8 @@ export const metadata: Metadata = {
     "executive chauffeur India",
     "corporate fleet Delhi Mumbai Chennai",
   ],
-  authors: [{ name: "Victor Mobility Pvt. Ltd." }],
-  creator: "Victor Mobility Pvt. Ltd.",
+  authors: [{ name: "Victor Mobility Pvt Ltd." }],
+  creator: "Victor Mobility Pvt Ltd.",
   openGraph: {
     type: "website",
     locale: "en_IN",
@@ -81,7 +81,7 @@ const jsonLdData = {
     {
       "@type": "Organization",
       "@id": "urn:victor-mobility:organization",
-      "name": "Victor Mobility Pvt. Ltd.",
+      "name": "Victor Mobility Pvt Ltd.",
       "slogan": "On Time Every Time.",
       "telephone": "+91 91007 77768",
       "areaServed": [
@@ -104,7 +104,7 @@ const jsonLdData = {
     {
       "@type": "LocalBusiness",
       "@id": "urn:victor-mobility:head-office",
-      "name": "Victor Mobility Pvt. Ltd. - India Head Office",
+      "name": "Victor Mobility Pvt Ltd. - India Head Office",
       "telephone": "+91 91007 77768",
       "address": {
         "@type": "PostalAddress",
@@ -118,7 +118,7 @@ const jsonLdData = {
     {
       "@type": "LocalBusiness",
       "@id": "urn:victor-mobility:bengaluru-office",
-      "name": "Victor Mobility Pvt. Ltd. - Bengaluru Branch Office",
+      "name": "Victor Mobility Pvt Ltd. - Bengaluru Branch Office",
       "telephone": "+91 91007 77768",
       "address": {
         "@type": "PostalAddress",
@@ -132,7 +132,7 @@ const jsonLdData = {
     {
       "@type": "LocalBusiness",
       "@id": "urn:victor-mobility:pune-office",
-      "name": "Victor Mobility Pvt. Ltd. - Pune Branch Office",
+      "name": "Victor Mobility Pvt Ltd. - Pune Branch Office",
       "telephone": "+91 91007 77768",
       "address": {
         "@type": "PostalAddress",
