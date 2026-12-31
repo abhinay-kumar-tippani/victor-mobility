@@ -298,7 +298,7 @@
   ],
   "contact": {
     "name": "Yakub Jani Mohammed",
-    "role": "Sales Officer · UAE Operations & Reservations",
+    "role": "Operations Manager · UAE Operations & Reservations",
     "phoneDisplay": "+971 52 741 9913",
     "phoneHref": "tel:+971527419913",
     "whatsappDisplay": "+971 52 741 9913",
@@ -314,7 +314,7 @@
       "people": [
         {
           "name": "Yakub Jani Mohammed",
-          "designation": "Sales Officer · 24/7 Operations & Immediate Assistance",
+          "designation": "Operations Manager · 24/7 Operations & Immediate Assistance",
           "imageSrc": "/images/uae/team/yakub-jani-mohammed.jpg",
           "phoneDisplay": "+971 52 741 9913",
           "phoneHref": "tel:+971527419913",
@@ -719,10 +719,10 @@
     {
       "id": "yakub-jani-mohammed",
       "name": "Yakub Jani Mohammed",
-      "role": "Sales Officer",
+      "role": "Operations Manager",
       "division": "24/7 Operations & Immediate Assistance",
       "imageSrc": "/images/uae/team/yakub-jani-mohammed.jpg",
-      "imageAlt": "Portrait of Yakub Jani Mohammed, Sales Officer at Victor Luxury Limousine LLC",
+      "imageAlt": "Portrait of Yakub Jani Mohammed, Operations Manager at Victor Luxury Limousine LLC",
       "placeholder": false,
       "photoPlaceholder": false,
       "description": "Primary Dubai contact for 24/7 bookings, immediate customer assistance, and corporate sales enquiries.",
