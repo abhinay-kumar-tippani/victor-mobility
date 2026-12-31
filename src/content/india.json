@@ -174,8 +174,8 @@
         "id": "uae",
         "name": "UAE",
         "label": "United Arab Emirates",
-        "href": "/coming-soon/uae",
-        "action": "UAE website · Coming soon",
+        "href": "/uae",
+        "action": "Explore UAE",
         "image": "/images/markets/dubai-skyline-dusk-v2.webp",
         "imagePosition": "center center"
       }
