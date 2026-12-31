@@ -12,13 +12,18 @@ async function run() {
   const errors = [];
 
   try {
-    // 1. Root selector still points UAE -> /coming-soon/uae
+    // 1. Root selector links to both live country pages
     console.log("\n=== 1. Checking / country selector ===");
     const rootPage = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await rootPage.goto(`${BASE}/`, { waitUntil: "networkidle" });
-    const comingSoonHref = await rootPage.locator('a[href="/coming-soon/uae"]').count();
-    console.log("Links to /coming-soon/uae on /:", comingSoonHref);
-    if (comingSoonHref < 1) throw new Error("Expected / to keep linking to /coming-soon/uae");
+    const uaeLink = rootPage.getByRole("link", { name: "Explore UAE" });
+    if (await uaeLink.getAttribute("href") !== "/uae") throw new Error("Expected UAE to link to /uae");
+    if (await rootPage.getByRole("link", { name: "Explore India" }).getAttribute("href") !== "/india") {
+      throw new Error("India country selector link regressed!");
+    }
+    if (await rootPage.locator('a[href="/coming-soon/uae"]').count()) throw new Error("Coming-soon UAE link remains");
+    await uaeLink.click();
+    await rootPage.waitForURL(`${BASE}/uae`);
     await rootPage.close();
 
     // 2. UAE Home Desktop (1440x900)
