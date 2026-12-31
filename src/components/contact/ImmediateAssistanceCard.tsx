@@ -20,11 +20,13 @@ export interface AssistanceContact {
 
 interface ImmediateAssistanceCardProps {
   isUae?: boolean;
+  showEmail?: boolean;
   className?: string;
 }
 
 export default function ImmediateAssistanceCard({
   isUae = false,
+  showEmail = true,
   className = "",
 }: ImmediateAssistanceCardProps) {
   const { locale } = useLanguage();
@@ -260,27 +262,29 @@ export default function ImmediateAssistanceCard({
         </a>
 
         {/* Box 3: Direct Email */}
-        <a
-          href={`mailto:${person.email}?subject=${encodeURIComponent(
-            `Enquiry for ${person.name} — Victor Mobility`
-          )}`}
-          className="flex items-center gap-3.5 p-3.5 sm:p-4 rounded-xl bg-brand-indigo/30 hover:bg-brand-indigo/40 border border-brand-violet/40 transition-all group cursor-pointer"
-        >
-          <div className="w-10 h-10 rounded-lg bg-brand-indigo text-white flex items-center justify-center shrink-0 shadow-xs">
-            <Mail className="w-5 h-5" />
-          </div>
-          <div className="min-w-0">
-            <span className="text-[11px] uppercase tracking-wider text-brand-soft-neutral/70 block">
-              {emailLabel}
-            </span>
-            <span
-              className="text-sm sm:text-base font-bold text-white group-hover:text-brand-soft-neutral truncate block"
-              dir="ltr"
-            >
-              {person.emailDisplay}
-            </span>
-          </div>
-        </a>
+        {showEmail && person.email && (
+          <a
+            href={`mailto:${person.email}?subject=${encodeURIComponent(
+              `Enquiry for ${person.name} — Victor Mobility`
+            )}`}
+            className="flex items-center gap-3.5 p-3.5 sm:p-4 rounded-xl bg-brand-indigo/30 hover:bg-brand-indigo/40 border border-brand-violet/40 transition-all group cursor-pointer"
+          >
+            <div className="w-10 h-10 rounded-lg bg-brand-indigo text-white flex items-center justify-center shrink-0 shadow-xs">
+              <Mail className="w-5 h-5" />
+            </div>
+            <div className="min-w-0">
+              <span className="text-[11px] uppercase tracking-wider text-brand-soft-neutral/70 block">
+                {emailLabel}
+              </span>
+              <span
+                className="text-sm sm:text-base font-bold text-white group-hover:text-brand-soft-neutral truncate block"
+                dir="ltr"
+              >
+                {person.emailDisplay}
+              </span>
+            </div>
+          </a>
+        )}
       </div>
 
       {/* Slideshow Team Member Footer */}
@@ -422,7 +426,7 @@ export default function ImmediateAssistanceCard({
                 </a>
               </div>
 
-              {selectedPerson.email && (
+              {showEmail && selectedPerson.email && (
                 <a
                   href={`mailto:${selectedPerson.email}`}
                   className="flex items-center justify-center gap-2 w-full rounded-xl bg-white/5 hover:bg-white/10 py-2 px-3 font-medium text-slate-300 hover:text-white transition border border-white/10 truncate"

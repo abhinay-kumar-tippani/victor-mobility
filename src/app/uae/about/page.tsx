@@ -321,7 +321,7 @@ export default function UaeAboutPage() {
               </div>
 
               <div className="lg:col-span-6 max-w-lg lg:max-w-none mx-auto w-full">
-                <ImmediateAssistanceCard isUae={true} />
+                <ImmediateAssistanceCard isUae={true} showEmail={false} />
               </div>
             </div>
           </div>
