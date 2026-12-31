@@ -1,5 +1,11 @@
 # Handoff
 
+## UAE fleet illustrations refreshed
+
+Replaced six UAE fleet illustrations and twelve matching door and plate close-ups in `public/images/uae/fleet/`. The BYD Han and Tesla Model Y use green plates with white lettering. The four hybrids retain yellow plates. Each door carries the original Victor artwork. The illustrations do not establish exact trim or vehicle availability.
+
+Verified all 18 WebP dimensions, plate colours, six expanded views and four homepage previews locally at 1440 and 390 px. Screenshots and the lineup are in `docs/screenshots/uae-fleet-refresh/`. The existing homepage stat counter reports a first-render mismatch with reduced motion enabled. Fleet images loaded successfully. No India assets or shared components changed. The user approved publishing through the GoDaddy deployment workflow on `main`.
+
 ## 31 December 2026 — Added Confirmed Dubai Employee Portraits (`/uae`)
 
 Owner: Antigravity, at direct user request. Status: IMPLEMENTED & VERIFIED LOCALLY (`/` still points to `/coming-soon/uae`).
