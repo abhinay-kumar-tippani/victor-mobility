@@ -68,6 +68,16 @@ async function run() {
     const teamCards = await teamSec.locator("article").count();
     console.log("UAE #about employee cards:", teamCards);
     if (teamCards !== 4) throw new Error(`Expected 4 Dubai employee cards, got ${teamCards}`);
+    if (teamText.toLowerCase().includes("photo soon")) throw new Error("Placeholder still visible in #about team!");
+    const teamImgs = await teamSec.locator("img").evaluateAll((imgs) =>
+      imgs.map((img) => ({ src: img.getAttribute("src"), complete: img.complete, naturalWidth: img.naturalWidth }))
+    );
+    const uniqueTeamSrcs = [...new Set(teamImgs.map((i) => i.src))];
+    const brokenTeamImgs = teamImgs.filter((i) => i.naturalWidth === 0);
+    console.log(`Team imgs total=${teamImgs.length}, unique=${uniqueTeamSrcs.length}, zeroWidth=${brokenTeamImgs.length}`);
+    if (uniqueTeamSrcs.length !== 4 || brokenTeamImgs.length > 0) {
+      throw new Error(`Broken/missing team portraits: ${JSON.stringify(brokenTeamImgs)}`);
+    }
     await teamSec.screenshot({ path: path.join(outDir, "uae-dubai-team-desktop.png") });
     console.log("Saved uae-dubai-team-desktop.png");
 

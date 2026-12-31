@@ -35,7 +35,7 @@ export default function ImmediateAssistanceCard({
           id: "yakub-jani-mohammed",
           name: "Yakub Jani Mohammed",
           role: "Sales Officer · 24/7 Operations & Immediate Assistance",
-          imageSrc: "",
+          imageSrc: "/images/uae/team/yakub-jani-mohammed.jpg",
           phoneDisplay: "+971 52 741 9913",
           phoneHref: "tel:+971527419913",
           whatsappDisplay: "+971 52 741 9913",

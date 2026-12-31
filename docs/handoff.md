@@ -1,5 +1,18 @@
 # Handoff
 
+## 31 December 2026 — Added Confirmed Dubai Employee Portraits (`/uae`)
+
+Owner: Antigravity, at direct user request. Status: IMPLEMENTED & VERIFIED LOCALLY (`/` still points to `/coming-soon/uae`).
+
+Replaced the `Photo soon` / `Photo coming soon` placeholders on `/uae`, `/uae/about`, and `/uae/contact` with the confirmed watermark-free embedded portraits extracted from `Merged SEEMA BEGUM and more.pdf` (cropped/optimized `800×1000` JPEGs in `public/images/uae/team/`):
+
+- Page 1 → **Seema Begum** (`public/images/uae/team/seema-begum.jpg`)
+- Page 2 → **Abdul Basit** (`public/images/uae/team/abdul-basit.jpg`, cropped cleanly removing desk/bottom-right mark)
+- Page 3 → **Ali Bin Abdul Rahim Bosi** (`public/images/uae/team/ali-bin-abdul-rahim-bosi.jpg`, flush bottom edge with top headroom)
+- Page 4 → **Yakub Jani Mohammed** (`public/images/uae/team/yakub-jani-mohammed.jpg`)
+
+Updated [`src/content/uae.json`](file:///d:/victor%20website/src/content/uae.json) (`teamProfiles` and `contact.available247.people[0]`) and [`ImmediateAssistanceCard.tsx`](file:///d:/victor%20website/src/components/contact/ImmediateAssistanceCard.tsx). Verified `type-check`, `lint`, `build` (`72/72` pages), and [`verify-uae-dubai-update.mjs`](file:///d:/victor%20website/scripts/verify-uae-dubai-update.mjs) (`4/4` unique employee portraits loaded, `0` console/page errors, `0` mobile overflow).
+
 ## 31 December 2026 — Dubai (UAE) Data Update from Supplied Zip Package (`/uae`)
 
 Owner: Antigravity, at direct user request. Status: IMPLEMENTED & VERIFIED LOCALLY (`/` still points to `/coming-soon/uae` until employee photos are confirmed).
