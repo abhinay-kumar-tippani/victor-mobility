@@ -1,23 +1,96 @@
 .banner {
   position: relative;
+  z-index: 10;
   isolation: isolate;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 70% 120% at 50% 0%, rgba(245, 215, 127, 0.16) 0%, rgba(21, 22, 47, 0) 75%),
-    linear-gradient(90deg, #0b0e1b 0%, #131733 25%, #1d214a 50%, #131733 75%, #0b0e1b 100%);
-  border-top: 1px solid rgba(245, 215, 127, 0.35);
-  border-bottom: 1px solid rgba(245, 215, 127, 0.3);
-  box-shadow: 0 4px 20px -2px rgba(245, 215, 127, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  color: #fff6e0;
+    radial-gradient(ellipse 36% 180% at 16% 50%, rgba(45, 80, 144, 0.36) 0%, rgba(16, 21, 54, 0) 72%),
+    radial-gradient(ellipse 34% 180% at 84% 50%, rgba(110, 87, 160, 0.34) 0%, rgba(16, 21, 54, 0) 72%),
+    radial-gradient(ellipse 52% 145% at 50% 0%, rgba(246, 217, 132, 0.16) 0%, rgba(21, 22, 47, 0) 76%),
+    linear-gradient(90deg, #070918 0%, #101536 22%, #1d2254 50%, #101536 78%, #070918 100%);
+  box-shadow:
+    0 6px 22px -6px rgba(21, 22, 47, 0.5),
+    0 2px 14px -4px rgba(245, 215, 127, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: #fffaf0;
+}
+
+/* Crisp metallic hairline champagne-gold & platinum borders */
+.banner::before,
+.banner::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.banner::before {
+  top: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(245, 215, 127, 0.08) 0%,
+    rgba(201, 220, 255, 0.35) 18%,
+    rgba(245, 215, 127, 0.68) 42%,
+    rgba(255, 253, 240, 0.92) 50%,
+    rgba(245, 215, 127, 0.68) 58%,
+    rgba(201, 220, 255, 0.35) 82%,
+    rgba(245, 215, 127, 0.08) 100%
+  );
+}
+
+.banner::after {
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(245, 215, 127, 0.06) 0%,
+    rgba(110, 87, 160, 0.4) 22%,
+    rgba(245, 215, 127, 0.58) 50%,
+    rgba(110, 87, 160, 0.4) 78%,
+    rgba(245, 215, 127, 0.06) 100%
+  );
+}
+
+.skyBackdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ambientStar {
+  position: absolute;
+  border-radius: 9999px;
+  animation: star-twinkle 3s ease-in-out infinite alternate;
+}
+
+.star_gold {
+  background: #fcebb6;
+  box-shadow: 0 0 6px 1px rgba(245, 215, 127, 0.72);
+}
+
+.star_silver {
+  background: #ffffff;
+  box-shadow: 0 0 6px 1px rgba(201, 220, 255, 0.75);
+}
+
+.star_violet {
+  background: #e7dcff;
+  box-shadow: 0 0 6px 1px rgba(178, 152, 238, 0.7);
 }
 
 .viewport {
-  height: 2.875rem;
+  position: relative;
+  z-index: 1;
+  height: 3.125rem;
   overflow: hidden;
   display: flex;
   align-items: center;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, black 32px, black calc(100% - 32px), transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0, black 32px, black calc(100% - 32px), transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, black 44px, black calc(100% - 44px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, black 44px, black calc(100% - 44px), transparent 100%);
 }
 
 .track {
@@ -25,7 +98,7 @@
   width: max-content;
   height: 100%;
   align-items: center;
-  animation: greeting-scroll 45s linear infinite;
+  animation: greeting-scroll 46s linear infinite;
   will-change: transform;
 }
 
@@ -40,63 +113,119 @@
   min-width: 100vw;
   align-items: center;
   justify-content: space-around;
-  gap: clamp(2.5rem, 6vw, 6rem);
-  padding-inline: clamp(1.25rem, 3vw, 3rem);
+  gap: clamp(3rem, 6vw, 6.5rem);
+  padding-inline: clamp(1.5rem, 3.5vw, 3.5rem);
 }
 
 .greetingItem {
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.5rem;
   white-space: nowrap;
   user-select: none;
 }
 
-.hangingDiya {
+.fireworkPrimary {
   display: block;
   flex-shrink: 0;
-  width: 22px;
-  height: 44px;
-  margin-top: -1px;
-  filter: drop-shadow(0 2px 8px rgba(245, 215, 127, 0.35));
+  width: 36px;
+  height: 36px;
+  filter: drop-shadow(0 0 6px rgba(245, 215, 127, 0.35));
 }
 
-.flameGlow {
-  transform-origin: 13px 18px;
-  animation: flame-pulse 2.2s ease-in-out infinite alternate;
+.fireworkPair {
+  display: block;
+  flex-shrink: 0;
+  width: 46px;
+  height: 35px;
+  filter: drop-shadow(0 0 6px rgba(215, 200, 255, 0.25));
+}
+
+.burstOuter {
+  transform-origin: 30px 30px;
+  animation: firework-bloom 2.8s ease-in-out infinite alternate;
+}
+
+.burstInner {
+  transform-origin: 30px 30px;
+  animation: firework-bloom 2.2s ease-in-out -0.9s infinite alternate;
+}
+
+.burstWillow {
+  transform-origin: 46px 22px;
+  animation: firework-bloom 3.1s ease-in-out -1.1s infinite alternate;
+}
+
+.burstCompanion {
+  transform-origin: 17px 16px;
+  animation: firework-bloom 2.4s ease-in-out -0.4s infinite alternate;
 }
 
 .messageText {
   font-family: inherit;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  background: linear-gradient(135deg, #ffffff 0%, #fff2d1 25%, #f5d77f 55%, #dfb15b 80%, #ffd984 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 12px rgba(245, 215, 127, 0.35));
+  color: #f7e29c;
+  text-shadow: 0 1px 10px rgba(245, 215, 127, 0.3);
   line-height: 1;
 }
 
+.yearBadge {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.22rem 0.56rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(245, 215, 127, 0.62);
+  background: linear-gradient(135deg, rgba(49, 50, 111, 0.85) 0%, rgba(16, 21, 54, 0.92) 55%, rgba(110, 87, 160, 0.65) 100%);
+  box-shadow:
+    0 0 14px rgba(245, 215, 127, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: #fff8de;
+  text-shadow: 0 0 10px rgba(245, 215, 127, 0.55);
+}
+
+.yearBadge::after {
+  content: "";
+  position: absolute;
+  inset: -40% -60%;
+  background: linear-gradient(
+    115deg,
+    transparent 36%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 64%
+  );
+  transform: translateX(-110%);
+  animation: badge-sheen 4.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
 .sparkle {
-  color: #f5d77f;
-  font-size: 0.75rem;
-  opacity: 0.85;
-  filter: drop-shadow(0 0 6px rgba(245, 215, 127, 0.65));
-  animation: sparkle-pulse 2.5s ease-in-out infinite alternate;
+  display: none;
+  color: #e4eeff;
+  font-size: 0.6875rem;
+  line-height: 1;
+  filter: drop-shadow(0 0 6px rgba(245, 215, 127, 0.85));
+  animation: sparkle-pulse 2.2s ease-in-out infinite alternate;
 }
 
 .taglineText {
   display: none;
   font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: rgba(255, 246, 224, 0.8);
-  padding-inline-start: 0.25rem;
+  color: rgba(235, 241, 255, 0.84);
 }
 
 .still {
@@ -113,47 +242,83 @@
   }
 }
 
-@keyframes flame-pulse {
+@keyframes firework-bloom {
   0% {
-    transform: scale(0.92);
-    opacity: 0.85;
+    transform: scale(0.9);
+    opacity: 0.78;
   }
   100% {
-    transform: scale(1.08);
+    transform: scale(1.06);
     opacity: 1;
+  }
+}
+
+@keyframes star-twinkle {
+  0% {
+    opacity: 0.25;
+    transform: scale(0.75);
+  }
+  100% {
+    opacity: 0.95;
+    transform: scale(1.25);
   }
 }
 
 @keyframes sparkle-pulse {
   0% {
-    opacity: 0.6;
-    transform: scale(0.85);
+    opacity: 0.55;
+    transform: scale(0.82);
   }
   100% {
     opacity: 1;
-    transform: scale(1.15);
+    transform: scale(1.18);
+  }
+}
+
+@keyframes badge-sheen {
+  0%,
+  55% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(110%);
   }
 }
 
 @media (min-width: 640px) {
   .viewport {
-    height: 3.125rem;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, black 56px, black calc(100% - 56px), transparent 100%);
-    mask-image: linear-gradient(90deg, transparent 0, black 56px, black calc(100% - 56px), transparent 100%);
+    height: 3.5rem;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, black 96px, black calc(100% - 96px), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, black 96px, black calc(100% - 96px), transparent 100%);
   }
 
   .greetingItem {
-    gap: 1.125rem;
+    gap: 0.875rem;
   }
 
-  .hangingDiya {
-    width: 25px;
-    height: 48px;
+  .fireworkPrimary {
+    width: 46px;
+    height: 46px;
+  }
+
+  .fireworkPair {
+    width: 60px;
+    height: 46px;
   }
 
   .messageText {
     font-size: 0.9375rem;
-    letter-spacing: 0.26em;
+    letter-spacing: 0.24em;
+  }
+
+  .yearBadge {
+    padding: 0.28rem 0.72rem;
+    font-size: 0.9375rem;
+    letter-spacing: 0.14em;
+  }
+
+  .sparkle {
+    display: inline;
   }
 
   .taglineText {
@@ -162,9 +327,23 @@
 }
 
 @media (min-width: 1024px) {
+  .greetingItem {
+    gap: 1rem;
+  }
+
+  .fireworkPrimary {
+    width: 48px;
+    height: 48px;
+  }
+
+  .fireworkPair {
+    width: 64px;
+    height: 48px;
+  }
+
   .taglineText {
     font-size: 0.8125rem;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.17em;
   }
 }
 
@@ -184,8 +363,13 @@
     display: flex;
   }
 
-  .flameGlow,
-  .sparkle {
+  .burstOuter,
+  .burstInner,
+  .burstWillow,
+  .burstCompanion,
+  .ambientStar,
+  .sparkle,
+  .yearBadge::after {
     animation: none;
   }
 }

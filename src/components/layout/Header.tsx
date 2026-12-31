@@ -239,7 +239,8 @@ export default function Header({ contact }: HeaderProps) {
 
   return (
     <>
-      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-brand-soft-neutral shadow-xs transition-all duration-200">
+      <div className="sticky top-0 z-50">
+      <header className="relative z-20 bg-white/95 backdrop-blur-md border-b border-brand-soft-neutral shadow-xs transition-all duration-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 sm:h-[74px] gap-2 sm:gap-4">
             {/* Logo container: Crisp white background, intact Victor Artwork & Tagline */}
@@ -408,6 +409,7 @@ export default function Header({ contact }: HeaderProps) {
       </header>
 
       <SeasonalGreetingBanner />
+      </div>
 
       {!mobileMenuOpen && (
         <StickyContactRail

@@ -1,9 +1,11 @@
 {
   "schemaVersion": 1,
   "seasonalGreeting": {
-    "message": "Happy Diwali",
-    "startsAt": "2026-11-08T12:25:47Z",
-    "expiresAt": "2026-11-09T12:25:47Z"
+    "message": "Happy New Year",
+    "year": "2027",
+    "subtitle": "Cheers to New Journeys",
+    "startsAt": "2026-12-31T00:00:00+05:30",
+    "expiresAt": "2027-01-02T00:00:00+05:30"
   },
   "clientCompanies": [
     {
