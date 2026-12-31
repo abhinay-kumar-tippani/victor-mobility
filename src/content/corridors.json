@@ -271,7 +271,7 @@
       {
         "id": "dubai-abu-dhabi-intercity",
         "hub": "Dubai & Abu Dhabi",
-        "from": "Dubai Al Garhoud Head Office",
+        "from": "Dubai Deira Head Office",
         "to": "Abu Dhabi Downtown / ADGM Al Maryah Island",
         "distanceKm": 142,
         "estDuration": "75–90 mins",
@@ -292,7 +292,7 @@
       {
         "id": "dxb-sharjah-saif",
         "hub": "Dubai & Sharjah",
-        "from": "Dubai Intl Airport / Al Garhoud",
+        "from": "Dubai Intl Airport / Deira",
         "to": "Sharjah Airport Intl Free Zone (SAIF) / Al Majaz",
         "distanceKm": 18,
         "estDuration": "20–30 mins",

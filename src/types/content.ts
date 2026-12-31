@@ -102,6 +102,13 @@ export interface ContactData {
   };
 }
 
+export interface ClientCompanyItem {
+  name: string;
+  logo: string;
+  description?: string;
+  darkBg?: boolean;
+}
+
 export interface TeamProfile {
   id: string;
   name: string;
@@ -109,6 +116,7 @@ export interface TeamProfile {
   imageSrc: string;
   imageAlt: string;
   placeholder: boolean;
+  photoPlaceholder?: boolean;
   profileSlug?: string;
   division?: string;
   description?: string;
@@ -199,6 +207,7 @@ export interface IndiaContent {
   teamContact?: ContactData;
   teamProfiles?: TeamProfile[];
   teamFeaturedEmail?: { display: string; enabled: boolean };
+  clientCompanies?: ClientCompanyItem[];
   enquiry: EnquiryData;
   sourceClaims: {
     iso?: {

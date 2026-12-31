@@ -76,10 +76,10 @@ export default function EnterpriseSlaDesk({
 }: EnterpriseSlaDeskProps) {
   const isIndia = region === 'india';
   const currencySymbol = isIndia ? '₹' : 'AED ';
-  const defaultHub = isIndia ? 'Hyderabad (Head Office)' : 'Dubai (Al Garhoud)';
+  const defaultHub = isIndia ? 'Hyderabad (Head Office)' : 'Dubai (Deira)';
   const hubs = isIndia
     ? ['Hyderabad (Head Office)', 'Bengaluru Tech Corridor', 'Pune Automotive Hub']
-    : ['Dubai (Al Garhoud Central)', 'Abu Dhabi Commercial Hub', 'Sharjah & Northern Emirates'];
+    : ['Dubai (Deira Central)', 'Abu Dhabi Commercial Hub', 'Sharjah & Northern Emirates'];
 
   // State management
   const [activeTab, setActiveTab] = useState<'pillars' | 'calculator' | 'escalation' | 'compliance' | 'faqs'>('pillars');

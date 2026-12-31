@@ -111,7 +111,10 @@ export default function UaePage() {
         <StatCounterSection stats={UAE_STATS} />
 
         {/* 1c. Enterprise Clientele: Companies We Work With (3 Continuous Directional Sliders) */}
-        <TrustedCompaniesSection />
+        <TrustedCompaniesSection
+          companies={uaeData.clientCompanies}
+          description="Companies and mobility partners we serve in Dubai and across the United Arab Emirates."
+        />
 
         {/* 2. Fleet: Homepage Preview of 4 Featured Models & View Full Fleet CTA */}
         <IndiaFleetSection
@@ -135,12 +138,11 @@ export default function UaePage() {
         {/* 5. The Journey of Victor: 2009 Founding to International Expansion */}
         <VictorJourneySection />
 
-        {/* 6. Leadership & Operations Accountability: Core Team & Regional Leadership */}
+        {/* 6. Leadership & Operations Accountability: Dubai Team */}
         <PeopleSection
           contact={content.contact}
-          teamContact={indiaData.teamContact}
-          teamProfiles={content.teamProfiles || indiaData.teamProfiles}
-          teamFeaturedEmail={content.teamFeaturedEmail || indiaData.teamFeaturedEmail}
+          teamProfiles={content.teamProfiles || []}
+          includeFeatured={false}
           basePath="/uae"
         />
 

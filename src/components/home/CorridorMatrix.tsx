@@ -64,7 +64,7 @@ const uaeHubs: CorridorHub[] = [
     name: "Dubai Network",
     stateOrEmirate: "Dubai",
     badge: "U.A.E. Head Office Hub",
-    description: "Pinnacle executive limousine dispatches and corporate airport protocol based out of our Al Garhoud headquarters near DXB.",
+    description: "Pinnacle executive limousine dispatches and corporate airport protocol based out of our Deira headquarters near DXB.",
     keyZones: [
       "Dubai International Financial Centre (DIFC)",
       "Downtown Dubai & Business Bay",
@@ -82,7 +82,7 @@ const uaeHubs: CorridorHub[] = [
       "Ultra-Luxury VIP (Mercedes-Maybach)",
       "24/7 DXB Terminal Meet-and-Assist Curbside",
     ],
-    airportConnectors: "Dubai International Airport (DXB) immediate 5-min dispatch from Al Garhoud HQ; DWC in 40 min",
+    airportConnectors: "Dubai International Airport (DXB) rapid dispatch from Deira HQ; DWC in 40 min",
   },
   {
     id: "abu-dhabi",

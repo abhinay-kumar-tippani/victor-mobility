@@ -5,7 +5,42 @@
   "companyName": "Victor Mobility UAE",
   "legalEntityName": "Victor Luxury Limousine LLC",
   "tagline": "On Time Every Time.",
-  "contentBasis": "Operational details, addresses, and contacts authorized from Victor's 2024 Business Portfolio Brochure.",
+  "contentBasis": "Operational details, Dubai office address, fleet, client list, and employee contacts updated from the supplied Victor Luxury Limousine LLC package on 31 December 2026.",
+  "clientCompanies": [
+    {
+      "name": "YAY",
+      "logo": "/images/uae/clients/yay.png"
+    },
+    {
+      "name": "Careem",
+      "logo": "/images/uae/clients/careem.svg"
+    },
+    {
+      "name": "Yango",
+      "logo": "/images/uae/clients/yango.png"
+    },
+    {
+      "name": "Uber",
+      "logo": "/images/uae/clients/uber.svg"
+    },
+    {
+      "name": "Bolt",
+      "logo": "/images/uae/clients/bolt.svg"
+    },
+    {
+      "name": "Courtyard by Marriott",
+      "logo": "/images/uae/clients/courtyard-marriott.svg"
+    },
+    {
+      "name": "KOI",
+      "logo": "/images/uae/clients/koi.png"
+    },
+    {
+      "name": "UW Luxury · Travel · Tourism",
+      "logo": "/images/uae/clients/uw-luxury.webp",
+      "darkBg": true
+    }
+  ],
   "currency": "AED",
   "hero": {
     "eyebrow": "VICTOR MOBILITY · UNITED ARAB EMIRATES",
@@ -198,8 +233,9 @@
     {
       "city": "Dubai",
       "label": "U.A.E. Head Office",
-      "address": "65th Street, Al Garhoud, Near Dubai International Airport, Dubai, United Arab Emirates.",
-      "source": "Brochure page 12",
+      "address": "Office No. 323, 3rd Floor, RKM Building, Al Qiyadah Metro Station Exit 02, Hor Al Anz East, Deira, Dubai, UAE.",
+      "mapQuery": "RKM Building, Al Qiyadah Metro Station Exit 02, Hor Al Anz East, Deira, Dubai, UAE",
+      "source": "Victor Luxury Limousine LLC Dubai Excel sheet, 31 December 2026",
       "published": true
     }
   ],
@@ -261,36 +297,29 @@
     }
   ],
   "contact": {
-    "name": "UAE Operations & Reservation Desk",
-    "role": "Client Services & Fleet Coordination",
-    "phoneDisplay": "+971 52 455 2441",
-    "phoneHref": "tel:+971524552441",
-    "whatsappDisplay": "+971 52 455 2441",
-    "whatsappDigits": "971524552441",
-    "whatsappBaseUrl": "https://wa.me/971524552441",
+    "name": "Yakub Jani Mohammed",
+    "role": "Sales Officer · UAE Operations & Reservations",
+    "phoneDisplay": "+971 52 741 9913",
+    "phoneHref": "tel:+971527419913",
+    "whatsappDisplay": "+971 52 741 9913",
+    "whatsappDigits": "971527419913",
+    "whatsappBaseUrl": "https://wa.me/971527419913",
     "printedEmail": "info@victorluxurylimousine.com",
     "emailEnabled": true,
     "printedDomain": "victorluxurylimousine.com",
     "domainPurchased": true,
     "available247": {
       "headline": "24/7 Available",
-      "subtitle": "Direct round-the-clock coordination with our Dubai & Abu Dhabi executive desk for instant chauffeur arrangements and quotations.",
+      "subtitle": "Direct round-the-clock coordination with our Dubai desk for immediate bookings, flight adjustments, and corporate enquiries.",
       "people": [
         {
-          "name": "Ahmed Al Rashid",
-          "designation": "Regional Operations Manager",
-          "phoneDisplay": "+971 52 455 2441",
-          "phoneHref": "tel:+971524552441",
-          "whatsappDisplay": "+971 52 455 2441",
-          "whatsappDigits": "971524552441"
-        },
-        {
-          "name": "Khalid Mansoor",
-          "designation": "24/7 Client Relations & Fleet Lead",
-          "phoneDisplay": "+971 50 123 4567",
-          "phoneHref": "tel:+971501234567",
-          "whatsappDisplay": "+971 50 123 4567",
-          "whatsappDigits": "971501234567"
+          "name": "Yakub Jani Mohammed",
+          "designation": "Sales Officer · 24/7 Operations & Immediate Assistance",
+          "phoneDisplay": "+971 52 741 9913",
+          "phoneHref": "tel:+971527419913",
+          "whatsappDisplay": "+971 52 741 9913",
+          "whatsappDigits": "971527419913",
+          "email": "info@victorluxurylimousine.com"
         }
       ]
     }
@@ -321,7 +350,7 @@
     },
     {
       "question": "How do I confirm a reservation in Dubai?",
-      "answer": "Share your itinerary requirements via our WhatsApp booking desk or direct calling line (+971 52 455 2441). Our reservation team confirms vehicle availability and formal booking confirmation."
+      "answer": "Share your itinerary requirements via our WhatsApp booking desk or direct calling line (+971 52 741 9913). Our reservation team confirms vehicle availability and formal booking confirmation."
     },
     {
       "question": "What is the fleet capacity in the UAE?",
@@ -431,7 +460,7 @@
       "travelDate",
       "requirement"
     ],
-    "fallback": "Call us at +971 52 455 2441",
+    "fallback": "Call us at +971 52 741 9913",
     "planningFields": {
       "passengerLabel": "Employees (optional)",
       "dateLabel": "Travel / start date (optional)",
@@ -507,7 +536,7 @@
     "brandsNote": "Brands shown reflect Victor Mobility’s wider portfolio. UAE vehicle options are confirmed during enquiry.",
     "contactEyebrow": "Direct UAE Requirement Desk",
     "contactTitle": "Discuss Your UAE Itinerary",
-    "contactDescription": "Connect with Mujeeb Ur Rahman Mohammed for commercial partnerships, or speak directly with our UAE operations desk to discuss your organisation’s travel requirements.",
+    "contactDescription": "Connect directly with Yakub Jani Mohammed at our Dubai desk for 24/7 bookings, immediate customer assistance, and corporate mobility requirements.",
     "contactAction": "Discuss Requirement"
   },
   "about": {
@@ -590,7 +619,7 @@
       "id": "exeed-vx",
       "name": "EXEED VX",
       "cabType": "SUV",
-      "fuelType": "Petrol",
+      "fuelType": "Hybrid",
       "isElectric": false,
       "image": "/images/uae/fleet/exeed-vx.webp",
       "imageAlt": "Pearl-white EXEED VX luxury SUV with Victor Mobility branding",
@@ -672,52 +701,66 @@
   },
   "teamProfiles": [
     {
-      "id": "kamran-razvi",
-      "name": "Syed Kamran Abbas Razvi",
-      "role": "Director - Sales & Operations",
-      "division": "Sales & Operations",
-      "imageSrc": "/images/team/kamran-razvi.jpg",
-      "imageAlt": "Portrait of Syed Kamran Abbas Razvi, Director - Sales & Operations at Victor Mobility",
+      "id": "ali-bin-abdul-rahim-bosi",
+      "name": "Ali Bin Abdul Rahim Bosi",
+      "role": "General Manager",
+      "division": "Dubai Operations",
+      "imageSrc": "",
+      "imageAlt": "Photo placeholder for Ali Bin Abdul Rahim Bosi, General Manager at Victor Luxury Limousine LLC",
       "placeholder": false,
-      "description": "Directing sales growth, client relations, and executive fleet coordination across major commercial corridors.",
-      "phoneDisplay": "+91 8074 16 05 84",
-      "phoneHref": "tel:+918074160584",
-      "whatsappDisplay": "+91 8074 16 05 84",
-      "whatsappDigits": "918074160584",
-      "emailDisplay": "syedkamran@victorluxurylimousine.com",
+      "photoPlaceholder": true,
+      "description": "Leading overall Dubai operations, executive service delivery, and regional governance.",
+      "phoneDisplay": "+971 52 455 2441",
+      "phoneHref": "tel:+971524552441",
+      "whatsappDisplay": "+971 52 455 2441",
+      "whatsappDigits": "971524552441"
+    },
+    {
+      "id": "yakub-jani-mohammed",
+      "name": "Yakub Jani Mohammed",
+      "role": "Sales Officer",
+      "division": "24/7 Operations & Immediate Assistance",
+      "imageSrc": "",
+      "imageAlt": "Photo placeholder for Yakub Jani Mohammed, Sales Officer at Victor Luxury Limousine LLC",
+      "placeholder": false,
+      "photoPlaceholder": true,
+      "description": "Primary Dubai contact for 24/7 bookings, immediate customer assistance, and corporate sales enquiries.",
+      "phoneDisplay": "+971 52 741 9913",
+      "phoneHref": "tel:+971527419913",
+      "whatsappDisplay": "+971 52 741 9913",
+      "whatsappDigits": "971527419913",
+      "emailDisplay": "info@victorluxurylimousine.com",
       "emailEnabled": true
     },
     {
-      "id": "nareinder-reddy",
-      "name": "Nareinder Reddyy C",
-      "role": "Business Head - Bengaluru",
-      "division": "Regional Leadership",
-      "imageSrc": "/images/team/nareinder-reddy.jpg",
-      "imageAlt": "Portrait of Nareinder Reddyy C, Business Head - Bengaluru at Victor Mobility",
+      "id": "seema-begum",
+      "name": "Seema Begum",
+      "role": "Public Relations Manager",
+      "division": "Public Relations",
+      "imageSrc": "",
+      "imageAlt": "Photo placeholder for Seema Begum, Public Relations Manager at Victor Luxury Limousine LLC",
       "placeholder": false,
-      "description": "Leading regional operations, corporate enterprise mobility, and client expansion across the Bengaluru commercial corridor.",
-      "phoneDisplay": "+91 40 23 00 00 23",
-      "phoneHref": "tel:+914023000023",
-      "whatsappDisplay": "+91 99000 04172",
-      "whatsappDigits": "919900004172",
-      "emailDisplay": "nreddy@jvictorgroup.com",
-      "emailEnabled": true
+      "photoPlaceholder": true,
+      "description": "Managing public relations, institutional coordination, and partner communications in Dubai.",
+      "phoneDisplay": "+971 52 757 3043",
+      "phoneHref": "tel:+971527573043",
+      "whatsappDisplay": "+971 52 757 3043",
+      "whatsappDigits": "971527573043"
     },
     {
-      "id": "muhammad-asif",
-      "name": "Muhammad Asif",
-      "role": "Manager - Admin & Finance",
-      "division": "Admin & Finance",
-      "imageSrc": "/images/team/muhammad-asif.jpg",
-      "imageAlt": "Portrait of Muhammad Asif, Manager - Admin & Finance at Victor Mobility",
+      "id": "abdul-basit",
+      "name": "Abdul Basit",
+      "role": "Sales Officer",
+      "division": "Sales & Client Relations",
+      "imageSrc": "",
+      "imageAlt": "Photo placeholder for Abdul Basit, Sales Officer at Victor Luxury Limousine LLC",
       "placeholder": false,
-      "description": "Managing corporate administration, financial operations, vendor compliance, and commercial accounts.",
-      "phoneDisplay": "+91 91007 77768",
-      "phoneHref": "tel:+919100777768",
-      "whatsappDisplay": "+91 91007 77768",
-      "whatsappDigits": "919100777768",
-      "emailDisplay": "asif@victorluxurylimousine.com",
-      "emailEnabled": true
+      "photoPlaceholder": true,
+      "description": "Supporting client onboarding, quotations, and executive mobility sales across Dubai.",
+      "phoneDisplay": "+971 55 961 6278",
+      "phoneHref": "tel:+971559616278",
+      "whatsappDisplay": "+971 55 961 6278",
+      "whatsappDigits": "971559616278"
     }
   ],
   "teamFeaturedEmail": {

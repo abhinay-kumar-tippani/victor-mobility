@@ -29,20 +29,35 @@ export default function ImmediateAssistanceCard({
 }: ImmediateAssistanceCardProps) {
   const { locale } = useLanguage();
 
-  const people: AssistanceContact[] = [
-    {
-      id: "asif",
-      name: "Muhammad Asif",
-      role: "Manager - Admin & Finance",
-      imageSrc: "/images/team/muhammad-asif.jpg",
-      phoneDisplay: "+91 91007 77768",
-      phoneHref: "tel:+919100777768",
-      whatsappDisplay: "+91 91007 77768",
-      whatsappDigits: "919100777768",
-      email: "asif@victorluxurylimousine.com",
-      emailDisplay: "asif@victorluxurylimousine.com",
-    },
-  ];
+  const people: AssistanceContact[] = isUae
+    ? [
+        {
+          id: "yakub-jani-mohammed",
+          name: "Yakub Jani Mohammed",
+          role: "Sales Officer · 24/7 Operations & Immediate Assistance",
+          imageSrc: "",
+          phoneDisplay: "+971 52 741 9913",
+          phoneHref: "tel:+971527419913",
+          whatsappDisplay: "+971 52 741 9913",
+          whatsappDigits: "971527419913",
+          email: "info@victorluxurylimousine.com",
+          emailDisplay: "info@victorluxurylimousine.com",
+        },
+      ]
+    : [
+        {
+          id: "asif",
+          name: "Muhammad Asif",
+          role: "Manager - Admin & Finance",
+          imageSrc: "/images/team/muhammad-asif.jpg",
+          phoneDisplay: "+91 91007 77768",
+          phoneHref: "tel:+919100777768",
+          whatsappDisplay: "+91 91007 77768",
+          whatsappDigits: "919100777768",
+          email: "asif@victorluxurylimousine.com",
+          emailDisplay: "asif@victorluxurylimousine.com",
+        },
+      ];
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -132,6 +147,8 @@ export default function ImmediateAssistanceCard({
       ? "കോർപ്പറേറ്റ് കരാറുകളും അടിയന്തര യാത്രാ ആവശ്യങ്ങളും ചർച്ച ചെയ്യാൻ ബിസിനസ്സ് സമയങ്ങളിൽ ഞങ്ങളുടെ ഓപ്പറേഷൻസ്, ബിസിനസ്സ് ഡെവലപ്‌മെന്റ് പങ്കാളി ലഭ്യമാണ്."
       : locale === "mr"
       ? "कॉर्पोरेट करार आणि तात्काळ प्रवासाच्या गरजांवर चर्चा करण्यासाठी आमचे ऑपरेशन्स आणि बिझनेस डेव्हलपमेंट भागीदार व्यावसायिक वेळेत उपलब्ध आहेत."
+      : isUae
+      ? "Our Dubai desk is available 24/7 for immediate bookings, corporate enquiries, and urgent customer assistance."
       : "Our operations and business development partner is available during business hours to discuss corporate contracts and urgent travel needs.";
 
   const callLabel =
@@ -269,26 +286,41 @@ export default function ImmediateAssistanceCard({
       {/* Slideshow Team Member Footer */}
       <div className="mt-6 pt-5 border-t border-white/15 flex items-center justify-between gap-3.5">
         <div className="flex items-center gap-3.5 min-w-0">
-          <button
-            type="button"
-            onClick={() => setSelectedPerson(person)}
-            aria-haspopup="dialog"
-            aria-expanded={selectedPerson?.id === person.id}
-            aria-label={`View full portrait of ${person.name}`}
-            className="group/avatar relative w-12 h-12 rounded-xl overflow-hidden shrink-0 border border-white/20 hover:border-brand-violet bg-white/10 shadow-xs cursor-zoom-in transition-transform hover:scale-105"
-          >
-            <Image
-              key={person.id}
-              src={person.imageSrc}
-              alt={`Portrait of ${person.name}`}
-              fill
-              sizes="48px"
-              className="object-cover object-top transition-opacity duration-300"
-            />
-            <span className="pointer-events-none absolute bottom-0.5 right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-black/75 text-white shadow-xs">
-              <ZoomIn className="h-2.5 w-2.5" />
-            </span>
-          </button>
+          {person.imageSrc ? (
+            <button
+              type="button"
+              onClick={() => setSelectedPerson(person)}
+              aria-haspopup="dialog"
+              aria-expanded={selectedPerson?.id === person.id}
+              aria-label={`View full portrait of ${person.name}`}
+              className="group/avatar relative w-12 h-12 rounded-xl overflow-hidden shrink-0 border border-white/20 hover:border-brand-violet bg-white/10 shadow-xs cursor-zoom-in transition-transform hover:scale-105"
+            >
+              <Image
+                key={person.id}
+                src={person.imageSrc}
+                alt={`Portrait of ${person.name}`}
+                fill
+                sizes="48px"
+                className="object-cover object-top transition-opacity duration-300"
+              />
+              <span className="pointer-events-none absolute bottom-0.5 right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-black/75 text-white shadow-xs">
+                <ZoomIn className="h-2.5 w-2.5" />
+              </span>
+            </button>
+          ) : (
+            <div
+              className="relative w-12 h-12 rounded-xl shrink-0 border border-dashed border-white/30 bg-brand-violet/25 flex items-center justify-center text-sm font-bold text-white shadow-inner select-none"
+              role="img"
+              aria-label={`Photo placeholder for ${person.name}`}
+            >
+              {person.name
+                .split(/\s+/)
+                .filter(Boolean)
+                .slice(0, 2)
+                .map((part) => part[0]?.toUpperCase() || "")
+                .join("")}
+            </div>
+          )}
           <div className="min-w-0">
             <span className="font-bold text-white block text-sm truncate">
               {person.name}

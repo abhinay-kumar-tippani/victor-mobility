@@ -26,7 +26,7 @@ export default function UaePresenceSection({ contact }: UaePresenceSectionProps)
       label: dict.presence?.dubai?.label || "U.A.E. Head Office",
       address:
         dict.presence?.dubai?.address ||
-        "65th Street, Al Garhoud, Near Dubai International Airport, Dubai, United Arab Emirates.",
+        "Office No. 323, 3rd Floor, RKM Building, Al Qiyadah Metro Station Exit 02, Hor Al Anz East, Deira, Dubai, UAE.",
       corridors:
         dict.presence?.dubai?.corridors ||
         "DXB & DWC Airport VIP terminals, DIFC Financial District, Downtown Dubai, Palm Jumeirah, and Dubai South.",

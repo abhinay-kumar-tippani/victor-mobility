@@ -26,11 +26,11 @@ export default function EmergencyQuickDial({ region }: EmergencyQuickDialProps) 
   const isIndia = region === "india";
 
   // Contacts
-  const operationsPhoneDisplay = isIndia ? "+91 95158 50808" : "+971 52 455 2441";
-  const operationsPhoneHref = isIndia ? "tel:+919515850808" : "tel:+971524552441";
-  const secondaryPhoneDisplay = isIndia ? "+91 95158 50808" : "+971 52 455 2441";
-  const secondaryPhoneHref = isIndia ? "tel:+919515850808" : "tel:+971524552441";
-  const waNumber = isIndia ? "919515850808" : "971524552441";
+  const operationsPhoneDisplay = isIndia ? "+91 95158 50808" : "+971 52 741 9913";
+  const operationsPhoneHref = isIndia ? "tel:+919515850808" : "tel:+971527419913";
+  const secondaryPhoneDisplay = isIndia ? "+91 95158 50808" : "+971 52 741 9913";
+  const secondaryPhoneHref = isIndia ? "tel:+919515850808" : "tel:+971527419913";
+  const waNumber = isIndia ? "919515850808" : "971527419913";
 
   // Hot-swap dispatch state
   const [vehicleNo, setVehicleNo] = useState("");
@@ -120,7 +120,7 @@ Immediate Operations Room review for nearest depot replacement vehicle dispatch 
             <p className="text-xs text-brand-slate mt-1 leading-relaxed">
               {isIndia
                 ? "Direct hotline to central fleet controllers across 10 operational hubs pan-India for live route updates and dispatch support."
-                : "Direct hotline to Dubai Al Garhoud operations desk for DXB airport arrivals, VIP transfers, and inter-emirate routing."}
+                : "Direct hotline to Dubai Deira operations desk for DXB airport arrivals, VIP transfers, and inter-emirate routing."}
             </p>
           </div>
 
@@ -148,7 +148,7 @@ Immediate Operations Room review for nearest depot replacement vehicle dispatch 
             <p className="text-xs text-brand-slate mt-1 leading-relaxed">
               {isIndia
                 ? "Prefilled messaging channel to +91 93965 46950 for corporate facility admins, roster modifications, and itinerary shifts."
-                : "Prefilled WhatsApp channel to +971 52 455 2441 for flight radar adjustments, hotel pickups, and delegation concierge."}
+                : "Prefilled WhatsApp channel to +971 52 741 9913 for flight radar adjustments, hotel pickups, and delegation concierge."}
             </p>
           </div>
 

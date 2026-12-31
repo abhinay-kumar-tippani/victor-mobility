@@ -136,7 +136,8 @@ export default function UaeAboutPage() {
               <AboutTeamCarousel
                 featured={commercialContact}
                 featuredDescription={aboutCopy.commercialDescription}
-                profiles={content.teamProfiles || indiaData.teamProfiles || []}
+                profiles={content.teamProfiles || []}
+                includeFeatured={false}
               />
             </div>
           </section>
@@ -188,9 +189,9 @@ export default function UaeAboutPage() {
                 <div className="w-12 h-12 rounded-2xl bg-white border border-brand-soft-neutral flex items-center justify-center text-emerald-600">
                   <Clock className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl font-bold text-brand-ink">DXB Airport Staging</h3>
+                <h3 className="text-xl font-bold text-brand-ink">Dubai Office Location</h3>
                 <p className="text-xs text-brand-ink/70 leading-relaxed">
-                  Strategic office and staging location at 65th Street Al Garhoud, minutes from Dubai International Airport terminals.
+                  Office No. 323, 3rd Floor, RKM Building, Al Qiyadah Metro Station Exit 02, Hor Al Anz East, Deira, Dubai, UAE.
                 </p>
               </div>
             </div>

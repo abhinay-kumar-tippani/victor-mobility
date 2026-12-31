@@ -5,7 +5,8 @@ import EnquirySection from "@/components/home/EnquirySection";
 import uaeData from "@/content/uae.json";
 import mediaData from "@/content/media.json";
 import type { IndiaContent, MediaContent } from "@/types/content";
-import { Building2, Phone, MessageSquare, MapPin, Mail } from "lucide-react";
+import { Building2, Phone, MessageSquare, Mail } from "lucide-react";
+import OfficeMapLinks from "@/components/contact/OfficeMapLinks";
 import PartnerEnquirySection from "@/components/contact/PartnerEnquirySection";
 
 export const metadata: Metadata = {
@@ -33,7 +34,7 @@ export default function UaeContactPage() {
             helperText: "Opens a pre-filled WhatsApp message for you to review and send to our Dubai desk.",
             isConfirmedBooking: false,
             fields: ["name", "service", "city", "requirement"],
-            fallback: "Or call our Dubai desk directly at +971 52 455 2441.",
+            fallback: "Or call our Dubai desk directly at +971 52 741 9913.",
           }}
           services={content.services}
           cities={content.cities}
@@ -77,6 +78,7 @@ export default function UaeContactPage() {
                     <p className="text-xs sm:text-sm text-brand-ink/80 leading-relaxed bg-white p-4 rounded-xl border border-brand-soft-neutral/70">
                       {office.address}
                     </p>
+                    <OfficeMapLinks office={office} />
                   </div>
 
                   <div className="pt-3 border-t border-brand-soft-neutral flex flex-wrap items-center gap-3">

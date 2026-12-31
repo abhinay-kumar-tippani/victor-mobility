@@ -286,7 +286,7 @@ export default function ChauffeurAcademy({ region }: ChauffeurAcademyProps) {
                 {region === "india" ? "Vikram S. / Senior Executive Chauffeur" : "Rashid M. / First Class Chauffeur"}
               </h5>
               <p className="text-xs text-brand-slate-light">
-                {region === "india" ? "Hyderabad & Bengaluru Corridor Desk" : "Dubai Al Garhoud Head Office Desk"}
+                {region === "india" ? "Hyderabad & Bengaluru Corridor Desk" : "Dubai Deira Head Office Desk"}
               </p>
               <span className="inline-block mt-1 text-[11px] font-semibold text-emerald-300">
                 ✓ 100% Police Verified &amp; BGV Cleared

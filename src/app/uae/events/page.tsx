@@ -72,7 +72,7 @@ export default function UaeEventsPage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <Radio className="w-4 h-4 text-emerald-400" />
-                  <span>Dubai Al Garhoud Central Radar Dispatch</span>
+                  <span>Dubai Central Radar Dispatch</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4 text-emerald-400" />

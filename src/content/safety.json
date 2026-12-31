@@ -173,7 +173,7 @@
         "checks": [
           { "item": "RTA Limousine Chauffeur Permit", "spec": "Valid RTA commercial chauffeur ID with background criminal clearance", "status": "Passed" },
           { "item": "Formal Attire & Grooming Audit", "spec": "Immaculate dark business suit, tie, polished shoes, and multi-lingual protocol badge", "status": "Passed" },
-          { "item": "Pre-Shift Breathalyzer & Fitness", "spec": "Mandatory digital alcohol check-in at Dubai Al Garhoud dispatch bay", "status": "Passed" },
+          { "item": "Pre-Shift Breathalyzer & Fitness", "spec": "Mandatory digital alcohol check-in at Dubai dispatch bay", "status": "Passed" },
           { "item": "Luxury Amenities Staging", "spec": "Chilled bottled artisan water, refreshing towels, and premium device cables", "status": "Passed" },
           { "item": "Ozone Interior Sanitization", "spec": "Deep-cleaned cabin with allergen-free purification prior to each VIP assignment", "status": "Passed" }
         ]

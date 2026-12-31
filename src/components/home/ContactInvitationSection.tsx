@@ -20,24 +20,17 @@ export default function ContactInvitationSection({ contact, basePath }: ContactI
   const isUae = effectiveBasePath === "/uae";
   const { dict, locale } = useLanguage();
 
-  // Fallback fake data in case available247 is not defined in content
+  // Fallback data in case available247 is not defined in content
   const defaultPeople: DeskPerson[] = isUae
     ? [
         {
-          name: "Ahmed Al Rashid",
-          designation: "Regional Operations Manager",
-          phoneDisplay: "+971 52 455 2441",
-          phoneHref: "tel:+971524552441",
-          whatsappDisplay: "+971 52 455 2441",
-          whatsappDigits: "971524552441",
-        },
-        {
-          name: "Khalid Mansoor",
-          designation: "24/7 Client Relations & Fleet Lead",
-          phoneDisplay: "+971 50 123 4567",
-          phoneHref: "tel:+971501234567",
-          whatsappDisplay: "+971 50 123 4567",
-          whatsappDigits: "971501234567",
+          name: "Yakub Jani Mohammed",
+          designation: "Sales Officer · 24/7 Operations & Immediate Assistance",
+          phoneDisplay: "+971 52 741 9913",
+          phoneHref: "tel:+971527419913",
+          whatsappDisplay: "+971 52 741 9913",
+          whatsappDigits: "971527419913",
+          email: "info@victorluxurylimousine.com",
         },
       ]
     : [
@@ -152,8 +145,8 @@ export default function ContactInvitationSection({ contact, basePath }: ContactI
               </p>
             </div>
 
-            {/* 2-Column Grid: 2 Contact Persons */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-start">
+            {/* 1 or 2-Column Grid depending on configured 24/7 contacts */}
+            <div className={`grid grid-cols-1 gap-6 text-start ${people.length > 1 ? "md:grid-cols-2" : "max-w-2xl mx-auto"}`}>
               {people.slice(0, 2).map((person, idx) => {
                 const waMessage = getWhatsappMessage(person.name);
                 const initials = person.name
@@ -193,8 +186,11 @@ export default function ContactInvitationSection({ contact, basePath }: ContactI
                             </span>
                           </button>
                         ) : (
-                          <div className="relative w-16 h-20 sm:w-20 sm:h-24 rounded-2xl overflow-hidden bg-brand-violet/20 border border-brand-violet/30 flex items-center justify-center font-bold text-white text-base shrink-0 shadow-inner">
-                            {initials}
+                          <div className="relative w-16 h-20 sm:w-20 sm:h-24 rounded-2xl overflow-hidden bg-brand-violet/20 border border-dashed border-white/30 flex flex-col items-center justify-center gap-1 px-1 text-center font-bold text-white text-base shrink-0 shadow-inner select-none" role="img" aria-label={`Photo placeholder for ${person.name}`}>
+                            <span>{initials}</span>
+                            <span className="text-[8px] sm:text-[9px] font-semibold uppercase tracking-wide leading-tight text-white/65">
+                              {locale === "ar" ? "قريباً" : "Photo soon"}
+                            </span>
                           </div>
                         )}
                         <div className="min-w-0 flex-1 space-y-1">
@@ -241,7 +237,7 @@ export default function ContactInvitationSection({ contact, basePath }: ContactI
                           <MessageSquare className="w-4 h-4 shrink-0 text-emerald-400 group-hover/btn:text-white transition-colors" />
                           <span>{dict.contactSection.whatsappCta || "Continue on WhatsApp"}</span>
                         </span>
-                        <span className="text-xs sm:text-sm font-semibold text-slate-200 group-hover/btn:text-white group-hover/btn:text-xs group-hover/btn:font-bold py-1 px-2.5 -me-2.5 group-hover/btn:me-0 rounded-lg border border-transparent group-hover/btn:bg-black/20 group-hover/btn:border-white/10 tracking-wide transition-all" dir="ltr">
+                        <span className="text-xs sm:text-sm font-semibold text-slate-200 group-hover/btn:text-white group-hover/btn:text-xs group-hover/btn:font-bold py-1 px-2.5 -me-2.5 group-hover/btn:me-0 rounded-lg border border-transparent group-hover/btn:bg-black/20 group-hover/btn:border-white/10 tracking-wide transition-all whitespace-nowrap shrink-0" dir="ltr">
                           {person.whatsappDisplay}
                         </span>
                       </a>
@@ -256,7 +252,7 @@ export default function ContactInvitationSection({ contact, basePath }: ContactI
                           <Phone className="w-4 h-4 shrink-0 text-brand-violet" />
                           <span>{locale === "ar" ? "اتصال هاتفي مباشر" : "Direct Phone"}</span>
                         </span>
-                        <span className="text-xs sm:text-sm font-semibold text-slate-200 tracking-wide" dir="ltr">
+                        <span className="text-xs sm:text-sm font-semibold text-slate-200 tracking-wide whitespace-nowrap shrink-0" dir="ltr">
                           {person.phoneDisplay}
                         </span>
                       </a>

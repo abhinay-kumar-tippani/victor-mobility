@@ -139,7 +139,7 @@ export const enDictionary: TranslationDictionary = {
     description:
       "Victor has delivered and continues to deliver disciplined, roster-synchronised employee transportation and executive mobility solutions to leading multinational corporations across India.",
     uaeDescription:
-      "These companies are part of Victor Mobility's wider client portfolio.",
+      "Companies and mobility partners we serve in Dubai and across the United Arab Emirates.",
   },
   servicesSection: {
     eyebrow: "Comprehensive Fleet & Commute Solutions",

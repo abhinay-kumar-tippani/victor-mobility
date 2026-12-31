@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Building2, Mail, Phone, QrCode } from "lucide-react";
+import { ArrowRight, Building2, Mail, Phone, QrCode, User } from "lucide-react";
 import type { ContactData, TeamProfile } from "@/types/content";
 import { useLanguage } from "@/i18n/LanguageContext";
 
@@ -23,6 +23,7 @@ interface TeamCarouselProps {
   featured: ContactData;
   featuredEmail?: { display: string; enabled: boolean };
   profiles: TeamProfile[];
+  includeFeatured?: boolean;
   description?: string;
   basePath: string;
   whatsappMessage: string;
@@ -53,6 +54,7 @@ export default function TeamCarousel({
   featured,
   featuredEmail,
   profiles = [],
+  includeFeatured = true,
   basePath,
   whatsappMessage,
   storyLabel,
@@ -60,34 +62,81 @@ export default function TeamCarousel({
   const { locale } = useLanguage();
   const actionLabels = actionCopy[locale] || actionCopy.en;
 
-  // Assemble team members in exact order: 1. Kamran, 2. Narender reddy, 3. Mujeeb, 4. Asif
-  const mujeebProfile: TeamProfile = {
-    id: "mujeeb",
-    name: featured.name,
-    role: featured.role,
-    imageSrc: featured.imageSrc || "/images/india/leadership-mujeeb.jpg",
-    imageAlt: `Portrait of ${featured.name}, ${featured.role} at Victor Mobility`,
-    placeholder: false,
-    phoneDisplay: featured.phoneDisplay,
-    phoneHref: featured.phoneHref,
-    whatsappDisplay: featured.whatsappDisplay,
-    whatsappDigits: featured.whatsappDigits,
-    emailDisplay: featuredEmail?.display,
-    emailEnabled: featuredEmail?.enabled,
+  // Assemble team members: preserve exact India order when includeFeatured is true,
+  // or render only the supplied regional profiles in order (e.g., UAE Dubai team).
+  const members: TeamProfile[] = (() => {
+    if (!includeFeatured) {
+      return [...profiles];
+    }
+
+    const mujeebProfile: TeamProfile = {
+      id: "mujeeb",
+      name: featured.name,
+      role: featured.role,
+      imageSrc: featured.imageSrc || "/images/india/leadership-mujeeb.jpg",
+      imageAlt: `Portrait of ${featured.name}, ${featured.role} at Victor Mobility`,
+      placeholder: false,
+      phoneDisplay: featured.phoneDisplay,
+      phoneHref: featured.phoneHref,
+      whatsappDisplay: featured.whatsappDisplay,
+      whatsappDigits: featured.whatsappDigits,
+      emailDisplay: featuredEmail?.display,
+      emailEnabled: featuredEmail?.enabled,
+    };
+
+    const allProfiles = [mujeebProfile, ...profiles];
+
+    const getOrderRank = (p: TeamProfile) => {
+      const key = `${p.id} ${p.name}`.toLowerCase();
+      if (key.includes("kamran")) return 1;
+      if (key.includes("nareinder") || key.includes("narender")) return 2;
+      if (key.includes("mujeeb")) return 3;
+      if (key.includes("asif")) return 4;
+      return 99;
+    };
+
+    return [...allProfiles].sort((a, b) => getOrderRank(a) - getOrderRank(b));
+  })();
+
+  const getInitials = (fullName: string) =>
+    fullName
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((part) => part[0]?.toUpperCase() || "")
+      .join("");
+
+  const renderPortrait = (member: TeamProfile, sizeClass: string, sizesAttr: string) => {
+    const showPlaceholder = Boolean(member.photoPlaceholder || !member.imageSrc);
+    if (showPlaceholder) {
+      return (
+        <div
+          className={`relative shrink-0 ${sizeClass} rounded-xl overflow-hidden bg-brand-warm-white border border-dashed border-brand-indigo/30 shadow-2xs flex flex-col items-center justify-center gap-1.5 text-brand-indigo/80 select-none`}
+          role="img"
+          aria-label={member.imageAlt || `Photo placeholder for ${member.name}`}
+        >
+          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-indigo/10 text-sm font-bold tracking-wide text-brand-indigo">
+            {getInitials(member.name) || <User className="h-5 w-5" aria-hidden="true" />}
+          </div>
+          <span className="px-1 text-center text-[10px] font-semibold uppercase tracking-wide text-brand-ink/55">
+            {locale === "ar" ? "صورة قريباً" : "Photo soon"}
+          </span>
+        </div>
+      );
+    }
+
+    return (
+      <div className={`relative shrink-0 ${sizeClass} rounded-xl overflow-hidden bg-brand-warm-white border border-brand-soft-neutral/80 shadow-2xs`}>
+        <Image
+          src={member.imageSrc}
+          alt={member.imageAlt || `Portrait of ${member.name}`}
+          fill
+          sizes={sizesAttr}
+          className="object-cover object-top"
+        />
+      </div>
+    );
   };
-
-  const allProfiles = [mujeebProfile, ...profiles];
-
-  const getOrderRank = (p: TeamProfile) => {
-    const key = `${p.id} ${p.name}`.toLowerCase();
-    if (key.includes("kamran")) return 1;
-    if (key.includes("nareinder") || key.includes("narender")) return 2;
-    if (key.includes("mujeeb")) return 3;
-    if (key.includes("asif")) return 4;
-    return 99;
-  };
-
-  const members: TeamProfile[] = [...allProfiles].sort((a, b) => getOrderRank(a) - getOrderRank(b));
 
   return (
     <div className="w-full">
@@ -198,15 +247,7 @@ export default function TeamCarousel({
               {/* Desktop Profile (>= 640px): Horizontal Layout with Vertically Centered Information */}
               <div className="hidden sm:flex sm:items-center sm:gap-5 lg:gap-6">
                 {/* Desktop Portrait 112x140 */}
-                <div className="relative shrink-0 w-[112px] h-[140px] rounded-xl overflow-hidden bg-brand-warm-white border border-brand-soft-neutral/80 shadow-2xs">
-                  <Image
-                    src={member.imageSrc}
-                    alt={member.imageAlt || `Portrait of ${member.name}`}
-                    fill
-                    sizes="112px"
-                    className="object-cover object-top"
-                  />
-                </div>
+                {renderPortrait(member, "w-[112px] h-[140px]", "112px")}
 
                 {/* Vertically Grouped Information: Name, Role, and Contact Actions */}
                 <div className="min-w-0 flex-1 flex flex-col justify-center">
@@ -226,15 +267,7 @@ export default function TeamCarousel({
               <div className="sm:hidden">
                 <div className="flex items-center gap-4">
                   {/* Mobile Portrait 88x110 */}
-                  <div className="relative shrink-0 w-[88px] h-[110px] rounded-xl overflow-hidden bg-brand-warm-white border border-brand-soft-neutral/80 shadow-2xs">
-                    <Image
-                      src={member.imageSrc}
-                      alt={member.imageAlt || `Portrait of ${member.name}`}
-                      fill
-                      sizes="88px"
-                      className="object-cover object-top"
-                    />
-                  </div>
+                  {renderPortrait(member, "w-[88px] h-[110px]", "88px")}
 
                   {/* Name and Role */}
                   <div className="min-w-0 flex-1">

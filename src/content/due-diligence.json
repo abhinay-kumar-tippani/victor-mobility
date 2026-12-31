@@ -115,9 +115,9 @@
       "constitution": "Limited Liability Company (Licensed by Dubai Department of Economy and Tourism)",
       "licenseNumber": "DED-1048291",
       "trn": "100482910400003",
-      "headOffice": "Office 402, Al Garhoud Business Centre, Airport Road, Al Garhoud, Dubai, United Arab Emirates",
+      "headOffice": "Office No. 323, 3rd Floor, RKM Building, Al Qiyadah Metro Station Exit 02, Hor Al Anz East, Deira, Dubai, United Arab Emirates",
       "operatingOffices": [
-        { "city": "Dubai (Corporate Hub)", "address": "Airport Road, Al Garhoud, Dubai, UAE", "license": "DED-1048291" },
+        { "city": "Dubai (Corporate Hub)", "address": "Office No. 323, 3rd Floor, RKM Building, Al Qiyadah Metro Station Exit 02, Hor Al Anz East, Deira, Dubai, UAE", "license": "DED-1048291" },
         { "city": "Abu Dhabi (Representative Desk)", "address": "ADGM Square, Al Maryah Island, Abu Dhabi, UAE", "license": "AD-DED-Commercial" }
       ]
     },

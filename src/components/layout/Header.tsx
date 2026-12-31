@@ -45,13 +45,13 @@ export default function Header({ contact }: HeaderProps) {
   )}`;
 
   // Navbar phone destination & display: India routes to +91 91007 77768; UAE routes to configured UAE Operations Desk
-  const navPhoneDisplay = isIndia ? asifPhoneDisplay : (contact.phoneDisplay || "+971 52 455 2441");
-  const navPhoneHref = isIndia ? asifPhoneHref : (contact.phoneHref || "tel:+971524552441");
+  const navPhoneDisplay = isIndia ? asifPhoneDisplay : (contact.phoneDisplay || "+971 52 741 9913");
+  const navPhoneHref = isIndia ? asifPhoneHref : (contact.phoneHref || "tel:+971527419913");
 
   // Contact Rail Destinations: India routes to Muhammad Asif; UAE routes to configured UAE Operations Desk
   const contactRailPhoneHref = isIndia
     ? asifPhoneHref
-    : (contact.phoneHref || "tel:+971524552441");
+    : (contact.phoneHref || "tel:+971527419913");
 
   const uaeDeskWhatsappMessage = isIndia
     ? "Hello Victor Mobility, I would like to discuss a transport requirement."
@@ -59,7 +59,7 @@ export default function Header({ contact }: HeaderProps) {
 
   const contactRailWhatsappHref = isIndia
     ? asifWhatsappHref
-    : `${contact.whatsappBaseUrl || `https://wa.me/${contact.whatsappDigits || "971524552441"}`}?text=${encodeURIComponent(
+    : `${contact.whatsappBaseUrl || `https://wa.me/${contact.whatsappDigits || "971527419913"}`}?text=${encodeURIComponent(
         uaeDeskWhatsappMessage
       )}`;
 
@@ -73,11 +73,11 @@ export default function Header({ contact }: HeaderProps) {
 
   const contactRailPhoneLabel = isIndia
     ? "Call Muhammad Asif (+91 91007 77768)"
-    : `${dict.nav.call || "Call"} ${contact.phoneDisplay || "+971 52 455 2441"}`;
+    : `${dict.nav.call || "Call"} ${contact.phoneDisplay || "+971 52 741 9913"}`;
 
   const contactRailWhatsappLabel = isIndia
     ? "WhatsApp Muhammad Asif (+91 91007 77768)"
-    : `WhatsApp ${contact.name || "UAE Operations Desk"} (${contact.whatsappDisplay || "+971 52 455 2441"})`;
+    : `WhatsApp ${contact.name || "UAE Operations Desk"} (${contact.whatsappDisplay || "+971 52 741 9913"})`;
 
   const contactRailEmailLabel = isIndia
     ? "Email Muhammad Asif (asif@victorluxurylimousine.com)"

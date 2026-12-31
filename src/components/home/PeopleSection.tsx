@@ -11,6 +11,7 @@ interface PeopleSectionProps {
   teamContact?: ContactData;
   teamProfiles?: TeamProfile[];
   teamFeaturedEmail?: { display: string; enabled: boolean };
+  includeFeatured?: boolean;
   founder?: {
     name: string;
     role: string;
@@ -28,6 +29,7 @@ export default function PeopleSection({
   teamContact,
   teamProfiles = [],
   teamFeaturedEmail,
+  includeFeatured = true,
   basePath,
 }: PeopleSectionProps) {
   const pathname = usePathname();
@@ -76,6 +78,7 @@ export default function PeopleSection({
             featured={teamContact || contact}
             featuredEmail={teamFeaturedEmail}
             profiles={teamProfiles}
+            includeFeatured={includeFeatured}
             description={businessPartnershipDesc}
             basePath={effectiveBasePath}
             whatsappMessage={whatsappMessage}

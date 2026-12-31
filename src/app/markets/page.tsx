@@ -51,7 +51,7 @@ export default function MarketsPage() {
       },
       {
         '@type': 'ContactPoint',
-        telephone: '+971524552441',
+        telephone: '+971527419913',
         contactType: 'customer service',
         areaServed: 'AE',
         availableLanguage: ['en', 'ar'],

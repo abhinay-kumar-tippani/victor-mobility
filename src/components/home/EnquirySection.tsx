@@ -970,7 +970,7 @@ function EnquiryForm({
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         onBlur={() => setTouched((prev) => ({ ...prev, phone: true }))}
-                        placeholder={isUae ? "e.g. +971 52 455 2441" : "e.g. +91 91007 77768"}
+                        placeholder={isUae ? "e.g. +971 52 741 9913" : "e.g. +91 91007 77768"}
                         className={`w-full px-4 py-3 rounded-xl border-[1.5px] bg-white text-sm text-brand-ink placeholder:text-brand-ink/40 outline-none transition-all ${
                           phoneError
                             ? "border-red-500 focus:ring-2 focus:ring-red-400"

@@ -12,31 +12,43 @@ interface CompanyItem {
   name: string;
   logo: string;
   description?: string;
+  darkBg?: boolean;
 }
 
-const CLIENT_COMPANIES: CompanyItem[] = indiaData.clientCompanies;
-
-// Stagger starting items across rows to avoid rigid duplicate columns
-const ROW_1 = [...CLIENT_COMPANIES, ...CLIENT_COMPANIES];
-const ROW_2 = [
-  ...CLIENT_COMPANIES.slice(4),
-  ...CLIENT_COMPANIES.slice(0, 4),
-  ...CLIENT_COMPANIES.slice(4),
-  ...CLIENT_COMPANIES.slice(0, 4),
-];
-const ROW_3 = [
-  ...CLIENT_COMPANIES.slice(8),
-  ...CLIENT_COMPANIES.slice(0, 8),
-  ...CLIENT_COMPANIES.slice(8),
-  ...CLIENT_COMPANIES.slice(0, 8),
-];
+function buildMarqueeRow(items: CompanyItem[], offset: number): CompanyItem[] {
+  if (items.length === 0) return [];
+  const safeOffset = offset % items.length;
+  const rotated = [...items.slice(safeOffset), ...items.slice(0, safeOffset)];
+  // Ensure each half of the -50% marquee track fills ultrawide viewports smoothly
+  const repeatsPerHalf = items.length < 12 ? Math.ceil(16 / items.length) : 1;
+  const half: CompanyItem[] = [];
+  for (let i = 0; i < repeatsPerHalf; i++) {
+    half.push(...rotated);
+  }
+  return [...half, ...half];
+}
 
 function LogoTile({ company }: { company: CompanyItem }) {
+  const needsDarkFrame = company.darkBg || company.name === "Entain India Pvt. Ltd.";
   return (
     <div
       className="w-[180px] sm:w-[210px] h-[160px] rounded-2xl bg-white hover:bg-slate-50 border border-white/10 hover:border-white/25 shadow-sm transition-colors duration-200 flex flex-col items-center justify-center gap-2 p-4 flex-shrink-0 text-center"
     >
-      <Image src={company.logo} alt={`${company.name} logo`} width={160} height={60} loading="lazy" className={`h-[60px] w-full object-contain ${company.name === "Entain India Pvt. Ltd." ? "rounded-md bg-[#0E2744] p-2" : ""}`} />
+      <Image
+        src={company.logo}
+        alt={`${company.name} logo`}
+        width={160}
+        height={60}
+        loading="lazy"
+        unoptimized={company.logo.endsWith(".svg")}
+        className={`h-[60px] w-full object-contain ${
+          needsDarkFrame
+            ? company.name === "Entain India Pvt. Ltd."
+              ? "rounded-md bg-[#0E2744] p-2"
+              : "rounded-md bg-black p-1.5"
+            : ""
+        }`}
+      />
       <span className="text-slate-700 font-semibold text-xs leading-snug">
         {company.name}
       </span>
@@ -47,15 +59,31 @@ function LogoTile({ company }: { company: CompanyItem }) {
   );
 }
 
-export default function TrustedCompaniesSection() {
+interface TrustedCompaniesSectionProps {
+  companies?: CompanyItem[];
+  description?: string;
+}
+
+export default function TrustedCompaniesSection({
+  companies,
+  description,
+}: TrustedCompaniesSectionProps = {}) {
   const headingId = useId();
   const pathname = usePathname();
   const isUae = pathname?.startsWith("/uae");
   const { dict } = useLanguage();
 
-  const effectiveDescription = isUae
-    ? (dict.companies.uaeDescription || dict.companies.description)
-    : dict.companies.description;
+  const sourceCompanies: CompanyItem[] =
+    companies && companies.length > 0 ? companies : indiaData.clientCompanies;
+  const row1 = buildMarqueeRow(sourceCompanies, 0);
+  const row2 = buildMarqueeRow(sourceCompanies, Math.min(4, Math.floor(sourceCompanies.length / 2) || 0));
+  const row3 = buildMarqueeRow(sourceCompanies, Math.min(8, Math.floor((sourceCompanies.length * 3) / 4) || 0));
+
+  const effectiveDescription =
+    description ||
+    (isUae
+      ? (dict.companies.uaeDescription || dict.companies.description)
+      : dict.companies.description);
 
   return (
     <section
@@ -122,7 +150,7 @@ export default function TrustedCompaniesSection() {
         {/* Row 1: Left to Right */}
         <div className="flex overflow-hidden">
           <div className="flex gap-3.5 sm:gap-4 slider-ltr w-max will-change-transform py-1">
-            {ROW_1.map((company, index) => (
+            {row1.map((company, index) => (
               <LogoTile key={`r1-${company.name}-${index}`} company={company} />
             ))}
           </div>
@@ -131,7 +159,7 @@ export default function TrustedCompaniesSection() {
         {/* Row 2: Right to Left */}
         <div className="flex overflow-hidden">
           <div className="flex gap-3.5 sm:gap-4 slider-rtl w-max will-change-transform py-1">
-            {ROW_2.map((company, index) => (
+            {row2.map((company, index) => (
               <LogoTile key={`r2-${company.name}-${index}`} company={company} />
             ))}
           </div>
@@ -140,7 +168,7 @@ export default function TrustedCompaniesSection() {
         {/* Row 3: Left to Right */}
         <div className="flex overflow-hidden">
           <div className="flex gap-3.5 sm:gap-4 slider-ltr-slow w-max will-change-transform py-1">
-            {ROW_3.map((company, index) => (
+            {row3.map((company, index) => (
               <LogoTile key={`r3-${company.name}-${index}`} company={company} />
             ))}
           </div>

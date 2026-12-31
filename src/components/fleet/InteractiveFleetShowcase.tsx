@@ -86,11 +86,11 @@ export default function InteractiveFleetShowcase({
     categories.find((c) => c.id === calcCategory) || categories[0];
 
   // WhatsApp numbers and contact config
-  const waNumber = region === "india" ? "919515850808" : "971524552441";
+  const waNumber = region === "india" ? "919515850808" : "971527419913";
   const phoneDisplay =
-    region === "india" ? "+91 95158 50808" : "+971 52 455 2441";
+    region === "india" ? "+91 95158 50808" : "+971 52 741 9913";
   const phoneHref =
-    region === "india" ? "tel:+919515850808" : "tel:+971524552441";
+    region === "india" ? "tel:+919515850808" : "tel:+971527419913";
 
   // Duty Labels mapping
   const dutyLabels: Record<string, string> = {
@@ -700,7 +700,7 @@ I would like to enquire about ${isCalcEv ? "electric vehicle options" : "vehicle
                   </>
                 ) : (
                   <>
-                    <option value="Dubai">Dubai (Al Garhoud UAE Head Office)</option>
+                    <option value="Dubai">Dubai (Deira UAE Head Office)</option>
                     <option value="Abu Dhabi">Abu Dhabi Operations</option>
                     <option value="Sharjah">Sharjah Corridor</option>
                   </>

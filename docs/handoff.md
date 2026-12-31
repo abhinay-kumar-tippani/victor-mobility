@@ -1,5 +1,29 @@
 # Handoff
 
+## 31 December 2026 — Dubai (UAE) Data Update from Supplied Zip Package (`/uae`)
+
+Owner: Antigravity, at direct user request. Status: IMPLEMENTED & VERIFIED LOCALLY (`/` still points to `/coming-soon/uae` until employee photos are confirmed).
+
+Updated the `/uae` pages from the supplied `Share_with_CamScanner.zip` package (`Full List Foe Employess.xlsx`, client logos PDF, employee photos PDF, and fleet photos PDF), keeping `/` → `/coming-soon/uae` and all `/india/*` pages unchanged:
+
+1. **Dubai Client Logos (`public/images/uae/clients/`, `src/content/uae.json`, `TrustedCompaniesSection.tsx`)**:
+   - Replaced the India client list on `/uae` with the 8 Dubai clients from `Merged YAY and more.pdf` in the same three-row marquee tile design used on `/india`: **YAY** (`yay.png`), **Careem** (`careem.svg`), **Yango** (`yango.png`), **Uber** (`uber.svg`), **Bolt** (`bolt.svg`), **Courtyard by Marriott** (`courtyard-marriott.svg`), **KOI** (`koi.png`), and **UW Luxury · Travel · Tourism** (`uw-luxury.webp`).
+   - 7 logos use crisp official internet assets; `uw-luxury.webp` is cleanly cropped from page 8 of the PDF (dark frame) as a temporary placeholder pending confirmation of the company's exact name/vector asset.
+2. **Dubai Fleet (`src/content/uae.json`)**:
+   - Kept the 6 existing pearl-white Victor-branded forecourt images on `/uae/fleet` in exact order (`BYD Han`, `EXEED VX`, `Honda Accord`, `Lexus ES`, `Tesla Model Y`, `Toyota Highlander`), matching the 6 models listed in the Excel (`19` total vehicles recorded internally without publishing private Mulkiya/Insurance/plate/investor data).
+   - Updated **EXEED VX** `fuelType` from `Petrol` to `Hybrid` per the Excel sheet.
+3. **Dubai Employees with Photo Placeholders (`src/content/uae.json`, `TeamCarousel.tsx`, `AboutTeamCarousel.tsx`)**:
+   - Replaced the India team bleed-through on `/uae` and `/uae/about` (`includeFeatured={false}`) with the 4 Dubai employees from the Excel: **Ali Bin Abdul Rahim Bosi** (General Manager, `+971 52 455 2441`), **Yakub Jani Mohammed** (Sales Officer, `+971 52 741 9913`, `info@victorluxurylimousine.com`), **Seema Begum** (Public Relations Manager, `+971 52 757 3043`), and **Abdul Basit** (Sales Officer, `+971 55 961 6278`).
+   - All 4 portraits remain clean `Photo soon` / `Photo coming soon` placeholders (`photoPlaceholder: true`) until the confirmed photo-to-name mapping is provided.
+4. **Dubai Office Address, Primary Contact, 24/7 & Immediate Assistance**:
+   - Updated office address across `src/content/uae.json`, `UaePresenceSection.tsx`, `src/i18n/dictionaries/ar.ts`, `src/app/uae/*`, and supporting UAE content JSON files from Al Garhoud to: **Office No. 323, 3rd Floor, RKM Building, Al Qiyadah Metro Station Exit 02, Hor Al Anz East, Deira, Dubai, UAE.** (with Google Maps & directions links on `/uae`, `/uae/about`, and `/uae/contact`).
+   - Updated primary UAE phone, WhatsApp, 24/7 desk (`ContactInvitationSection.tsx`), Immediate Assistance (`ImmediateAssistanceCard.tsx`), `Header.tsx`, and `Footer.tsx` to **Yakub Jani Mohammed (`+971 52 741 9913`, `info@victorluxurylimousine.com`)**, removing fake placeholder contacts (`Ahmed Al Rashid`, `Khalid Mansoor`, `+971 50 123 4567`).
+   - Left `Al Garhoud` Salik Toll Gate name in `src/content/billing.json` untouched as a road toll gate reference.
+5. **Verification & Screenshots**:
+   - `npm run type-check`: 0 errors. `npm run lint`: 0 warnings/errors. `npm run build`: 72/72 static pages compiled cleanly.
+   - `scripts/verify-uae-dubai-update.mjs`: All checks passed with 0 console/page errors, 0 broken unique client logos (`8/8`), 0 mobile horizontal overflow at 390px, `/` still linked to `/coming-soon/uae`, and `/india` regression sanity check passed.
+   - Screenshots: `docs/screenshots/uae-dubai-clients-desktop.png`, `uae-dubai-clients-mobile-390.png`, `uae-dubai-team-desktop.png`, `uae-dubai-team-mobile-390.png`, `uae-dubai-network-desktop.png`, `uae-dubai-247-desktop.png`, `uae-dubai-247-mobile-390.png`, `uae-dubai-fleet-desktop.png`, `uae-dubai-about-assist-desktop.png`, `uae-dubai-about-carousel-desktop.png`, `uae-dubai-contact-desktop.png`.
+
 ## 25 December 2026 — Added Synechron – Synect Event Client Appreciation Achievement (`/india/achievements`)
 
 Owner: Antigravity, at direct user request. Status: IMPLEMENTED & VERIFYING BUILD/SCREENSHOTS LOCALLY.

@@ -54,11 +54,11 @@ export default function ChauffeurBadgeVerification({
     window.print();
   };
 
-  const waNumber = region === "india" ? "919515850808" : "971524552441";
+  const waNumber = region === "india" ? "919515850808" : "971527419913";
   const phoneDisplay =
-    region === "india" ? "+91 95158 50808" : "+971 52 455 2441";
+    region === "india" ? "+91 95158 50808" : "+971 52 741 9913";
   const phoneHref =
-    region === "india" ? "tel:+919515850808" : "tel:+971524552441";
+    region === "india" ? "tel:+919515850808" : "tel:+971527419913";
 
   const waAuditMessage = `*VICTOR MOBILITY · CHAUFFEUR COMPLIANCE AUDIT INQUIRY*
 Region: ${region === "india" ? "India Operations" : "UAE Operations"}

@@ -11,7 +11,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "UAE Limousine 24/7 Dispatch & Emergency Desk | Victor Mobility UAE",
   description:
-    "Instant telephone quick-dial to Dubai Al Garhoud dispatch control room. VIP airport flight delays, hot-swap vehicle dispatch, and 24/7 concierge across Dubai and Abu Dhabi.",
+    "Instant telephone quick-dial to Dubai Deira dispatch control room. VIP airport flight delays, hot-swap vehicle dispatch, and 24/7 concierge across Dubai and Abu Dhabi.",
   alternates: {
     canonical: "https://victor-mobility.vercel.app/uae/emergency",
     languages: {
@@ -34,7 +34,7 @@ export default function UaeEmergencyPage() {
     publisher: {
       "@type": "Organization",
       name: content.companyName,
-      telephone: "+971 52 455 2441",
+      telephone: "+971 52 741 9913",
       url: "https://victor-mobility.vercel.app/uae",
     },
   };
@@ -55,13 +55,13 @@ export default function UaeEmergencyPage() {
             <div className="max-w-3xl space-y-4">
               <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/20 border border-rose-500/30 uppercase text-rose-300 section-eyebrow section-eyebrow--hero">
                 <PhoneCall className="w-3.5 h-3.5" />
-                Dubai Al Garhoud Dispatch Control
+                Dubai Operations Dispatch Control
               </span>
               <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
                 UAE 24/7 Limousine Dispatch Desk
               </h1>
               <p className="text-base sm:text-lg text-brand-slate-light leading-relaxed">
-                Connect directly with our Dubai operations center at 65th Street, Al Garhoud for flight delay compensation, executive itinerary amendments, or priority roadside support: <strong className="text-white">&ldquo;On Time Every Time.&rdquo;</strong>
+                Connect directly with our Dubai office at Office No. 323, 3rd Floor, RKM Building, Al Qiyadah Metro Station Exit 02, Hor Al Anz East, Deira, Dubai for flight delay coordination, executive itinerary amendments, or priority roadside support: <strong className="text-white">&ldquo;On Time Every Time.&rdquo;</strong>
               </p>
 
               <div className="pt-2 flex flex-wrap gap-6 text-xs text-brand-slate-light">

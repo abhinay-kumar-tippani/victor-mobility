@@ -29,7 +29,7 @@ export default function UaeBrochurePage() {
     "@type": "DigitalDocument",
     name: "Victor Mobility UAE Executive Capability Deck",
     description:
-      "Enterprise slide deck and procurement brochure covering luxury limousine fleet, VIP airport protocols, corporate delegations, and Dubai Al Garhoud dispatch operations.",
+      "Enterprise slide deck and procurement brochure covering luxury limousine fleet, VIP airport protocols, corporate delegations, and Dubai Deira dispatch operations.",
     publisher: {
       "@type": "Organization",
       name: content.companyName,
@@ -75,7 +75,7 @@ export default function UaeBrochurePage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <Building2 className="w-4 h-4 text-emerald-400" />
-                  <span>Dubai Al Garhoud HQ · Abu Dhabi Operations</span>
+                  <span>Dubai Deira HQ · Abu Dhabi Operations</span>
                 </div>
               </div>
             </div>

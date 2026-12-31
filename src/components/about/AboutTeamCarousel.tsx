@@ -4,45 +4,55 @@ import BrandText from "@/components/brand/BrandText";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { useReducedMotion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Mail, MessageSquare, Pause, Phone, Play, QrCode } from "lucide-react";
+import { ChevronLeft, ChevronRight, Mail, MessageSquare, Pause, Phone, Play, QrCode, User } from "lucide-react";
 import type { ContactData, TeamProfile } from "@/types/content";
 
 interface AboutTeamCarouselProps {
   featured: ContactData;
   featuredDescription: string;
   profiles: TeamProfile[];
+  includeFeatured?: boolean;
 }
 
-export default function AboutTeamCarousel({ featured, featuredDescription, profiles }: AboutTeamCarouselProps) {
-  // Assemble team members in exact order: 1. Kamran, 2. Narender reddy, 3. Mujeeb, 4. Asif
-  const mujeebProfile: TeamProfile = {
-    id: "mujeeb",
-    name: featured.name,
-    role: featured.role,
-    description: featuredDescription,
-    imageSrc: featured.imageSrc || "/images/india/leadership-mujeeb.jpg",
-    imageAlt: `Portrait of ${featured.name}`,
-    placeholder: false,
-    phoneDisplay: featured.phoneDisplay,
-    phoneHref: featured.phoneHref,
-    whatsappDisplay: featured.whatsappDisplay,
-    whatsappDigits: featured.whatsappDigits,
-    emailDisplay: "mujeeburrahman@victorluxurylimousine.com",
-    emailEnabled: true,
-  };
+export default function AboutTeamCarousel({
+  featured,
+  featuredDescription,
+  profiles,
+  includeFeatured = true,
+}: AboutTeamCarouselProps) {
+  // Preserve India order when includeFeatured is true; otherwise show supplied regional team directly.
+  const people: TeamProfile[] = (() => {
+    if (!includeFeatured) return [...profiles];
 
-  const allPeople = [mujeebProfile, ...profiles];
+    const mujeebProfile: TeamProfile = {
+      id: "mujeeb",
+      name: featured.name,
+      role: featured.role,
+      description: featuredDescription,
+      imageSrc: featured.imageSrc || "/images/india/leadership-mujeeb.jpg",
+      imageAlt: `Portrait of ${featured.name}`,
+      placeholder: false,
+      phoneDisplay: featured.phoneDisplay,
+      phoneHref: featured.phoneHref,
+      whatsappDisplay: featured.whatsappDisplay,
+      whatsappDigits: featured.whatsappDigits,
+      emailDisplay: "mujeeburrahman@victorluxurylimousine.com",
+      emailEnabled: true,
+    };
 
-  const getOrderRank = (p: TeamProfile) => {
-    const key = `${p.id} ${p.name}`.toLowerCase();
-    if (key.includes("kamran")) return 1;
-    if (key.includes("nareinder") || key.includes("narender")) return 2;
-    if (key.includes("mujeeb")) return 3;
-    if (key.includes("asif")) return 4;
-    return 99;
-  };
+    const allPeople = [mujeebProfile, ...profiles];
 
-  const people: TeamProfile[] = [...allPeople].sort((a, b) => getOrderRank(a) - getOrderRank(b));
+    const getOrderRank = (p: TeamProfile) => {
+      const key = `${p.id} ${p.name}`.toLowerCase();
+      if (key.includes("kamran")) return 1;
+      if (key.includes("nareinder") || key.includes("narender")) return 2;
+      if (key.includes("mujeeb")) return 3;
+      if (key.includes("asif")) return 4;
+      return 99;
+    };
+
+    return [...allPeople].sort((a, b) => getOrderRank(a) - getOrderRank(b));
+  })();
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [interacting, setInteracting] = useState(false);
@@ -88,14 +98,34 @@ export default function AboutTeamCarousel({ featured, featuredDescription, profi
       }}
     >
       <div className="relative h-[300px] bg-brand-ink sm:h-[360px] lg:col-span-5 lg:h-full lg:min-h-[440px]">
-        <Image
-          key={person.id}
-          src={person.imageSrc}
-          alt={person.imageAlt}
-          fill
-          sizes="(max-width: 1024px) 100vw, 380px"
-          className="object-cover object-top"
-        />
+        {person.photoPlaceholder || !person.imageSrc ? (
+          <div
+            className="flex h-full w-full flex-col items-center justify-center gap-4 bg-gradient-to-br from-brand-indigo/90 via-brand-ink to-brand-ink px-6 text-center text-white"
+            role="img"
+            aria-label={person.imageAlt || `Photo placeholder for ${person.name}`}
+          >
+            <div className="flex h-24 w-24 items-center justify-center rounded-full border border-white/25 bg-white/10 text-3xl font-bold tracking-wide text-white shadow-inner">
+              {person.name
+                .split(/\s+/)
+                .filter(Boolean)
+                .slice(0, 2)
+                .map((part) => part[0]?.toUpperCase() || "")
+                .join("") || <User className="h-10 w-10" aria-hidden="true" />}
+            </div>
+            <span className="rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-brand-soft-neutral/90">
+              Photo coming soon
+            </span>
+          </div>
+        ) : (
+          <Image
+            key={person.id}
+            src={person.imageSrc}
+            alt={person.imageAlt}
+            fill
+            sizes="(max-width: 1024px) 100vw, 380px"
+            className="object-cover object-top"
+          />
+        )}
       </div>
 
       <div className="flex min-w-0 flex-col justify-between gap-5 p-5 sm:p-8 lg:col-span-7 lg:p-9">

@@ -176,7 +176,7 @@
         "metric": "On-Time Chauffeur Dispatch",
         "buffer": "40-minute pre-reporting terminal & hotel staging",
         "description": "Chauffeurs report to Dubai International Airport (DXB), DWC, or hotel valet bays 40 minutes prior to pickup with flight status synchronization.",
-        "remedy": "Immediate escalation and standby limousine reassignment from our Dubai Al Garhoud central operations hub."
+        "remedy": "Immediate escalation and standby limousine reassignment from our Dubai Deira central operations hub."
       },
       {
         "id": "hot-swap",
@@ -227,7 +227,7 @@
         "level": "Level 2 — Tactical",
         "role": "UAE Operations Duty Manager",
         "sla": "< 15 Minutes",
-        "channel": "Al Garhoud Hub Command Center",
+        "channel": "Dubai Deira Hub Command Center",
         "scope": "Standby fleet authorization, inter-emirate route diversion, VIP flight arrival adjustments"
       },
       {
@@ -249,7 +249,7 @@
       {
         "title": "UAE Commercial Licensing",
         "status": "Active & Verified",
-        "items": ["Dubai Economy & Tourism (DET) Commercial License", "Dubai RTA Approved Luxury Passenger Transport Franchise", "UAE Federal Tax Authority (FTA) VAT Registration (TRN Active)", "Registered Operational Office at Al Garhoud, Dubai"]
+        "items": ["Dubai Economy & Tourism (DET) Commercial License", "Dubai RTA Approved Luxury Passenger Transport Franchise", "UAE Federal Tax Authority (FTA) VAT Registration (TRN Active)", "Registered Operational Office at Hor Al Anz East, Deira, Dubai"]
       },
       {
         "title": "RTA Vehicle Registration & Telematics",
